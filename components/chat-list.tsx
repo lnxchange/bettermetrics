@@ -25,9 +25,9 @@ export function ChatList({
   }
 
   return (
-    <div className="relative mx-auto max-w-2xl px-4">
+    <div className="overflow-anchor-none [&_*]:overflow-anchor-none relative mx-auto max-w-2xl px-4">
       {messages.map((message, index) => (
-        <div key={index} className="chat-message">
+        <div key={index} className="chat-message scroll-mt-24">
           <ChatMessage
             message={message}
             streaming={streaming && index === messages.length - 1}

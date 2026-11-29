@@ -9,7 +9,6 @@ import { nanoid } from '@/lib/utils'
 import { ChatList } from '@/components/chat-list'
 import { ChatPanel } from '@/components/chat-panel'
 import { EmptyScreen } from '@/components/empty-screen'
-import { ChatScrollAnchor } from '@/components/chat-scroll-anchor'
 import {
   TreatiseSectionPanel,
   treatisePanelOffset
@@ -17,7 +16,7 @@ import {
 import { useLocalStorage } from '@/lib/hooks/use-local-storage'
 import { CorpusIndex, TreatiseSectionTarget } from '@/lib/treatise-citations'
 import { GUEST_LIMIT, GUEST_REMAINING_HEADER } from '@/lib/guest-quota'
-import { useState, useEffect, useMemo, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { Button } from './ui/button'
 import { toast } from 'react-hot-toast'
 import { ByokNotice } from '@/components/byok-notice'
@@ -227,25 +226,22 @@ export function Chat({
     }
   }, [initialQuestion, hasMounted, messages.length, setInput])
 
-  // Bring a new answer into view once. The message list changes on every
-  // streamed word; scrolling then fights the page and the answer flashes.
+  // Place the start of a new answer under the header, then leave the page
+  // still. Following the bottom while words arrive hides that start until
+  // the reply has finished.
   const latestAssistantId =
     messages.length > 0 && messages[messages.length - 1].role === 'assistant'
       ? messages[messages.length - 1].id ?? `assistant-${messages.length}`
       : null
-  useEffect(() => {
-    if (!latestAssistantId) return
-    const timer = window.setTimeout(() => {
-      const messageElements = document.querySelectorAll('.chat-message')
-      const lastMessage = messageElements[messageElements.length - 1]
-      lastMessage?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest'
-      })
-    }, 200)
-    return () => window.clearTimeout(timer)
-  }, [latestAssistantId])
+  const pinnedAnswer = useRef<string | null>(null)
+  useLayoutEffect(() => {
+    if (!latestAssistantId || !isLoading) return
+    if (pinnedAnswer.current === latestAssistantId) return
+    pinnedAnswer.current = latestAssistantId
+    const messageElements = document.querySelectorAll('.chat-message')
+    const lastMessage = messageElements[messageElements.length - 1]
+    lastMessage?.scrollIntoView({ block: 'start', inline: 'nearest' })
+  }, [latestAssistantId, isLoading])
 
   const handleRetry = () => {
     if (lastFailedMessage) {
@@ -280,15 +276,12 @@ export function Chat({
           </div>
         )}
         {messages.length ? (
-          <>
-            <ChatList
-              messages={messages}
-              streaming={isLoading}
-              onOpenSection={setSection}
-              targets={targets}
-            />
-            <ChatScrollAnchor trackVisibility={isLoading} />
-          </>
+          <ChatList
+            messages={messages}
+            streaming={isLoading}
+            onOpenSection={setSection}
+            targets={targets}
+          />
         ) : accountRequired ? (
           <div className="mx-auto mt-6 max-w-2xl px-4">
             <div className="rounded-lg border bg-background p-6">
