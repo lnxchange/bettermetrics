@@ -1,6 +1,5 @@
 import * as React from 'react'
 import Link from 'next/link'
-import Textarea from 'react-textarea-autosize'
 import { UseChatHelpers } from 'ai/react'
 
 import { useEnterSubmit } from '@/lib/hooks/use-enter-submit'
@@ -33,10 +32,12 @@ export function PromptForm({
   const inputRef = React.useRef<HTMLTextAreaElement>(null)
 
   React.useEffect(() => {
-    if (inputRef.current) {
-      inputRef.current.focus()
-    }
-  }, [])
+    const el = inputRef.current
+    if (!el) return
+    el.focus()
+    el.style.height = 'auto'
+    el.style.height = `${Math.min(el.scrollHeight, 240)}px`
+  }, [input])
 
   return (
     <form
@@ -66,7 +67,7 @@ export function PromptForm({
           </TooltipTrigger>
           <TooltipContent>New Chat</TooltipContent>
         </Tooltip>
-        <Textarea
+        <textarea
           ref={inputRef}
           tabIndex={0}
           onKeyDown={onKeyDown}
