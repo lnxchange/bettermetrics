@@ -31,8 +31,10 @@ export function ChatScrollAnchor({ trackVisibility }: ChatScrollAnchorProps) {
     if (!hasMounted || typeof window === 'undefined') return
     
     if (isAtBottom && trackVisibility && !inView) {
+      // Keep the latest line at the bottom of the screen. Aligning this
+      // marker to the top throws the answer off the screen on every word.
       entry?.target.scrollIntoView({
-        block: 'start'
+        block: 'end'
       })
     }
   }, [inView, entry, isAtBottom, trackVisibility, hasMounted])
