@@ -101,9 +101,7 @@ export function ChatMessage({
       <div className="ml-4 min-w-0 flex-1 space-y-2 overflow-x-auto px-1">
         <ChatAnswerBoundary text={content} streaming={streaming}>
           <MemoizedReactMarkdown
-            key={`${terms?.length ? 'glossary' : 'plain'}-${
-              streaming ? 'live' : 'done'
-            }`}
+            redraw={`${terms?.length ?? 0}-${streaming ? 'live' : 'done'}`}
             className="prose break-words dark:prose-invert prose-p:leading-relaxed prose-pre:p-0"
             remarkPlugins={[remarkGfm, remarkMath]}
             rehypePlugins={[glossary, rehypeKatex]}

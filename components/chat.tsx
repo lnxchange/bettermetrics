@@ -227,22 +227,25 @@ export function Chat({
     }
   }, [initialQuestion, hasMounted, messages.length, setInput])
 
-  // Scroll to top of new assistant messages
+  // Bring a new answer into view once. The message list changes on every
+  // streamed word; scrolling then fights the page and the answer flashes.
+  const latestAssistantId =
+    messages.length > 0 && messages[messages.length - 1].role === 'assistant'
+      ? messages[messages.length - 1].id ?? `assistant-${messages.length}`
+      : null
   useEffect(() => {
-    if (messages.length > 0 && messages[messages.length - 1].role === 'assistant') {
-      setTimeout(() => {
-        const messageElements = document.querySelectorAll('.chat-message')
-        const lastMessage = messageElements[messageElements.length - 1]
-        if (lastMessage) {
-          lastMessage.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start',
-            inline: 'nearest'
-          })
-        }
-      }, 200)
-    }
-  }, [messages])
+    if (!latestAssistantId) return
+    const timer = window.setTimeout(() => {
+      const messageElements = document.querySelectorAll('.chat-message')
+      const lastMessage = messageElements[messageElements.length - 1]
+      lastMessage?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+        inline: 'nearest'
+      })
+    }, 200)
+    return () => window.clearTimeout(timer)
+  }, [latestAssistantId])
 
   const handleRetry = () => {
     if (lastFailedMessage) {
