@@ -6,6 +6,7 @@ import { CorpusIndex, TreatiseSectionTarget } from '@/lib/treatise-citations'
 
 export interface ChatList {
   messages: Message[]
+  streaming?: boolean
   onOpenSection?: (target: TreatiseSectionTarget) => void
   targets?: {
     index: CorpusIndex
@@ -13,7 +14,12 @@ export interface ChatList {
   } | null
 }
 
-export function ChatList({ messages, onOpenSection, targets }: ChatList) {
+export function ChatList({
+  messages,
+  streaming = false,
+  onOpenSection,
+  targets
+}: ChatList) {
   if (!messages.length) {
     return null
   }
@@ -22,7 +28,12 @@ export function ChatList({ messages, onOpenSection, targets }: ChatList) {
     <div className="relative mx-auto max-w-2xl px-4">
       {messages.map((message, index) => (
         <div key={index} className="chat-message">
-          <ChatMessage message={message} onOpenSection={onOpenSection} targets={targets} />
+          <ChatMessage
+            message={message}
+            streaming={streaming && index === messages.length - 1}
+            onOpenSection={onOpenSection}
+            targets={targets}
+          />
           {index < messages.length - 1 && (
             <Separator className="my-4 md:my-8" />
           )}

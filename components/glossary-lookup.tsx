@@ -33,6 +33,10 @@ interface Lookup {
   explanation: string
 }
 
+export function useGlossaryTerms() {
+  return useContext(GlossaryTermsContext)
+}
+
 export function useGlossaryDecorate(
   ref: RefObject<HTMLElement | null>,
   revision: unknown,
