@@ -18,6 +18,7 @@ import { createClient } from '@supabase/supabase-js'
 import { prepareTreatiseMarkdown } from '../lib/treatise-render'
 import { TreatiseTitle } from '../lib/treatise-title'
 import { indexTreatise } from '../lib/rag/treatise-index'
+import { syncSectionIndex } from '../lib/rag/section-index'
 import { auditTreatiseDirectory } from './audit-treatise-citations'
 import {
   buildCorpusIndex,
@@ -568,6 +569,7 @@ async function main() {
   console.log(
     `chat index  ${index.indexed.length} embedded, ${index.unchanged.length} unchanged, ${index.removed.length} removed`
   )
+  await syncSectionIndex(supabase)
 }
 
 const entry = process.argv[1] || ''

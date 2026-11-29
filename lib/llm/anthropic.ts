@@ -1,8 +1,8 @@
 import Anthropic from '@anthropic-ai/sdk'
 
-import { GenerateInput, GenerateResult, LlmError, classifyStatus } from '@/lib/llm/types'
+import { GenerateInput, GenerateResult, LlmError, StreamHandlers, classifyStatus } from '@/lib/llm/types'
 
-export async function generateAnthropic(input: GenerateInput): Promise<GenerateResult> {
+export async function generateAnthropic(input: GenerateInput, handlers: StreamHandlers): Promise<GenerateResult> {
   const ttl = input.anthropicCacheTtl === '1h' ? { type: 'ephemeral' as const, ttl: '1h' as const } : { type: 'ephemeral' as const }
   const mark = input.cache ? ttl : undefined
   const system: Anthropic.TextBlockParam[] = [
@@ -52,7 +52,11 @@ export async function generateAnthropic(input: GenerateInput): Promise<GenerateR
         outputTokens = chunk.usage.output_tokens
       }
       if (chunk.type === 'content_block_delta' && chunk.delta.type === 'text_delta') {
-        text += chunk.delta.text
+        const delta = chunk.delta.text
+        if (delta) {
+          text += delta
+          handlers.onText(delta)
+        }
       }
     }
     if (!text) throw new LlmError('unavailable')

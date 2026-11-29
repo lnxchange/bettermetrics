@@ -23,6 +23,11 @@ export type GenerateResult = {
   cachedTokens: number
 }
 
+export interface StreamHandlers {
+  /** Called for each text delta, in order. */
+  onText(delta: string): void
+}
+
 export type LlmFailure =
   | 'invalid_key'
   | 'quota'

@@ -1,0 +1,642 @@
+{
+ "schema_version": 1,
+ "built_at": "2026-11-29T08:24:37Z",
+ "source_commit": "f078fd8a3f6847e25bffe5d94e5e42b1bf6c4313",
+ "edition": "261128",
+ "chunk_chars": 2000,
+ "counts": {
+  "documents": 27,
+  "sections": 2185,
+  "chunks": 5389,
+  "terms": 724,
+  "terms_with_home": 724,
+  "unresolved_citation_ids": 0
+ },
+ "documents": [
+  {
+   "doc_slug": "2",
+   "doc_label": "Chapter 2",
+   "part": "I",
+   "kind": "glossary",
+   "title": "Definitions and Glossary Framework",
+   "source_date": "261128",
+   "content_sha": "73b1e389eb7582d57ded09e4f676b583a0a847c70919aa75b8b7f60b68bcb99f"
+  },
+  {
+   "doc_slug": "4",
+   "doc_label": "Chapter 4",
+   "part": "I",
+   "kind": "chapter",
+   "title": "The Minimal Architecture of AIM and Its Construction",
+   "source_date": "261123",
+   "content_sha": "a5f21645cac4a0766f3a4731a1af721b19bd5f7e336042a5d1a95dbb7f404565"
+  },
+  {
+   "doc_slug": "5",
+   "doc_label": "Chapter 5",
+   "part": "I",
+   "kind": "chapter",
+   "title": "Why Motivation Requires Disaggregation",
+   "source_date": "261123",
+   "content_sha": "ce1025929c46cfc9f684c6865ba73aa399d32b8f4c5d2bbdb0cc037e1ad5c8cd"
+  },
+  {
+   "doc_slug": "appendix-a",
+   "doc_label": "Appendix A",
+   "part": "appendix",
+   "kind": "appendix",
+   "title": "The Mathematical Structure of the AIM System",
+   "source_date": "261128",
+   "content_sha": "ed6331ca4a3d68539387ce17f1605c5fd6b9247969fdfeadce408a634d592af5"
+  }
+ ],
+ "terms": [
+  {
+   "term": "Belief Register",
+   "slug": "belief-register",
+   "derivation": "Chapter 4, Section 4.3.6; Appendix A, Section A.5.6.",
+   "entry": "2#belief-register",
+   "homes": [
+    "4#4.3.6",
+    "appendix-a#a.5.6"
+   ]
+  },
+  {
+   "term": "Symmetric Consilience",
+   "slug": "symmetric-consilience",
+   "derivation": "Chapter 5, Appendix 5C.",
+   "entry": "2#symmetric-consilience",
+   "homes": [
+    "5#5c"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "2#belief-register",
+   "doc_slug": "2",
+   "doc_label": "Chapter 2",
+   "doc_title": "Definitions and Glossary Framework",
+   "kind": "glossary",
+   "section": null,
+   "heading": "Belief Register",
+   "level": 3,
+   "path": [
+    "Chapter 2 - Definitions and Glossary Framework",
+    "Definitions (A–Z)"
+   ],
+   "anchor": "belief-register",
+   "position": 93,
+   "text": "**Belief Register.** The Thinker’s stored record of its current posteriors over its Hypothesis Space, discharging two functions on one stored content: storage, in which the posteriors committed by Ground-Resolution persist as the prior for the next Ground-Resolution cycle; and salience-conditioning, in which those same posteriors furnish the Observer with the configuration under which the perceived Object field is parsed and weighted. These are two uses of one store, not two stores. The Belief Register is the architecture’s state component, holding state and computing nothing, and is not a fifth processing component. The architecture is committed to the asymmetry — the Thinker maintains the posteriors, the Observer operates on the posteriors and cannot alter them — and not to the mechanism by which the posteriors reach the Observer. Salience-conditioning does not exhaust the Observer’s output, which also marks Objects for which the Belief Register carries no prior. The Belief Register is not the Decision Hub’s separate cached-value (habit) store. The Belief Register is written only by the Thinker, through repeated Belief-Register Updates following Ground-Resolution on the Decision Hub’s tag-stripped Scalar. The Thinker does not write source-decomposed weights (wA, wI, wM) to the Belief Register: Source Opacity destroys source-tags at integration, so no such source-decomposed object exists anywhere downstream of integration. The Belief Register is read-only from the downstream side: the Observer does not write to it; the Decision Hub does not write to it. Habit-timescale action-selection is driven by the cached-value (habit) store intrinsic to the Decision Hub itself, which the Decision Hub acts on directly; this cached store is distinct from the Belief Register, which the Observer reads to condition live Salience.\n\nThe Belief Register is the architectural location of insight-behaviour lag: the Observer and habit-selection track the Belief Register’s current posterior, not the Thinker’s real-time deliberative output. Before a revised Belief propagates into downstream behaviour, the Thinker must perform repeated Belief-Register Updates until the Belief Register’s stored posterior sufficiently approximates the revised deliberative posterior. A single insight does not rewrite the Belief Register; repeated Ground-Resolution cycles do.\n\nThe Belief Register also carries the signatures that individuate what Conscious Cognition is doing: Source-Attribution Confabulation is the case in which probability mass has collapsed to near-unity on a wrong ground and the Belief Register posterior reflects that collapse; Imagination is the generative operation running, its constructed Hypotheses entering the Hypothesis Space unscored, to be scored by Ground-Resolution on the same terms as any other candidate; I-Override is Ground-Resolution run deliberately with the interference term sustained against collapse. A posterior rising under social-evidence amplification, with the interference term falling because the amplification supplies no ground for doubt, is the mechanism by which speculation decoheres into sincerely held Belief without deliberate commitment.\n\nIn Appendix A the Belief Register corresponds to $b_t$ (A.5.6), whose updating dynamics are governed by the slow-layer parameters $\\rho(\\mathcal{H})$, $\\omega(T_{int})$, $\\kappa_{self}$, and the replicator-Bayes operator.\n\n**Explanation.** The Belief Register is the Thinker’s working copy of what it currently believes, its best-estimate posteriors over the world and itself, plus the templates the Observer uses to direct attention. Those are two jobs done by one thing. What the Thinker has concluded is kept so it can be built on next time, and the same kept conclusion is what sets what the Observer finds worth noticing. Learning that an apple settles hunger changes a probability, and the changed probability is why an apple in the room stands out when you are hungry and does not when you are not. The Thinker is the only component that rewrites the Belief Register, and it does so through a specific inference operation (Ground-Resolution) that maps the Scalar to a ground-attribution, then commits the result as a Belief-Register Update. Because the Belief Register is read-only downstream, there is always a lag between what the Thinker has figured out and what the Observer and the habit system are acting on. That lag is the architectural basis of insight-behaviour gap: understanding something new does not instantly change how you behave, because the downstream systems are still reading from the previous Register state, and the Belief Register only updates through repeated deliberative cycles, not through a single moment of clarity.\n\n*Cross-references:* Belief, Conscious Cognition, Ground-Resolution, Belief-Register Update, Bayesian Updating, Hypothesis Space, Interference Term, Imagination, Confabulation, Source-Attribution Confabulation, I-Override, Posterior, Prior, Thinker, Observer, Decision Hub, Habit, Source Opacity, Memory Store, Fast-to-Slow Coupling (Appendix A.5.6).\n\n*Derivation:* Chapter 4, Section 4.3.6; Appendix A, Section A.5.6.\n\n*Epistemic Status:* Framework-Specific Construct.\n\n***",
+   "chars": 5224,
+   "content_sha": "a9cb0c24c6c251141511c6a12b68a5bf33c16a17637cf46438700be4da12b016",
+   "embed_header": "[Treatise, Chapter 2: Definitions and Glossary Framework > Chapter 2 - Definitions and Glossary Framework > Definitions (A–Z) > Belief Register]",
+   "chunks": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 1845
+    },
+    {
+     "index": 1,
+     "start": 1847,
+     "end": 3419
+    },
+    {
+     "index": 2,
+     "start": 3421,
+     "end": 5224
+    }
+   ],
+   "terms": [
+    "Bayesian Updating",
+    "Belief",
+    "Belief Register",
+    "Belief-Register Update",
+    "Confabulation",
+    "Conscious Cognition",
+    "Decision Hub",
+    "Fast-to-Slow Coupling",
+    "Ground-Resolution",
+    "Habit",
+    "Hypothesis Space",
+    "I-Override",
+    "Imagination",
+    "Interference Term",
+    "Memory Store",
+    "Object",
+    "Observer",
+    "Posterior",
+    "Prior",
+    "Salience",
+    "Source Opacity",
+    "Source-Attribution Confabulation",
+    "Status",
+    "Thinker"
+   ],
+   "cites": [
+    "appendix-a#a.5.6",
+    "4#4.3.6"
+   ],
+   "defines": []
+  },
+  {
+   "id": "4#4.3.5",
+   "doc_slug": "4",
+   "doc_label": "Chapter 4",
+   "doc_title": "The Minimal Architecture of AIM and Its Construction",
+   "kind": "chapter",
+   "section": "4.3.5",
+   "heading": "4.3.5 The Signed Valuation Principle",
+   "level": 3,
+   "path": [
+    "4.3 The Minimal Architecture"
+   ],
+   "anchor": "4.3.5",
+   "position": 16,
+   "text": "The signals the Decision Hub receives carry a direction as well as a size. Each of the three input-bearing components (the Body Manager, the Thinker, and the Observer) supplies the Decision Hub with a signed valuation signal, not an unsigned magnitude. The signal can take positive values (informing attraction toward the Object), negative values (informing avoidance of the Object), or zero (informing indifference). The sign is intrinsic to the signal: it is not a separate avoidance channel running alongside an attraction channel, but a single signed scalar (one number, positive, negative or zero) per component per Object per moment.\n\nThe Decision Hub's integration is consequently an integration over signed terms, and the integrated value V (the Common-Currency Scalar: the one signed number the Decision Hub emits for an Object by integrating the Appetitive, Intrinsic and Mimetic inputs, and on whose sign and size action-selection runs) can take any real value, positive (net attraction), negative (net avoidance), or zero (net indifference). Action-selection on V therefore selects approach actions when V is positive, avoidance actions when V is negative, and disengagement when V is at or near zero. This is the **Signed Valuation Principle**. A positive value is a pull toward the Object, a negative value a push away from it, and a value of zero leaves the Individual neither drawn nor repelled.\n\nDisengagement is a selection outcome and not the absence of one. The loop has run, the integration has occurred, and no motor output has issued, so the interval is behaviour without action. Intervals of that kind are not gaps in the record; they are where several of the framework's diagnostics do their work, and Section 4.5.1 sets out why.\n\nThe three signs read the same way in each of the three components, and each component's section gives its own (Sections 4.3.1, 4.3.2 and 4.3.3). Food runs the whole course on one channel. Hunger signs positive and the Individual approaches; once the deficit is corrected the signal falls to zero and the Individual turns away; food eaten past that point sits aversively in the body, signs negative, and is pushed away.\n\nIn every case the component supplies a direction and nothing more: toward the Object, away from it, or neither. The Decision Hub integrates that direction as a signed magnitude. Which particular action would carry it out is resolved by the Thinker, which receives the integrated Scalar as Evidence (Section 4.3.2).\n\nThe architectural consequences of the Signed Valuation Principle are three. First, each component is independently valence-sensitive (sensitive to direction, whether attraction or avoidance): each can independently contribute attraction, avoidance, or indifference toward the same Object simultaneously, through one signed channel rather than two, and the Decision Hub integrates the three signed contributions into a single net signed Scalar. Binding a Body Manager signal to an Object that has not contacted the body is the Observer's locative job (the job of placing the signal on a particular Object), conditioned by the Thinker's priors.\n\nSecond, the source-opacity result holds with full force at the integration step: no reading of V recovers which component supplied which sign or which magnitude (Appendix A, Section A.2, restatement M5a), and an Individual experiencing a strongly negative V toward an Object cannot introspectively distinguish A-aversion from I-aversion from M-aversion any more than they can distinguish A-attraction from I-attraction from M-attraction.\n\nThe Knowledge Patch (Section 4.3.2.1) is made of seven operations in three tiers: Tier 1 is the within-Individual core, Tier 2 the interpersonal and collective extensions, and Tier 3 the institutional and network levers. Its name refers to Knowledge, everything the Individual has stored and can think with, whether or not believed or true; among its operations the Patch adds to that Knowledge the vocabulary of the three sources. The Knowledge Patch's Two-Question Diagnostic and Presumption Against Scapegoating apply symmetrically to the avoidance side of the architecture. The Two-Question Diagnostic is an elimination test that asks whether the body needs the Object, and whether the Individual would still want the Object if no one ever saw them do or possess it; a want that fails both questions is read as Mimetic by elimination, because the three sources are exhaustive (Chapter 9, Section 9.11.2). The Presumption Against Scapegoating is the default rule that a felt pull to blame a particular person or group for a hardship calls for more scepticism, not less, until a high evidential bar is met.\n\nThird, the four derived consequences set out in Section 4.5.5 (the I-Supremacy Result, the A-Disadvantage, the I-Template Override Result and the I-Corrective Asymmetry, which rest on the Thinker controlling two of the three channels into the Decision Hub) all hold on the avoidance side, though a net-negative reading cannot compound through the loop, so the amplification that makes template configuration most consequential is an approach-side property.\n\nCultural configuration of the Thinker's templates can produce systematic Object-aversion (the heretic, the unclean, the contaminated, the scapegoat) by the same channel-count arithmetic that produces systematic Object-attraction, with the Belief Register mechanism carrying the cultural aversion-templates at action-execution timescales just as it carries the attraction-templates. The scapegoat appears in that list on its contamination reading, which the Observer takes under templates written by the Thinker's Belief that the figure's gain is the community's loss; the same figure is approached on Salience, which with that Belief places it at Hate (Section 4.3.3; Chapter 9, Section 9.15.6).\n\nThe Signed Valuation Principle is not an additional premise; it is a feature of the minimal architecture that follows from the requirement that the architecture be capable of producing avoidance behaviour, which the three-source structure and Common-Currency Integration already implicitly require. The Signed Valuation Principle simply makes that feature explicit, so that downstream derivations can refer to it directly.\n\nThe crisis-geometry results stated later in this chapter and derived in Appendix A (the threshold at which the Internal Loop Gain reaches one, the Saddle-Node Default, and the Hopf exclusion) hold for exogenous drives of either sign (drives set from outside the loop), provided the couplings that close the fast loop are one-signed (Appendix A, Section A.5, the Signed-Input Stability Corollary). The Internal Loop Gain measures how strongly the fast loop feeds back on itself; the Saddle-Node Default is the loop's loss of stability by a Fold rather than by oscillation; and the Hopf exclusion rules out sustained oscillation within the three-node loop (Section 4.6).\n\nThe case in which one of those couplings itself changes sign is a named specialist task (Appendix A, Section A.7, Task 12b), and the chapter's crisis-geometry claims should be read as covering one-signed couplings.\n\nA further feature of the minimal architecture follows immediately from the Signed Valuation Principle. Because the Observer's Salience contribution is a signed input to the same Common-Currency Scalar that carries the Body Manager's and the Thinker's signals, and because that Scalar is acted on solely as a signed demand for correction, the Salience contribution cannot be integrated and yet be experienced as Salience: the Salience contribution is necessarily felt as the correction its sign demands. A positive reading is felt as a lack, a pull toward the Object. A negative reading is felt as a threat, a recoil from the Object, which under Phenomenological Collapse (Chapter 10, Section 10.4) is experienced as fear, disgust or contempt, and as a state emanating from the body itself. The felt lack and the felt threat each carry the magnitude of V and nothing of its sources. This is the Salience-Deficit Conflation Principle (Chapter 2). The Individual feels a signal that only marks where value sits as a need to put something right.\n\nOn the positive pole a pointer to where value sits arrives wearing the form of a lack: acquiring the Object closes nothing, there having been nothing open, and no introspective operation will disclose that. Where the dominant Salience contribution is mimetically installed (set because a Model was observed valuing the Object, with no A-deficit or I-opportunity Referent beneath it), the Salience-Deficit Conflation Principle entails a felt deficit for which no corrective mechanism exists, which is the architectural root of M's non-satiation (Section 4.3.3). Here a Referent is the basis against which the Salience is calculated: the actual A-deficit the Object would close or the I-engagement it would enable, which a felt lack would need beneath it in order to be genuine; mimetically installed Salience is Referent-less. The Salience-Deficit Conflation Principle is not an additional commitment of the architecture; it makes explicit a consequence already entailed by Common-Currency Integration (Section 4.3.4) and Source Opacity (Section 4.5.1) operating on the Observer's signed input, so that downstream derivations can refer to it directly.\n\nUnder the Salience-Deficit Conflation Principle, M-driven wanting presents phenomenologically as felt lack indistinguishable from a genuine need, and M-driven aversion as felt threat indistinguishable from a genuine danger.",
+   "chars": 9568,
+   "content_sha": "e9905be43f2901a0f22b0de8d5ff29e7461c0eb07fde69a47aeb17911834cb1e",
+   "embed_header": "[Treatise, Chapter 4: The Minimal Architecture of AIM and Its Construction > 4.3 The Minimal Architecture > 4.3.5 The Signed Valuation Principle]",
+   "chunks": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 1754
+    },
+    {
+     "index": 1,
+     "start": 1756,
+     "end": 3573
+    },
+    {
+     "index": 2,
+     "start": 3575,
+     "end": 5141
+    },
+    {
+     "index": 3,
+     "start": 5143,
+     "end": 6932
+    },
+    {
+     "index": 4,
+     "start": 6934,
+     "end": 8191
+    },
+    {
+     "index": 5,
+     "start": 8193,
+     "end": 9568
+    }
+   ],
+   "terms": [
+    "A-Disadvantage",
+    "Belief",
+    "Belief Register",
+    "Body Manager",
+    "Common-Currency Integration",
+    "Decision Hub",
+    "Evidence",
+    "Hate",
+    "I-Corrective Asymmetry",
+    "I-Supremacy Result",
+    "I-Template Override Result",
+    "Individual",
+    "Internal Loop Gain",
+    "Knowledge",
+    "Model",
+    "Object",
+    "Observer",
+    "Phenomenological Collapse",
+    "Presumption Against Scapegoating",
+    "Referent",
+    "Saddle-Node Default",
+    "Salience",
+    "Salience-Deficit Conflation Principle",
+    "Signed Valuation Principle",
+    "Source Opacity",
+    "Thinker",
+    "Two-Question Diagnostic"
+   ],
+   "cites": [
+    "4#4.5.1",
+    "4#4.3.1",
+    "4#4.3.2",
+    "4#4.3.3",
+    "appendix-a#a.2",
+    "4#4.3.2.1",
+    "9#9.11.2",
+    "4#4.5.5",
+    "9#9.15.6",
+    "appendix-a#a.5",
+    "4#4.6",
+    "appendix-a#a.7",
+    "10#10.4",
+    "4#4.3.4"
+   ],
+   "defines": [
+    "Action",
+    "Behaviour",
+    "Salience-Deficit Conflation Principle",
+    "Sign",
+    "Signed Valuation Principle"
+   ]
+  },
+  {
+   "id": "4#4.3.6",
+   "doc_slug": "4",
+   "doc_label": "Chapter 4",
+   "doc_title": "The Minimal Architecture of AIM and Its Construction",
+   "kind": "chapter",
+   "section": "4.3.6",
+   "heading": "4.3.6 The Belief Register",
+   "level": 3,
+   "path": [
+    "4.3 The Minimal Architecture"
+   ],
+   "anchor": "4.3.6",
+   "position": 17,
+   "text": "The Belief Register is the architectural form in which the Thinker's posteriors are made accessible to downstream operations that must run at timescales shorter than the Thinker's deliberative ground-resolution cycle permits. It is required jointly by the Observer's preconscious timing, within 60 to 340 milliseconds in the human substrate and faster than any process that requires conscious deliberation (4.3.3), and by Bayesian updating, which produces the posteriors that are cached.\n\n**Function-only specification.** The Belief Register ($b_t$ in Appendix A.5.6) is the architectural form in which the Thinker's current posteriors and Salience-conditioning templates are made available for downstream access at timescales shorter than the Thinker's deliberative cycle permits. The Belief Register is the architecture's state component: the persistent store over the Hypothesis Space, written only by the Thinker, read by the Observer, and computing nothing. The Belief Register is not a fifth processing component, and the minimality of the specification is a claim about the components that compute, which remain four.\n\nThe Belief Register is also the architectural channel through which the Thinker's updating propagates to the Observer. The Belief Register stores the Thinker's Beliefs and Salience templates, not a decomposition of valuation into A, I, and M contributions, because the Scalar on which the Thinker updates is source-opaque. The Belief Register is also the architectural channel through which the magnitude clause of the Minimum Installation Condition (4.3.3.1) is realised, because the slow-loop posteriors that set the Salience weight of each installed M-signal, in both the positive-valence and negative-valence direction, reach the Observer only through the Belief Register.\n\n**The two functions of one store.** The Belief Register discharges two functions. The first is storage: the Belief Register holds the posteriors the Thinker commits through Ground-Resolution, so that a conclusion survives the cycle in which the Thinker reached it and stands as the prior for the next cycle. The second is Salience-conditioning: on every Observer cycle the Belief Register furnishes the configuration under which the perceived field is parsed and weighted, which Models count, which Objects are M-charged or aversion-coded, which deficit categories are currently live, and the vocabulary through which the field is divided into Objects at all. An Individual whose Thinker has resolved that a given Object repairs a given deficit has, by that commitment, altered the Salience that Object carries when the Object is next in the field.\n\nThe second function is not a second store. What the Thinker supplies is the stored posterior itself: one distribution over the Hypothesis Space, put to two uses. The architecture is committed to the asymmetry between the two components and not to the mechanism that spans them. Whether the configuration is fetched by the Observer or projected onto the Observer is immaterial to the architecture's derivations.\n\nSalience-conditioning does not exhaust the Observer's output, because the Observer also marks Objects for which the Belief Register carries no prior, which is how content on which the Thinker has not yet performed Ground-Resolution enters the loop. The weight the Decision Hub places on the Observer's channel is meanwhile the Decision Hub's own, applied at integration: the Thinker's control of the Observer's channel is control of what is salient, not of how heavily the channel counts. The Belief Register reaches the integrated value only through the Observer (Appendix A, Section A.5.6).\n\n**Salience is part of the Belief.** Because storage and Salience-conditioning are discharged by one posterior, the Salience an Object carries is not something added to a Belief about that Object but part of what the Belief is. Every Belief the Belief Register holds about an Object fixes the weight under which the Observer reads that Object whenever the Object is in the field, and no Belief about an Object fixes no such weight. The Observer's contribution to the integrated Scalar is therefore not an optional feature of the architecture, present for some Objects and absent for others: a Salience reading of an Object is constitutive of every Belief about the Object, and the Observer reads the reading off on every cycle in which the Object is perceived. Nor does the absence of a Belief remove the reading, because the Observer also marks Objects for which the Belief Register carries no prior.\n\nThere is accordingly no way for an Individual simply to hold no Salience reading of a given Object. What can be done is to attenuate the reading, and because the reading belongs to the Belief, attenuation is a revision of the Belief itself: the Thinker revises the posterior, through repeated Belief-Register Updates on the Scalar and on Evidence, until the weight under which the Observer reads the Object is lower. A Belief-Register Update is the writing into the Belief Register of the posterior that a Ground-Resolution cycle returns. The Observer cannot do this work, because nothing in its operation can alter the posteriors it consumes (Section 4.3.3).\n\nBoth functions are discharged by content that Ground-Resolution writes and that nothing else writes. A ground-attribution resolving onto the wrong ground therefore changes what the Individual subsequently notices, and the insight-behaviour lag (the delay between an Individual's reaching an insight and behaving in line with it) runs at the rate at which Belief-Register Updates accumulate rather than at the rate the Thinker reaches conclusions.\n\n**Belief and desire.** Belief issues in action. The Decision Hub selects on valuations formed under the Thinker's posteriors, which reach it on two routes: as the Thinker's own evaluative input, and, through the Observer's read of the Belief Register, as the configuration under which the field is made Salient. On either route what a Belief supplies is direction: which Object, reached by which action, would close which deficit. It does not supply the magnitude the Decision Hub acts on. That magnitude is always a deficit to be corrected, because the integrated Scalar admits no other interpretive category (Section 4.3.5), and every action the Decision Hub selects is therefore driven toward closing one.\n\nThree things can stand open to be closed. The Body Manager's deficit is a departure from a homeostatic set-point (Section 4.3.1). The Thinker's deficit is the absence of an Object that would support the engagement it seeks (Section 4.3.2). The third is a felt lack: the Observer's Salience, received under the only category integration allows, presents as something missing although nothing was open (the Salience-Deficit Conflation Principle, Section 4.3.5).\n\nDesire, in the architecture, is the Common-Currency Scalar directed at an Object, the felt urge to act (Section 4.7), and Belief is what fixes the Object. Neither issues in action without the other. A Belief with no deficit or felt lack beneath it supplies direction and no drive, and a deficit with no Belief to locate its correction is a drive the Observer must point unaided. This is the architectural form of the familiar explanation of action by a belief paired with a desire (Davidson, 1963), with the pairing specified: the two are two functions of one loop rather than two independent causes. The deficit makes an action necessary, the Belief makes it this action, and the Scalar that follows returns to the Thinker as the evidence on which the Belief is next revised. That Scalar falls where the deficit closed and stands where it did not. Where the lack was felt rather than open, acquiring the Object closes nothing and the Scalar stands, which is the architectural root of M's non-satiation (Section 4.3.3).\n\nTwo timescales shorter than the Thinker's deliberative cycle are architecturally important. The first is the Observer's live operating timescale, within which the Observer conditions its computation on the Belief Register's current state at each cycle without awaiting fresh ground-resolution. The second is the habit timescale, on which action-selection runs on the Decision Hub's cached-value store (Section 4.3.4) without a fresh ground-resolution cycle; the Observer's read of the Belief Register conditions live Salience but is not the route through which habitual selection runs.\n\nThe Belief Register is read-only from the downstream side: neither the Observer nor habit-routed action-selection can write to the Belief Register or alter its state. Belief-Register Updates are a Thinker function, performed via Bayesian updating on the Decision Hub's Scalar, and the revised posterior is the Belief Register's state, which moves on the slow timescale of repeated updating rather than in a single pass. That write is Ground-Resolution's output rather than a further operation performed on it: the posterior a cycle returns is the posterior the Belief Register holds, and there is no step between resolving and storing. The Thinker is therefore the only writer, so the priors the Belief Register holds are the Thinker's however long they persist there (Section 4.3.2).\n\nThe individual-scale basis of the Double Opacity Problem developed in Chapter 9 is the Decision Hub's cached-value store and not the Belief Register: habitual behaviour runs on the store, which bypasses the real-time integration cycle entirely, so the source composition of the integrations that formed the habit was destroyed when they were integrated, and the current instance involves no deliberation to inspect.\n\n**Mapping onto the AIM instantiation.** In the AIM Framework, the Belief Register is the store through which the Thinker's current posteriors reach the Observer's preconscious Salience-assessment function, and through the Observer's read of the Belief Register they reach the Decision Hub's live integration. Habit-routed action-selection is not on that path: it runs on the Decision Hub's own cached-value store, which holds a value and no record of what produced it, and which the Thinker does not write. Repetition is what conditions that store. Each repeated cycle of fresh integration in a stable context lays down the value the store comes to hold, so the store is written by what the Individual has done and not by what the Thinker currently believes.\n\nThe Belief Register is what makes M's contribution to the integration stream operate at preconscious speeds; the Observer does not deliberate, because the Observer reads the Belief Register and applies it. The Belief Register is also what makes culturally installed I-templates (the Glory-template, the martyrdom-template, the kamikaze-template, the *seppuku*-template, the heroic-last-stand-template) reach the Decision Hub at action-execution speeds rather than at deliberation speeds, through the Observer's read of the Belief Register within a single operating cycle, which is why a soldier going over the top or a kamikaze pilot in final approach need not reconsider in the moment of action; the Belief Register has already been written, and the Observer's reading of it is already in the integration when the action proceeds.\n\nThe Belief Register also accounts for the characteristic challenge the Knowledge Patch faces in operation. Even when the Thinker's deliberative posteriors are updated by Patch-supplied content (AIM vocabulary, the Two-Question Diagnostic, behavioural signatures, presumption against scapegoating), the Belief Register must also be revised, through repeated Belief-Register Updates, before the Observer's live computation tracks the updated posteriors. Habitual action-selection does not track them at all: the cached-value store is not read against current posteriors, so it is reconditioned only as repeated cycles of fresh integration lay down new values. The period between deliberative update and behavioural change is the period in which the Individual knows better but continues to act on outdated priors, and Patch-supplied insight does not translate into Patch-conforming behaviour without repetition. Both lags are architecturally entailed features of the routes that carry them rather than a contingent failure of will or attention.",
+   "chars": 12288,
+   "content_sha": "11af5c2a1895dfd1d8a56aaa6219841e2ff893c97a03bbfadf8a48fc274f28aa",
+   "embed_header": "[Treatise, Chapter 4: The Minimal Architecture of AIM and Its Construction > 4.3 The Minimal Architecture > 4.3.6 The Belief Register]",
+   "chunks": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 1802
+    },
+    {
+     "index": 1,
+     "start": 1804,
+     "end": 3658
+    },
+    {
+     "index": 2,
+     "start": 3660,
+     "end": 5221
+    },
+    {
+     "index": 3,
+     "start": 5223,
+     "end": 6840
+    },
+    {
+     "index": 4,
+     "start": 6842,
+     "end": 8448
+    },
+    {
+     "index": 5,
+     "start": 8450,
+     "end": 10411
+    },
+    {
+     "index": 6,
+     "start": 10413,
+     "end": 12288
+    }
+   ],
+   "terms": [
+    "AIM Framework",
+    "Belief",
+    "Belief Register",
+    "Belief-Register Update",
+    "Body Manager",
+    "Decision Hub",
+    "Evidence",
+    "Ground-Resolution",
+    "Hypothesis Space",
+    "Individual",
+    "Knowledge",
+    "Object",
+    "Observer",
+    "Salience",
+    "Salience-Deficit Conflation Principle",
+    "Salient",
+    "Thinker",
+    "Two-Question Diagnostic"
+   ],
+   "cites": [
+    "appendix-a#a.5.6",
+    "4#4.3.3",
+    "4#4.3.5",
+    "4#4.3.1",
+    "4#4.3.2",
+    "4#4.7",
+    "4#4.3.4"
+   ],
+   "defines": [
+    "Bayesian Belief Dynamics",
+    "Belief",
+    "Belief Register",
+    "Belief-Register Update",
+    "Habit"
+   ]
+  },
+  {
+   "id": "5#5c",
+   "doc_slug": "5",
+   "doc_label": "Chapter 5",
+   "doc_title": "Why Motivation Requires Disaggregation",
+   "kind": "chapter",
+   "section": "5C",
+   "heading": "Appendix 5C: Relationship to Existing Literature",
+   "level": 2,
+   "path": [
+    "Chapter 5: Why Motivation Requires Disaggregation"
+   ],
+   "anchor": "5c",
+   "position": 40,
+   "text": "This appendix applies the Empirical Acceptance Principle and the Methodological Reassessment Requirement (Section 5.9) to specific disciplines and theories. For each, the pattern is the same: empirical findings are accepted, the explanatory architecture is extended, and the foundational assumptions are identified for reassessment. This is not a claim that existing researchers were negligent. It is a consequence of the Camouflage Architecture (Section 5.8), under which each discipline documents the social formation of desire and gives M no place as a source.",
+   "chars": 563,
+   "content_sha": "be530265c098a9dd5045ddf326e876aaf8d221434310b2a32d598a32b1c339c6",
+   "embed_header": "[Treatise, Chapter 5: Why Motivation Requires Disaggregation > Chapter 5: Why Motivation Requires Disaggregation > Appendix 5C: Relationship to Existing Literature]",
+   "chunks": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 563
+    }
+   ],
+   "terms": [
+    "Camouflage Architecture",
+    "Empirical Acceptance Principle",
+    "Methodological Reassessment Requirement"
+   ],
+   "cites": [
+    "5#5.9",
+    "5#5.8"
+   ],
+   "defines": [
+    "Data-Architecture Distinction",
+    "Methodological Reassessment Requirement",
+    "Mutual Architectural Correction Principle",
+    "Non-Displacement Principle",
+    "Subordinate Consilience",
+    "Symmetric Consilience"
+   ]
+  },
+  {
+   "id": "appendix-a#a.5.6",
+   "doc_slug": "appendix-a",
+   "doc_label": "Appendix A",
+   "doc_title": "The Mathematical Structure of the AIM System",
+   "kind": "appendix",
+   "section": "A.5.6",
+   "heading": "A.5.6 The Fast-to-Slow Coupling",
+   "level": 3,
+   "path": [
+    "A.5 Emergence and the Loop-Gain Condition"
+   ],
+   "anchor": "a.5.6",
+   "position": 13,
+   "text": "The coupling is the point at which the Decision Hub's Scalar $V_t$, which has been stripped of source tags by Common-Currency Integration, is delivered to the Thinker as an item of Evidence on which Bayesian Updating then operates. This section formalises that handoff, using only constructs already present in the AIM Framework (Decision Hub, Source Opacity, Evidence, Posterior, Hypothesis Space, Interference Term, Confabulation Rationality Lemma, Self-Coupling Permanence, Knowledge Patch). Prose derivation: Chapter 12, Section 12.3; Chapter 13, Sections 13.2.2 and 13.3.3; Chapter 18, Section 18.4.\n\n**Agent-Type hypotheses in the slow layer.** The Hypothesis Space $\\mathcal{H}$ over which the slow-layer Bayesian update (B3) operates includes Agent-Type hypotheses when the focal Object is another Individual. Under the canonical formalism of Chapter 11, these hypotheses are vector-valued rather than discrete: each hypothesis $H_k \\in \\mathcal{H}$ may specify a vector position $(v_C, v_R, v_X, v_Y)$ rather than a single category label. The coupling map $\\Phi$ and the Bayesian update mechanics of A.5.6 are otherwise unchanged; the vector structure enters as the prior over $\\mathcal{H}$, not as a modification to the mechanics of the update itself.\n\n**Primitives inherited.** From the fast layer specified above: the state $(M_t, V_t, S_t)$, the internal loop gain $G = \\beta\\gamma\\kappa_S\\sigma'(V^{*})$, and the effective loop gain $G_{eff} = G(1-p(V,S))$ under Knowledge Patch operation. From Chapter 2 and the Confabulation Rationality Lemma: the Hypothesis Space $\\mathcal{H} = \\{H_1, \\dots, H_n\\}$, the Belief Register $b_t$ as a probability distribution over $\\mathcal{H}$, the Interference Term $2\\sqrt{P_i P_j}\\cos\\phi_{ij}$ measuring residual coherence between competing hypotheses, and the Evidence channel that drives Bayesian Updating $P(H\\mid E)\\propto P(E\\mid H)P(H)$, whose inbound item at this coupling is the Scalar $V_t$ and whose emitted item is the proposition $E_t$.\n\n**Architectural commitments for the slow layer.** Three commitments analogous to M1 through M5b, restating the Decision Hub's integration, Source Opacity, Confabulation and the Thinker's updating rule (Chapter 4, Sections 4.3.4, 4.5.1, 4.5.2 and 4.3.2). Those three are the B1-B3 Slow-Layer Architectural Commitments:\n\n- **B1 Scalar-Only Delivery** (Chapter 4, Sections 4.3.4 and 4.5.1). The only quantity the Thinker receives from the Decision Hub for a focal Object at time $t$ is the Scalar $V_t$. The source decomposition $(A_t, I_t, M_t)$ is inaccessible: the weighted-sum integration of M3 is many-to-one, so $V_t$ does not determine it, and the Data Processing Inequality bars any processing of $V_t$ from recovering it (M5a).\n- **B2 Evidence Construction** (Confabulation, Chapter 4, Section 4.5.2, and the Confabulation Rationality Lemma). The Thinker converts $V_t$ into an Evidence proposition $E_t$ by selecting the highest-posterior hypothesis in the representable Hypothesis Space $\\mathcal{H}$ as the cause of the felt valuation.\n- **B3 Bayesian Updating Under Source Opacity** (Chapter 4, Section 4.3.2). The Belief Register updates on $V_t$ by the canonical rule and emits $E_t$, regardless of whether $E_t$ is an accurate attribution of the source that led $V_t$.\n\n**Slow-layer parameters.** $\\tau_B$ is the belief-layer time constant. $\\kappa_{self}$ is the dimensionless Self-Coupling strength: the strength of the channel by which the Belief Register's own prior state is recalled from memory and re-enters as Evidence, strictly positive by the Self-Coupling Permanence Principle. $\\Delta$ is the recall lag, the delay at which that recall arrives.\n\n**The coupling map.** Define a map $\\Phi:(V_t, S_t, b_t, \\mathcal{H})\\to E_t$ delivering fast-layer output to slow-layer Evidence. The construction is in three stages.\n\n**Stage 1. Scalar-to-likelihood lift.** Since only $V_t$ is available (B1), the Thinker must lift the Scalar into a likelihood over $\\mathcal{H}$. For each representable hypothesis $H_k\\in\\mathcal{H}$, write the Individual's generative model $P(V_t\\mid H_k, S_t)$. By B2 the lift is evaluated at the observed $V_t$, yielding the likelihood vector\n\n\\[ \\ell_k(t) \\;=\\; P(V_t \\mid H_k, S_t), \\qquad k=1,\\dots,n. \\]\n\nThis is the point at which the collapsed Scalar re-enters the hypothesis-indexed representation. Source tags are not recovered; a source attribution is constructed from priors.\n\n**Stage 2. Bayesian update on the lifted likelihood.** The Belief Register evolves as\n\n\\[ b_{t+\\delta t}(H_k) \\;=\\; \\frac{\\ell_k(t)\\, b_t(H_k)}{\\sum_{j} \\ell_j(t)\\, b_t(H_j)}. \\]\n\nBecause the restricted Hypothesis Space $\\mathcal{H}$ typically omits $H_M$ (the hypothesis that the valuation is M-driven), the posterior concentrates on A-framed or I-framed hypotheses even when $V_t$ was predominantly PM. This is the Confabulation Rationality Lemma in mechanism form under Type I Exclusion. The concentration is the standard behaviour of Bayesian updating under a misspecified model: when the process generating the data lies outside the Hypothesis Space, the posterior concentrates on the set of hypotheses closest to it in Kullback-Leibler divergence (Berk, 1966), and where the updating Individual's own actions shape the data, any belief at which updating comes to rest is concentrated on the Kullback-Leibler minimisers given the data those actions generate (Esponda and Pouzo, 2016). The Confabulation Rationality Lemma's Type II limb appears one stage later, at the self-coupling term of the coupled system below: where $H_M \\in \\mathcal{H}$, the posterior can still concentrate on an A-framed or I-framed hypothesis, because $\\kappa_{self} > 0$ returns the incumbent $\\arg\\max_k b_t(H_k)$ as Evidence on every cycle, the network coupling of Section A.5.7 returns correlated attributions from other nodes, and $\\rho(\\mathcal{H}) \\to 1$ under a complete Hypothesis Space removes the restriction multiplier from $G_{slow}$ without removing the gain. Concentration under Type II Exclusion is therefore driven by the cycle count over which the incumbent is restated, not by the evidential weight of any single restatement. Crediting a restatement as new Evidence is the persuasion bias of DeMarzo, Vayanos and Zwiebel (2003), in which updating that does not adjust for the repetition of information already received weights a signal by how often it is heard rather than by its information content.\n\n**Stage 3. Evidence emission back to the fast layer.** The selected hypothesis becomes an Evidence proposition $E_t = \\arg\\max_k b_{t+\\delta t}(H_k)$, which feeds two downstream processes:\n\n- It updates the Self-Model via Self-Coupling ($\\kappa_{self}$), reinforcing the narrative that generated it through memory-recall endogenous Evidence.\n- It revises the templates under which the Observer classifies the observation stream and reads ambient salience (Section A.5.9, Equation A.5.9-1), and so the Observer's forcing of $M$, through the slow-timescale template channel. This closes the slow loop back onto the fast loop through the Observer. The Decision Hub does not read the Belief Register, and its weights are its own, applied at integration.\n\n**The Interference Term in Evidence emission.** The Confabulation Rationality Lemma specifies the Interference Term $2\\sqrt{P_i P_j}\\cos\\phi_{ij}$ as the residual coherence between competing hypotheses that has not yet decohered to a classical mixture, and defines Epistemic Suspension as the deliberate maintenance of a non-zero Interference Term against closure-demand pressure. In the coupling equations this operates on Stage 3 (Evidence emission), not on Stages 1 or 2. Formally, let $T_{int}(b_t)$ denote the Interference Term evaluated at the current Belief Register. The Evidence emitted to the fast layer is the pair of the maximum-posterior hypothesis and an emission strength $\\omega(T_{int})$ that decreases as $T_{int}$ rises:\n\n\\[ E_t = \\big(\\arg\\max_k b_t(H_k),\\; \\omega(T_{int}(b_t))\\big), \\qquad \\omega'(T_{int})<0. \\]\n\nThe argmax is written here over $b_t$ where Stage 3 writes it over $b_{t+\\delta t}$, and the two coincide in the continuous-time limit in which the coupled system below is written; the pair given here is the fuller form of the Stage 3 emission and not a second object. The interpretation is exact: when $T_{int}$ is large (Epistemic Suspension sustained), the maximum-posterior hypothesis is emitted provisionally rather than as fixed Evidence, and its effect on the template-coded forcing $\\mu(b_t)$ is correspondingly muted. When $T_{int}\\to 0$ (Individual Fixed Point), $\\omega\\to 1$ and the emitted hypothesis acts as Evidence with full strength, which is the formal form of Bayesian Lock-In. Prose derivation: Chapter 11, Section 11.4.4; Chapter 18, Section 18.5.1.\n\n**Formal statement of the coupling.** Let $\\tau_B\\gg\\tau_S\\gg\\tau_V\\gg\\tau_M$ be the belief-layer time constant. The coupled system is\n\n\\[\n\\begin{aligned}\n\\tau_M \\dot M_t &= -M_t + \\mu(b_t) + \\xi_M, \\qquad \\mu(b_t) \\equiv \\alpha\\, m_{obs}(t; T(b_t)) + \\kappa_S(T(b_t))\\, S_t,\\\\\n\\tau_V \\dot V_t &= -V_t + w_A A_t + w_I I_t + \\beta M_t + \\xi_V,\\\\\n\\tau_S \\dot S_t &= -S_t + \\gamma\\,\\sigma(V_t) + \\xi_S,\\\\\n\\tau_B \\dot b_t(H_k) &= r_t\\, b_t(H_k)\\!\\left[\\ell_k(V_t,S_t) - \\bar\\ell(V_t,S_t)\\right] + \\kappa_{self}\\!\\left[b_{t-\\Delta}(H_k) - b_t(H_k)\\right] + \\eta_k,\n\\end{aligned}\n\\]\n\nwhere $\\bar\\ell(V_t,S_t) = \\sum_j \\ell_j(V_t,S_t)\\, b_t(H_j)$ is the mean-likelihood term that closes the replicator form of Bayes' rule.[^replicator] $\\ell_k$ carries the raw likelihood throughout the appendix and never a log-likelihood: it is what Stage 1 constructs, what Stage 2's normalised update requires, and what the entrywise positivity of $v_k$ in the Monotone Belief-Race Lemma rests on. The consequence for the additive network sum is recorded at N2. Two properties of this form matter architecturally:\n\n- The replicator block $b_t[\\ell_k - \\bar\\ell]$ preserves $\\sum_k b_t(H_k) = 1$ automatically, so no explicit normalisation is needed at each step.\n- The delay-feedback block $\\kappa_{self}[b_{t-\\Delta} - b_t]$ also preserves the simplex, because it sums to zero over $k$ whenever the delayed and current distributions are both on the simplex. The earlier additive form could in principle drift off the simplex, and the delay-feedback form fixes this exactly while retaining the memory-recall endogeneity the Self-Coupling Permanence Principle requires.\n\nThe Belief Register returns to the fast layer through the Observer and not through the Decision Hub. The Thinker writes the template state $T(b_t)$ on the slow timescale from the Belief Register it maintains; the Observer computes under those templates; and the Belief Register's state therefore enters the $M$ equation as the template-coded forcing $\\mu(b_t)$, and $V$ through $\\beta$ (Section A.5.9, Equation A.5.9-1). The Decision-Hub weights are constants on the fast timescale, as in Section A.4, and do not depend on $b_t$; the salience-dependence of $w_M$ introduced at Section A.9 is a dependence on $S$ and not on the Belief Register. The Thinker's direct input $I_t$ carries its current posterior as an input and is treated as exogenous on the fast timescale, as in Section A.4.[^delay_feedback]\n\n[^delay_feedback]: The self-coupling term is written in delay-feedback form rather than as an additive delayed prior so that the Belief Register remains on the probability simplex under the coupled dynamics. An equivalent formulation renormalises an additive delayed prior at each step; the two coincide at equilibrium and differ only in transient behaviour, which is a specialist matter for the functional-form commitment named below.\n\n[^replicator]: The continuous-time replicator form of Bayesian updating standardly takes the log-likelihood as the fitness term; writing the block with the raw likelihood ℓ_k is a monotone reparameterisation that preserves the fixed points and the simplex invariance but alters transient rates. The functional-form commitment named under Residual specialist work fixes this choice. The additive noise terms η_k are likewise understood as constrained to sum to zero over k, so that the noise respects the simplex.\n\n**Recruitment of the Thinker.** Ground-Resolution is not invoked on every cycle (Chapter 4, Section 4.3.2). The Thinker is recruited by an open question: the Belief Register holds no committed posterior for the focal Object, or the Scalar $V_t$ departs from the valuation the committed posterior predicts, or from the value the Decision Hub's cached-value store holds for the context. Write $\\hat V_t$ for the predicted valuation. Recruitment is event-driven: it occurs at an observation or acquisition event at which $V_t$ departs from $\\hat V_t$, and at a recall of an unresolved question. In the continuous-stream approximation of A.5.2, $r_t \\in [0,1]$ is the rate of recruitment those events and recalls produce, with $r_t = 1$ where no committed posterior exists. It is not a function of the instantaneous departure $|V_t - \\hat V_t|$, which vanishes at any fixed point of the continuous system: the departures that recruit occur at the events the continuous stream averages over. The rate multiplies the replicator block, so the Belief Register is written only where the Thinker is recruited. The Self-Coupling block is not gated by recruitment, and recall is itself a route to recruitment. The Thinker can recall an unresolved question or assemble a new one through Imagination, and an Object held unresolved is an open question on the same terms as one perception delivers (Chapter 4, Section 4.3.2). Any hypothesis can therefore be recalled, and recall falls most often on the most urgent unresolved questions, which is rumination: an unresolved question recalled when the Object is out of the field recruits the Thinker without any fresh observation. Nor is the read side gated: the Observer conditions its computation on $b_t$ at every cycle (Chapter 4, Section 4.3.6), so $\\mu(b_t)$ enters the $M$ equation whatever the value of $r_t$.\n\n**The recruitment rule on the two branches.** One rule produces opposite behaviour on the two branches of the Fold interval.\n\nOn the low branch, an Object that draws no Salience produces no signal, and an Object whose valuation the committed posterior or the cached-value store already predicts produces no departure; in both cases $r_t \\approx 0$ and nothing is written. The habitual route belongs to this branch. Habituation lowers the Salience of a familiar Object, so $\\beta M$ at that Object is small, and action-selection runs on the cached-value store without recruiting the Thinker, so the habitual route contributes no term to $G$ or to $G_{slow}$. The Thinker is recruited onto a habit only where the habit no longer serves the deficit it was conditioned on, or fires in a context it was not conditioned for. Because the cached-value store is outcome-insensitive, that mismatch reaches the Thinker through the Scalar of a competing valuation or through ordinary deliberative intake, not through the habit itself. Where the cached value was itself conditioned by M-driven selection, an attempt at revision directs attention back onto the Object, and where Models are in view the revision re-ignites $M$.\n\nOn the inflated branch, the Belief Register sits near a vertex of the simplex on an A-framed or I-framed hypothesis, which predicts two things: the level of the valuation of the focal Object, which each cycle confirms because the Scalar is source-opaque (Chapter 4, Section 4.4), and the closure of that valuation on acquisition. The M-component carries no closing term (M5b), and each acquisition or observation resets the Reference-Set (A.5.2, A.9.6), so at each such event $V_t$ departs from $\\hat V_t$ and the Thinker is recruited; between events, recall of the unresolved question through $\\kappa_{self}$ recruits the Thinker again. Ground-Resolution then resolves onto the incumbent hypothesis again, under Type I or Type II Exclusion, and at $T_{int} \\to 0$ the emission carries $\\omega \\to 1$. Recruitment on the inflated branch therefore confirms the incumbent hypothesis rather than relieving the loop. The gate stays open for as long as the Object remains in the field or is recalled, and every pass through it writes Bayesian Lock-In. $G_{slow}$ is evaluated at the operating point with the factors $r^{*}$ and $b_{dom}(1-b_{dom})$. The recruitment factor is high on the inflated branch and near 0 on the low branch for Objects that do not recruit. The sensitivity factor is largest while the Belief Register is in transit between vertices and small near a vertex. Near a vertex on the inflated branch the slow loop therefore carries little gain: the Belief Register barely moves, and the Belief is held by the recruitment that re-settles its question on every pass and by the templates it fixes, under which the fast loop does the compounding. The slow loop carries its largest gain in the decohering transit, while a Belief is forming or breaking up.\n\n**At the release fold.** When falling forcing carries the system through the release boundary (A.5.3), $V_t$ drops to the A-I functional baseline, far below the level the incumbent hypothesis predicts. The drop is a departure at an event, so the Thinker is recruited, and the incumbent's likelihood falls with it: the replicator block moves mass from the incumbent to the hypothesis next most supported by the lowered $V_t$, while recall through $\\kappa_{self}$ returns the incumbent as Evidence and slows that movement without reversing it. How much mass the successor receives is set by the emission factor $\\omega(T_{int})$. Under closure-demand decoherence, $\\omega \\to 1$ and the successor is committed at near-certainty, so the Belief Register passes from one vertex of the simplex to another, and the templates revised toward the successor carry Salience onto the Objects that successor names; where $H_M$ is absent or not recalled, the successor is itself A-framed or I-framed. Under Epistemic Suspension the Interference Term is sustained, $\\omega$ stays low, and mass remains spread across the competing hypotheses, so the successor is emitted provisionally and its effect on $\\mu(b_t)$ is muted. The valuation the Fold removes is therefore not lost: it is transduced into the acts of the collapse and into this revision of the Belief Register, and the degree of Epistemic Suspension at that moment fixes whether the revision lands as a new commitment or as an open question.\n\n**Where a relaxing M has gone.** The relaxation term of (A.4-1) does not remove a signal from the books. While $M$ is raised it passes continuously into $V$ through $\\beta$. $V$ is spent in the selected act, which draws on $\\mathcal{E}_i$ (E1), and passes into $S$ through $\\gamma\\sigma(V)$. Where $V_t$ recruits the Thinker it is written into $b_t$ through Stage 2 and returns to the Observer through $T(b_t)$. Under repetition, the selection $V$ drives is conditioned into the cached-value store. Relaxation is the node returning to rest after its content has been transduced onward, as the conservation discipline of Chapter 4, Section 4.1 requires. An Object that never drew Salience generated no signal, and nothing upstream has stopped. $S$ relaxes on the same terms: the salience the realised valuation produced has already returned to the Individual's own $M$ through $\\kappa_S S$ and entered the observation streams of the Individuals who read that field, which is the Observability channel closed at A.5.7.3.\n\nProse derivation: Chapter 4, Sections 4.3.2, 4.3.6 and 4.4.\n\n**Two coupled loop gains.** Linearising around a joint fixed point $(M^{*}, V^{*}, S^{*}, b^{*})$ yields a block Jacobian\n\n\\[\nJ \\;=\\; \\begin{pmatrix} J_{fast} & C_{sf} \\\\ C_{fs} & J_{slow} \\end{pmatrix},\n\\]\n\nwhere $J_{fast}$ is the 3×3 block of Section A.5, $J_{slow}$ is the $n\\times n$ replicator-plus-self-coupling block, and $C_{sf}, C_{fs}$ are the cross-coupling blocks generated by $\\partial\\mu/\\partial b$ (slow-to-fast, through the Observer) and $\\partial\\ell/\\partial V, \\partial\\ell/\\partial S$ (fast-to-slow). The Slow-Layer Loop Gain is\n\n\\[ G_{slow} \\;=\\; r^{*}(\\kappa_{self})\\cdot\\rho(\\mathcal{H})\\cdot b_{dom}(1-b_{dom})\\cdot\\left\\|\\frac{\\partial\\ell}{\\partial V}\\right\\|\\cdot\\beta_{eff}\\left\\|\\frac{\\partial \\mu}{\\partial b}\\right\\|\\cdot\\omega(T_{int}), \\]\n\nwhere:\n\n- $r^{*}(\\kappa_{self})$ is the recruitment rate at the operating point, non-decreasing in $\\kappa_{self}$ because recall of an unresolved question is a route to recruitment;\n- $\\rho(\\mathcal{H})$ is the Restriction-Induced Concentration Factor from the Confabulation Rationality Lemma (larger when $\\mathcal{H}$ omits $H_M$);\n- $b_{dom}(1-b_{dom})$ is the sensitivity of the Belief Register's dominant coordinate to the likelihood channel, the factor the cross-cycle orientation condition writes, with its multi-hypothesis analogue in its place where the mass is not lumped on one coordinate; the factor is largest while the Belief Register is in transit between vertices and tends to 0 at a vertex;\n- $\\omega(T_{int})\\in[0,1]$ is driven to its minimum by Epistemic Suspension and to 1 by closure-demand decoherence;\n- $\\beta_{eff} = \\beta(1-p(V,S))$ is the Decision Hub weight on M that survives I-Override interception (A.6.4). It enters because the cycle reaches $V$ through that weight, so the gate that lowers $G_{eff}$ lowers $G_{slow}$ by the same factor.\n\nThe Self-Coupling strength enters through the recruitment rate and not as a factor of its own. The delay-feedback term $\\kappa_{self}[b_{t-\\Delta} - b_t]$ is zero at every stationary state and has zero gain at zero frequency, so it cannot move a zero-eigenvalue crossing directly; by the Monotone Belief-Race Lemma it rescales relaxation and supplies no rotation. What the term supplies at the Fold is recruitment. Recall of the unresolved question re-opens the gate on the replicator block between observation events, and the replicator block carries the likelihood channel through which the cross-loop closes.\n\nThe name records where the gain is *bounded*, not where its cycle runs. The cycle the expression traverses is $b \\to \\mu \\to M \\to V \\to \\ell \\to b$: it leaves the Belief Register through the template channel $\\partial\\mu/\\partial b$, which is the Observer's read of it, enters $V$ through $\\beta$, passes through the fast layer, and returns through the likelihood channel $\\partial\\ell/\\partial V$. Those two factors are the cross-blocks $C_{sf}$ and $C_{fs}$ of the block Jacobian. $G_{slow}$ is therefore the gain of the fast-slow cross-loop as the slow layer governs it, and the slow block contributes no cycle of its own, which is the Monotone Belief-Race Lemma's result stated in gain terms rather than spectral ones. $G_{cross}$ accordingly collects what remains once that leading product is taken, the higher-order cross-block terms, and is not a second copy of it.\n\nThe joint stability condition is\n\n\\[ G_{joint} \\;=\\; G_{eff} + G_{slow} + G_{cross} \\;<\\; G_{crit}^{joint}, \\]\n\nwith $G_{cross}$ the residual higher-order cross-block terms. This is the quantitative form of the claim that Bayesian Lock-In adds destabilising pressure to a supercritical fast loop: with the cross-channels open, Evidence emitted at all, and the Thinker recruited ($r^{*} > 0$), $G_{slow} > 0$, so the joint system can be supercritical even where the fast layer alone would not be. The added pressure is greatest in the decohering transit, where $b_{dom}(1-b_{dom})$ is largest, and small near a vertex. On the inflated branch the recruitment has an architectural floor. $\\kappa_{self} > 0$ by the Self-Coupling Permanence Principle, and recall of the unresolved question through the self-coupling recruits the Thinker between events, so $r^{*}(\\kappa_{self}) > 0$ for as long as the Object remains in the field or is recalled. The floor is architectural in the recruitment factor and contingent in the emission factor, and the difference is what makes Epistemic Suspension an intervention rather than a palliative: $\\kappa_{self}$ cannot be reduced, so no Individual can decline to have their own prior state recalled as Evidence, but $\\omega(T_{int})$ can be driven down, and driving it down attenuates every path by which the recalled state reaches the fast layer. Lock-In is therefore structural in the sense that it requires no contingency to arise, and defeasible in the sense that a sustained Interference Term suppresses the gain it produces.\n\nThe decomposition G_joint = G_eff + G_slow + G_cross is presented here as a leading-order engineering heuristic for weakly coupled fast and slow loops, not as the linearised stability condition of the full coupled block-Jacobian. The exact stability condition is given by the largest real eigenvalue of the full coupled matrix; the additive form is its small-cross-coupling expansion: G_slow carries the leading cross-coupling product, itself of order ‖C_sf‖ · ‖C_fs‖, and G_cross stands for the corrections of higher order in the cross-coupling norms, left unspecified in the qualitative treatment. The same caveat applies to the five-term three-layer decomposition $G_{total}^{(3)}$ introduced in §A.5.7.4 and to the seven-term possession-coupled decomposition $G_{total}^{(H)}$ of (A.9.5-2). The disclaimer is restated at §A.9.5 with the additivity heuristic's domain of validity.\n\n**The Knowledge Patch's three-channel footprint.** The Knowledge Patch's full formal footprint is now visible in three architecturally distinct places:\n\n- $G_{eff} = G(1 - p(V,S))$ at the fast layer (I-Override gate interception), with $G_{slow}$ attenuated by the same factor because its cycle enters $V$ through the Decision Hub weight.\n- $\\rho(\\mathcal{H})$ reduction at the slow layer (AIM Vocabulary Acquisition enlarging $\\mathcal{H}$).\n- $\\omega(T_{int})$ reduction at the slow layer (Epistemic Suspension sustaining the Interference Term).\n\nThese three channels operate at architecturally distinct points, and they are the points at which the Knowledge Patch's operations (Chapter 18; Chapter 2, Knowledge Patch) act within one Individual: AIM Vocabulary Acquisition at the second, Epistemic Suspension at the third, and the diagnostic operations the Thinker carries through the I-Override gate at the first. The Push-Pull Obligation Principle acts at the first as well, through consequence-free refusal at the I-Override gate, and beyond the Individual at the network Evidence channel, through the attenuation of demand-legitimacy evidence (Section A.6.5).\n\n**Operationalisation of $\\rho(\\mathcal{H})$.** The Confabulation Rationality Lemma treats the restricted Hypothesis Space as the structural input to sincere false belief but does not commit to a scalar measure of restrictedness. Two candidate operationalisations are tractable and consistent with the Confabulation Rationality Lemma's derivation:\n\n- **KL-divergence form.** Let $P^{*}$ be the unrestricted Bayes posterior computed over the full Hypothesis Space $\\mathcal{H}^{*}$ (including $H_M$), and let $P^{\\mathcal{H}}$ be the posterior computed over the restricted $\\mathcal{H}\\subset\\mathcal{H}^{*}$. Take $P^{\\mathcal{H}}$ to be $P^{*}$ conditioned on $\\mathcal{H}$, $P^{\\mathcal{H}}(h) = P^{*}(h)/P^{*}(\\mathcal{H})$ for $h \\in \\mathcal{H}$, which is the Bayes posterior over $\\mathcal{H}$ when the prior over $\\mathcal{H}$ is the unrestricted prior renormalised. Define $\\rho(\\mathcal{H}) = \\exp(D_{KL}(P^{\\mathcal{H}}\\|P^{*})) = 1/P^{*}(\\mathcal{H})$, the second equality holding because $P^{\\mathcal{H}}/P^{*} = 1/P^{*}(\\mathcal{H})$ on the support of $P^{\\mathcal{H}}$. The arguments are taken in this order because $D_{KL}(P\\|Q)$ is finite only when $P$ places no mass where $Q$ places none (Cover and Thomas, 1991), and $P^{*}$ places mass on $H_M$ where $P^{\\mathcal{H}}$ places none. This makes $\\rho(\\mathcal{H})=1$ when $\\mathcal{H} = \\mathcal{H}^{*}$ (no restriction) and grows without bound as $P^{*}(\\mathcal{H}) \\to 0$, that is, as the unrestricted posterior places its mass on the hypotheses $\\mathcal{H}$ omits, so that the restricted posterior concentrates on hypotheses the unrestricted posterior would deprecate.\n- **Dimensionality form.** Define $\\rho(\\mathcal{H}) = |\\mathcal{H}^{*}|/|\\mathcal{H}|$, which is cruder but directly measurable whenever the hypothesis catalogue is enumerated. Useful for coarse empirical work such as population-level $\\mathcal{H}$ audits before and after AIM Vocabulary Acquisition.\n\nThe KL form is preferred for theoretical work because it respects the underlying probability structure; the dimensionality form is preferred for empirical work because it is directly countable. The choice is a specialist commitment; calibration can proceed under either, with the KL form equal to the dimensionality form whenever the unrestricted posterior is uniform over $\\mathcal{H}^{*}$, since then $P^{*}(\\mathcal{H}) = |\\mathcal{H}|/|\\mathcal{H}^{*}|$.\n\n**Likelihood functional form.** The three candidate families (softmax, Gaussian, logistic) are natural starting points, with softmax recommended as the default because it is standard in decision models and because it yields a tractable closed form for $\\|\\partial\\ell/\\partial V\\|$ in the stability analysis. The qualitative architecture (slow loop gain adds to fast loop gain) is robust across the three choices; quantitative predictions depend on the commitment and this is a specialist matter.\n\n**The Monotone Belief-Race Lemma *(qualitative result)*.** The slow block cannot generate oscillation of its own, and the impossibility is entailed by B3 rather than assumed. Because the likelihood vector is content-agnostic, $\\ell_k = \\ell_k(V_t, S_t)$ with no dependence on $b_t$, the linearisation of the replicator block at any point of the simplex has the form $J_{slow} = D - uv^{\\top}$, with $D$ real diagonal ($D_{kk} = \\ell_k - \\bar\\ell$) and $u_k = b_k$, $v_k = \\ell_k$ entrywise positive. Conjugating by $Q = \\mathrm{diag}\\!\\big(\\sqrt{u_k/v_k}\\big)$ gives $Q^{-1}(D - uv^{\\top})Q = D - ww^{\\top}$ with $w_k = \\sqrt{u_k v_k}$, a symmetric matrix, so the spectrum of $J_{slow}$ is real at every interior Belief Register state and for every hypothesis count. At a boundary state, where some $b_k = 0$, the conjugation is unavailable because $Q$ is singular; there the vanishing rows lose their rank-one term, $J_{slow}$ is triangular, and the spectrum is real by inspection. At a vertex $b = e_j$ it is exactly $\\{-\\ell_j\\}\\cup\\{\\ell_k - \\ell_j\\}_{k\\neq j}$. Architecturally: under content-agnostic updating each hypothesis competes only against the belief-weighted mean likelihood, a race refereed independently of the runners' current standing, and such a race sorts monotonically toward the best-supported hypothesis; it cannot cycle. For the Belief layer to rotate, likelihoods would have to depend on hypothesis prevalence with intransitive structure (each hypothesis gaining support because another is currently held, around a closed cycle), which is a violation of B3 and of the content-agnosticism of Bayesian Updating (Chapter 4, Section 4.3.2), not a parameter regime of the architecture. The delay-feedback self-coupling preserves the result at every recall lag. The term $\\kappa_{self}[b_{t-\\Delta} - b_t]$ acts as the same scalar on every coordinate, so the characteristic function of the linearised slow block factors over the eigenvalues of $J_{slow}$, and writing $\\nu$ for one of them (real, by the result above) the corresponding mode obeys $\\tau_B\\lambda = \\nu + \\kappa_{self}\\big(e^{-\\lambda\\Delta} - 1\\big)$. On the imaginary axis, $\\lambda = ix/\\Delta$ with $x$ real, the real part of this equation reads $\\nu = \\kappa_{self}(1 - \\cos x)$, which is non-negative because $\\kappa_{self} > 0$; a mode that is stable without the delay, $\\nu < 0$, therefore has no imaginary-axis root at any $\\Delta$. More directly, a root with $\\mathrm{Re}\\,\\lambda \\geq 0$ has $|e^{-\\lambda\\Delta}| \\leq 1$, so $\\mathrm{Re}(\\tau_B\\lambda) \\leq \\nu - \\kappa_{self} + \\kappa_{self} = \\nu < 0$, a contradiction, and every root of a mode with $\\nu < 0$ lies in the open left half-plane. A mode with $\\nu > 0$ already has a positive real root, because $f(\\lambda) = \\tau_B\\lambda - \\nu - \\kappa_{self}\\big(e^{-\\lambda\\Delta} - 1\\big)$ is negative at $\\lambda = 0$ and grows without bound along the positive real axis. This is the stability criterion for the scalar delay equation (Hayes, 1950): with coefficients $a = (\\nu - \\kappa_{self})\\Delta/\\tau_B$ and $b = \\kappa_{self}\\Delta/\\tau_B > 0$, the criterion reduces to $a + b < 0$, which is $\\nu < 0$, independent of $\\Delta$. It is the scalar case of the result for positive time-delay systems, which are asymptotically stable if and only if the delay-free system is, whatever the delay, and whose dominant root is always real (Ebihara, Peaucelle, Arzelier and Gouaisbaut, 2014). The memory channel therefore cannot rotate the Belief layer for any values of $\\kappa_{self}$, $\\Delta$ and $\\tau_B$: it rescales relaxation rates, the dominant root moving toward zero from below as the recall lag grows, and supplies no rotation. The same bound holds for a recall distributed over any kernel of non-negative weight and unit mass, whose Laplace transform has modulus at most one on the closed right half-plane, so the result does not depend on the single discrete-lag form. It does depend on the sign of the self-coupling: a negative $\\kappa_{self}$ would be delayed negative feedback and could rotate the mode, and the Self-Coupling Permanence Principle excludes it. (The symbol $T_{int}$ is reserved for the Interference Term of A.5.6; the diagonal conjugating matrix of this proof is written $Q$.)\n\n**The release rate at a decohered operating point *(qualitative reading)*.** At a vertex $b = e_j$ the replicator block's eigenvalue in the direction of $H_k$ is $r(\\ell_k - \\ell_j)$, the recruitment rate gating the block. Where a successor is better supported, $\\ell_k > \\ell_j$, the corresponding mode of the delay equation in the Monotone Belief-Race Lemma has a positive real root, and for a slow release ($\\lambda\\Delta \\ll 1$) that root is, to leading order,\n\n\\[ \\lambda_{rel} \\;\\approx\\; \\frac{r\\,(\\ell_k - \\ell_j)}{\\tau_B + \\kappa_{self}\\,\\Delta}. \\]\n\nThree readings follow. With $r = 0$ the rate vanishes. A Belief onto which the Thinker is not recruited is held rather than lost, because the replicator block is gated off and the self-coupling term is zero at a held state. The rate scales with the likelihood advantage of the successor, so Evidence that fits incumbent and successor alike moves nothing. Recall enters only the denominator, through the product $\\kappa_{self}\\Delta$, so entrenchment slows a release and never reverses it, which is the Lemma's result stated as a rate. The departure from the vertex starts from the residual mass $1 - b_j$, so its onset lengthens as the restatement count of Stage 2 deepens the incumbent; this is the slow-layer correspondent of the cascade velocity vanishing at the endpoints (A.5.8.2). The leading-order root slightly underestimates the exact root of the mode equation, and the error grows with $\\lambda\\Delta$.\n\n**A single update without renewal *(qualitative reading)*.** Where one recruited update moves the Belief Register from $b_0$ to $b_1$ and no further discriminating Evidence follows, the replicator block is idle and the self-coupling block alone acts. Under it the quantity $b(t) + (\\kappa_{self}/\\tau_B)\\int_{t-\\Delta}^{t} b(s)\\,ds$ is conserved, so the Belief Register settles at\n\n\\[ b_\\infty \\;=\\; \\frac{b_1 + (\\kappa_{self}\\Delta/\\tau_B)\\, b_0}{1 + \\kappa_{self}\\Delta/\\tau_B}, \\]\n\nkeeping the share $1/(1 + \\kappa_{self}\\Delta/\\tau_B)$ of the shift. Recall gives part of an isolated update back and never all of it, which is the sense in which it slows a move without reversing it. The group that sets the retained share is the group that slows release, so the entrenchment that slows a release also discounts each single update; repeated updates accumulate the residues. Prose derivation: Chapter 18, Section 18.15.2.\n\n**The cross-cycle orientation condition.** The joint Jacobian couples the two blocks through two entries: $\\partial\\mu/\\partial b$ on the dominant coordinate, the template channel of Stage 3, and $\\partial\\dot b_{dom}/\\partial V = b_{dom}(1-b_{dom})\\,(\\partial\\ell_{dom}/\\partial V - \\partial\\ell_{rest}/\\partial V)$, the likelihood channel of Stage 1 lumped onto that coordinate. Their product is the sign of the cross-cycle $b \\to \\mu \\to M \\to V \\to \\ell \\to b$, and the spectral results below require that product to be non-negative: the cross-cycle is positive feedback at the operating point. Both factors are fixed in sign at a decohered operating point. By B2 the dominant hypothesis is the one under which the observed valuation is most likely, so its likelihood is non-decreasing in $V$ relative to the hypotheses it has displaced, and by Stage 3 the templates revised toward the emitted hypothesis sharpen the Observer's reading of the Objects that hypothesis names, so $\\partial\\mu/\\partial b_{dom} \\geq 0$. Where both factors are negative a diagonal similarity restores the same sign pattern. The condition is a commitment on the generative models of Stage 1 of the same kind as the sigmoidal commitment on $\\sigma$ at the fast layer: the sign-indefinite case, in which the dominant hypothesis's likelihood falls in $V$ at the operating point, is a restoring cross-cycle and lies with Task 12b.\n\n**Bifurcation-type preservation *(qualitative result)*.** The architectural properties that forced the Saddle-Node Default at the fast layer (no self-termination in M5b, Source Opacity suppression of error-correction in M5a, monotone Concealment Infrastructure) have slow-layer analogues in B1 through B3, and the Monotone Belief-Race Lemma sharpens the analogy into a spectral statement: the slow block contributes gain and never rotation. $\\kappa_{self} > 0$ is one-signed, restriction of $\\mathcal{H}$ is monotone in the direction of cascade concentration until forced visibility collapses $\\rho(\\mathcal{H})$ discontinuously, and $\\omega(T_{int})$ is bounded and monotone, shifting the location of $G_{crit}^{joint}$ without introducing a restoring force. At a decohered operating point (the Belief Register within a neighbourhood of a vertex of the simplex, the regime of the Calcified Phase) the Belief Register lumps onto its dominant-mass coordinate, the cross-couplings $\\partial\\ell/\\partial V$ and $\\partial\\mu/\\partial b$ enter through that single coordinate with the one-signed orientation the cross-cycle orientation condition fixes, and the reduced joint Jacobian is a Metzler matrix, all off-diagonal entries non-negative. By Perron-Frobenius theory for Metzler matrices the spectral abscissa is attained by a real eigenvalue, so the first loss of stability of the joint system is a zero-eigenvalue (steady-state) crossing and never a Hopf pair, and the non-generic steady-state alternatives are excluded by the non-zero constant forcing and the absence of odd symmetry exactly as at the fast layer. The joint bifurcation at a decohered operating point is therefore a Saddle-Node as a derived result rather than an analogy. At interior operating points (sustained Interference Term, the Epistemic Suspension regime) the Monotone Belief-Race Lemma still denies the slow block any rotation of its own; the residual question is the alignment of the cross-loop residues, that case is precisely the regime in which $\\omega(T_{int})$ is being driven down and $G_{slow}$ suppressed, and its exhaustive characterisation belongs to Task 11.\n\n**What A.5.6 closes.** This specification discharges Task 5 of Section A.7:\n\n- The slow layer is written in the same SDE language as the fast layer, so joint Routh-Hurwitz analysis is available.\n- The coupling uses only primitives already defined in the AIM Framework, so no new architectural commitment is introduced.\n- The Confabulation Rationality Lemma's restricted-$\\mathcal{H}$ result becomes the mechanism by which $V_t$ becomes $E_t$, which was the open gap.\n- The Self-Coupling Permanence Principle supplies the $\\kappa_{self}>0$ floor. Through recall of the unresolved question it keeps the Thinker recruited on the inflated branch, so $r^{*}(\\kappa_{self})>0$ and $G_{slow}$ is strictly positive there, recovering the architectural claim that Bayesian Lock-In is structural rather than contingent.\n\n**Residual specialist work.** Four items remain genuinely empirical rather than derivational:\n\n- Functional-form commitment for $\\ell_k(V, S)$. The derivation is agnostic between Gaussian, log-concave, and softmax families; picking one is a specialist choice with tractable consequences for $\\partial\\ell/\\partial V$.\n- Calibration of $\\kappa_{self}$. The Self-Coupling Permanence Principle establishes $\\kappa_{self}>0$; the magnitude, the recall lag $\\Delta$, and the dependence of the recruitment rate $r^{*}$ on recall are a measurement problem traceable to existing Bayesian Self-Model literature. The dimensionless group $\\kappa_{self}\\Delta/\\tau_B$ formed from them, together with $\\nu/\\kappa_{self}$, sets how far the memory channel slows belief relaxation; by the Monotone Belief-Race Lemma the delay self-coupling supplies no rotation at any value of the group.\n- Calibration of $\\rho(\\mathcal{H})$ across populations with and without AIM Vocabulary Acquisition. This is the single most policy-consequential measurement, because it quantifies the Patch's slow-layer effect.\n- Calibration of $\\omega(T_{int})$, which governs the effect of the Interference Term on Stage 3 emission and quantifies the Patch's Epistemic Suspension channel.\n\nWith those four quantities in hand, the joint stability condition $G_{joint}<G_{crit}^{joint}$ becomes computable, and Task 5 ceases to be an architectural extension and becomes the same kind of calibration exercise as Tasks 3a through 3c.",
+   "chars": 41966,
+   "content_sha": "36f88cbe70146760de7937a0f4036c9c94a27c18a858cd373f2b470a929a047d",
+   "embed_header": "[Treatise, Appendix A: The Mathematical Structure of the AIM System > A.5 Emergence and the Loop-Gain Condition > A.5.6 The Fast-to-Slow Coupling]",
+   "chunks": [
+    {
+     "index": 0,
+     "start": 0,
+     "end": 1261
+    },
+    {
+     "index": 1,
+     "start": 1263,
+     "end": 2320
+    },
+    {
+     "index": 2,
+     "start": 2322,
+     "end": 4254
+    },
+    {
+     "index": 3,
+     "start": 4256,
+     "end": 4612
+    },
+    {
+     "index": 4,
+     "start": 4614,
+     "end": 6434
+    },
+    {
+     "index": 5,
+     "start": 6436,
+     "end": 8021
+    },
+    {
+     "index": 6,
+     "start": 8023,
+     "end": 9888
+    },
+    {
+     "index": 7,
+     "start": 9890,
+     "end": 11687
+    },
+    {
+     "index": 8,
+     "start": 11689,
+     "end": 12201
+    },
+    {
+     "index": 9,
+     "start": 12203,
+     "end": 14177
+    },
+    {
+     "index": 10,
+     "start": 14179,
+     "end": 15265
+    },
+    {
+     "index": 11,
+     "start": 15267,
+     "end": 17031
+    },
+    {
+     "index": 12,
+     "start": 17033,
+     "end": 18518
+    },
+    {
+     "index": 13,
+     "start": 18520,
+     "end": 20381
+    },
+    {
+     "index": 14,
+     "start": 20383,
+     "end": 22059
+    },
+    {
+     "index": 15,
+     "start": 22061,
+     "end": 23046
+    },
+    {
+     "index": 16,
+     "start": 23048,
+     "end": 24500
+    },
+    {
+     "index": 17,
+     "start": 24502,
+     "end": 25934
+    },
+    {
+     "index": 18,
+     "start": 25936,
+     "end": 26900
+    },
+    {
+     "index": 19,
+     "start": 26902,
+     "end": 28496
+    },
+    {
+     "index": 20,
+     "start": 28498,
+     "end": 29454
+    },
+    {
+     "index": 21,
+     "start": 29456,
+     "end": 31237
+    },
+    {
+     "index": 22,
+     "start": 31238,
+     "end": 33141
+    },
+    {
+     "index": 23,
+     "start": 33142,
+     "end": 34271
+    },
+    {
+     "index": 24,
+     "start": 34273,
+     "end": 36109
+    },
+    {
+     "index": 25,
+     "start": 36111,
+     "end": 37518
+    },
+    {
+     "index": 26,
+     "start": 37520,
+     "end": 39259
+    },
+    {
+     "index": 27,
+     "start": 39260,
+     "end": 40572
+    },
+    {
+     "index": 28,
+     "start": 40574,
+     "end": 41966
+    }
+   ],
+   "terms": [
+    "AIM Framework",
+    "AIM Vocabulary Acquisition",
+    "B1-B3 Slow-Layer Architectural Commitments",
+    "Bayesian Lock-In",
+    "Bayesian Updating",
+    "Belief",
+    "Belief Register",
+    "Common-Currency Integration",
+    "Concealment Infrastructure",
+    "Confabulation",
+    "Confabulation Rationality Lemma",
+    "Data Processing Inequality",
+    "Decision Hub",
+    "Epistemic Suspension",
+    "Evidence",
+    "Ground-Resolution",
+    "Hypothesis Space",
+    "I-Override",
+    "Imagination",
+    "Individual",
+    "Individual Fixed Point",
+    "Interference Term",
+    "Knowledge",
+    "Likelihood",
+    "Monotone Belief-Race Lemma",
+    "Object",
+    "Observability",
+    "Observer",
+    "Posterior",
+    "Push-Pull Obligation Principle",
+    "Restriction-Induced Concentration Factor",
+    "Saddle-Node Default",
+    "Salience",
+    "Self-Coupling Permanence Principle",
+    "Self-Model",
+    "Slow-Layer Loop Gain",
+    "Source Opacity",
+    "Thinker"
+   ],
+   "cites": [
+    "12#12.3",
+    "13#13.2.2",
+    "13#13.3.3",
+    "18#18.4",
+    "4#4.3.4",
+    "4#4.5.1",
+    "4#4.5.2",
+    "4#4.3.2",
+    "appendix-a#a.5.7",
+    "appendix-a#a.5.9",
+    "11#11.4.4",
+    "18#18.5.1",
+    "appendix-a#a.4",
+    "appendix-a#a.9",
+    "4#4.3.6",
+    "4#4.4",
+    "4#4.1",
+    "appendix-a#a.5",
+    "appendix-a#a.5.7.4",
+    "appendix-a#a.9.5",
+    "appendix-a#a.6.5",
+    "18#18.15.2",
+    "appendix-a#a.7"
+   ],
+   "defines": [
+    "AIM Vocabulary Acquisition",
+    "B1-B3 Slow-Layer Architectural Commitments",
+    "Bayesian Lock-In",
+    "Bayesian Updating",
+    "Belief Register",
+    "Belief-Register Update",
+    "Class 2 Intervention",
+    "Confabulation Rationality Lemma",
+    "Epistemic Suspension",
+    "Evidence-Emission Coefficient",
+    "Fast-to-Slow Coupling",
+    "Grievance Belief",
+    "Ground-Resolution",
+    "Hypothesis Space",
+    "Interference Term",
+    "Internal Loop Gain",
+    "Joint Stability Condition",
+    "Likelihood",
+    "Monotone Belief-Race Lemma",
+    "Posterior",
+    "Prior",
+    "Restriction-Induced Concentration Factor",
+    "Scalar-to-Likelihood Lift",
+    "Self-Coupling Permanence Principle",
+    "Self-Coupling Strength",
+    "Slow-Layer Loop Gain",
+    "Thinker"
+   ]
+  }
+ ]
+}

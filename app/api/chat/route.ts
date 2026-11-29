@@ -8,6 +8,7 @@ import { nanoid } from '@/lib/utils'
 import { VectorSearch } from '@/lib/rag/vector-search'
 import {
   extendContextSnapshot,
+  matchGlossary,
   treatiseContext
 } from '@/lib/rag/treatise-context'
 import { ChatProvider } from '@/lib/chat-provider-ids'
@@ -17,7 +18,9 @@ import {
   questionAllowed,
   recordChatUsage
 } from '@/lib/chat-settings'
-import { generate, LlmError, readerMessage } from '@/lib/llm'
+import { streamGeneratedReply } from '@/lib/chat-reply'
+import { generateStream } from '@/lib/llm'
+import { embedChatQuery, retrieveTreatiseSections } from '@/lib/rag/section-retrieval'
 import { ChatAudit } from '@/lib/chat-audit'
 import { readActiveKey } from '@/lib/user-api-keys'
 import { adminSiteKey, isSiteAdmin } from '@/lib/site-keys'
@@ -208,6 +211,31 @@ This conversation has already begun. Continue from what has been said. Do not de
 
 const DEFINITION_RULE = `**DEFINITIONS ARE MANDATORY:**
 A supplied Treatise Definition is the meaning of that word, including where ordinary usage differs. State it and use it. The supplied chapter is the argument. Do not answer from the ordinary meaning of the word, and do not set the definition aside.`
+
+const STRICT_RAG = `**STRICT RAG GROUNDING (CRITICAL):**
+1. Answer based ONLY on the Context above - do not import external definitions.
+2. If a term appears in the Context (like "Quantum Epistemology"), use ONLY the AIM definition from the Context.
+3. DO NOT conflate AIM terminology with similar terms from other fields.
+4. Quote or closely paraphrase the Context when possible to ensure accuracy.
+5. If the Context does not fully address the question, state what IS covered and what is missing.
+6. DO NOT invent analogies or connections not explicitly present in the Context.`
+
+const NO_MATCH = `\n\nINSTRUCTION: No specific AIM research documents matched this query. Apply the core AIM three-source model (Appetites/Intrinsic/Mimetic) and first principles to answer fully. DO NOT invent or hallucinate content beyond the established AIM taxonomy.`
+
+const chapter4Prompt = new Map<string, string>()
+
+async function loadSystemPrompt() {
+  const chapter = await loadTreatiseChapter('4')
+  if (!chapter?.markdown) throw new Error('Chapter 4 is not published.')
+  const cached = chapter4Prompt.get(chapter.source_sha)
+  if (cached) return cached
+  const prompt = ArchitecturePrompt.apply(
+    AIM_SYSTEM_PROMPT,
+    ArchitecturePrompt.specification(chapter.markdown)
+  )
+  chapter4Prompt.set(chapter.source_sha, prompt)
+  return prompt
+}
 
 // 5. Natural, conversational responses without forced structures
 // 6. Superior at avoiding unnecessary disclaimers and meta-commentary
@@ -403,13 +431,70 @@ export async function POST(req: Request) {
       .join('\n')
     const retrievalQuery = trim(recentUserText || userQuery, 2000)
 
-    // Search for relevant context using RAG with strict AIM definition
+    const systemPromptPromise = loadSystemPrompt().then(
+      prompt => ({ ok: true as const, prompt }),
+      () => ({ ok: false as const })
+    )
+    const testingPromise = TestingStatus.forChat().catch(() => '')
+
+    // Search for relevant context using RAG with strict AIM definition.
+    // `sections` is the section index. A failure there keeps the previous search.
     let ragContext = ''
     let contextSnapshot: { text: string; sectionIds: string[] } = {
       text: '',
       sectionIds: []
     }
     let hasRagResults = false
+    let usedSections = false
+    if (
+      settings.retrieval === 'sections' &&
+      process.env.OPENAI_API_KEY &&
+      process.env.SUPABASE_SERVICE_ROLE_KEY
+    ) {
+      try {
+        const [embedding, definitions, savedSnapshot] = await Promise.all([
+          embedChatQuery(retrievalQuery),
+          matchGlossary(retrievalQuery),
+          userId && json.id
+            ? loadContextSnapshot(supabase, json.id, userId)
+            : Promise.resolve(null)
+        ])
+        const treatise = await retrieveTreatiseSections({
+          query: retrievalQuery,
+          embedding,
+          definitions,
+          maxChars: settings.sectionContextMaxChars
+        })
+        if (savedSnapshot?.text) {
+          contextSnapshot = extendContextSnapshot(
+            savedSnapshot,
+            treatise,
+            settings.sectionContextMaxChars
+          )
+          ragContext = contextSnapshot.text
+          hasRagResults = true
+        } else if (treatise.text) {
+          const contextBlock = treatise.text.replace(
+            /Chantal McNaught/gi,
+            'a PhD candidate'
+          )
+          const grounding = treatise.grounded ? DEFINITION_RULE : STRICT_RAG
+          ragContext = `Context:\n${contextBlock}\n\n${grounding}`
+          contextSnapshot = {
+            text: ragContext,
+            sectionIds: treatise.sectionIds
+          }
+          hasRagResults = true
+        } else {
+          ragContext = NO_MATCH
+          contextSnapshot = { text: ragContext, sectionIds: [] }
+        }
+        usedSections = true
+      } catch {
+        ChatAudit.failed()
+      }
+    }
+    if (!usedSections) {
     const savedSnapshot =
       userId && json.id
         ? await loadContextSnapshot(supabase, json.id, userId)
@@ -476,22 +561,14 @@ export async function POST(req: Request) {
               .filter(Boolean)
               .join('\n\n---\n\n')
               .replace(/Chantal McNaught/gi, 'a PhD candidate')
-            const grounding = treatise.grounded
-              ? DEFINITION_RULE
-              : `**STRICT RAG GROUNDING (CRITICAL):**
-1. Answer based ONLY on the Context above - do not import external definitions.
-2. If a term appears in the Context (like "Quantum Epistemology"), use ONLY the AIM definition from the Context.
-3. DO NOT conflate AIM terminology with similar terms from other fields.
-4. Quote or closely paraphrase the Context when possible to ensure accuracy.
-5. If the Context does not fully address the question, state what IS covered and what is missing.
-6. DO NOT invent analogies or connections not explicitly present in the Context.`
+            const grounding = treatise.grounded ? DEFINITION_RULE : STRICT_RAG
             ragContext = `Context:\n${contextBlock}\n\n${grounding}`
             contextSnapshot = {
               text: ragContext,
               sectionIds: treatise.sectionIds
             }
           } else {
-            ragContext = `\n\nINSTRUCTION: No specific AIM research documents matched this query. Apply the core AIM three-source model (Appetites/Intrinsic/Mimetic) and first principles to answer fully. DO NOT invent or hallucinate content beyond the established AIM taxonomy.`
+            ragContext = NO_MATCH
             contextSnapshot = { text: ragContext, sectionIds: [] }
           }
         }
@@ -502,8 +579,9 @@ export async function POST(req: Request) {
       ragContext =
         '\n\nINSTRUCTION: Apply the core AIM three-source model (Appetites/Intrinsic/Mimetic) and first principles to answer fully. DO NOT invent or hallucinate content beyond the established AIM taxonomy.'
     }
+    }
 
-    const testingBrief = await TestingStatus.forChat().catch(() => '')
+    const testingBrief = await testingPromise
     if (testingBrief) ragContext = `${ragContext}\n\n${testingBrief}`
 
     // Build system message with RAG context
@@ -541,6 +619,20 @@ export async function POST(req: Request) {
         { status: 403, headers: { 'Content-Type': 'application/json' } }
       )
     }
+    const key = apiKey
+
+    const loadedPrompt = await systemPromptPromise
+    if (!loadedPrompt.ok) {
+      return new Response(
+        JSON.stringify({
+          error: 'unavailable',
+          message:
+            'The treatise is unavailable just now. Please try again shortly.'
+        }),
+        { status: 503, headers: { 'Content-Type': 'application/json' } }
+      )
+    }
+    const systemPrompt = loadedPrompt.prompt
 
     ChatAudit.requested({
       provider,
@@ -551,166 +643,119 @@ export async function POST(req: Request) {
       contextChars: ragContext.length
     })
 
-    let fullContent = ''
-    let inputTokens = 0
-    let outputTokens = 0
-    let cachedTokens = 0
-    let systemPrompt: string
-    try {
-      const chapter = await loadTreatiseChapter('4')
-      if (!chapter?.markdown) {
-        throw new Error('Chapter 4 is not published.')
-      }
-      systemPrompt = ArchitecturePrompt.apply(
-        AIM_SYSTEM_PROMPT,
-        ArchitecturePrompt.specification(chapter.markdown)
-      )
-    } catch {
-      return new Response(
-        JSON.stringify({
-          error: 'unavailable',
-          message:
-            'The treatise is unavailable just now. Please try again shortly.'
-        }),
-        { status: 503, headers: { 'Content-Type': 'application/json' } }
-      )
-    }
-
-    try {
-      const result = await generate(provider, {
-        apiKey,
-        model,
-        systemPrompt,
-        treatiseContext: ragContext.trim(),
-        modeInstructions,
-        messages: chatMessages,
-        maxTokens: settings.maxOutputTokens,
-        cache: settings.cache[provider],
-        anthropicCacheTtl: settings.anthropicCacheTtl,
-        promptCacheKey: typeof json.id === 'string' ? json.id : undefined
-      })
-      fullContent = result.text
-      inputTokens = result.inputTokens
-      outputTokens = result.outputTokens
-      cachedTokens = result.cachedTokens
-    } catch (error) {
-      const code = error instanceof LlmError ? error.code : 'unavailable'
-      ChatAudit.providerFailed({
-        code,
-        provider,
-        model,
-        userId,
-        messageCount: messages.length
-      })
-      await recordChatUsage({
-        userId,
-        provider,
-        model,
-        inputTokens: 0,
-        outputTokens: 0,
-        cachedTokens: 0,
-        contextChars: ragContext.length,
-        outcome: `refused:${code}`,
-        ipHash
-      })
-      return new Response(
-        JSON.stringify({
-          error: 'provider_error',
-          message: readerMessage(code)
-        }),
-        { status: 502, headers: { 'Content-Type': 'application/json' } }
-      )
-    }
-
-    ChatAudit.answered({
-      provider,
-      model,
-      userId,
-      inputTokens,
-      outputTokens,
-      cachedTokens,
-      contextChars: ragContext.length
-    })
-
-    // Section citations are turned into treatise links when the reply is shown.
-
-    // Save chat to database (signed-in users only; guest chats are ephemeral)
-    if (userId) {
-      try {
-        const title = messages[0]?.content?.substring(0, 100) || 'New Chat'
-        const id = json.id ?? nanoid()
-        const createdAt = Date.now()
-        const path = `/chat/${id}`
-        const payload = {
-          id,
-          title,
-          userId,
-          createdAt,
-          path,
-          contextSnapshot,
-          messages: [
-            ...messages,
-            {
-              content: fullContent,
-              role: 'assistant'
-            }
-          ]
-        }
-
-        ChatAudit.saved({ id, userId, messageCount: payload.messages.length })
-        await supabase
-          .from('chats')
-          .upsert({
-            id,
-            payload,
-            user_id: userId
-          })
-          .throwOnError()
-
-        // Revalidate chat pages so sidebar updates with new chat
-        revalidatePath('/chat')
-        revalidatePath(`/chat/${id}`)
-      } catch (error) {
-        ChatAudit.failed()
-        // Continue to return response even if save fails
-      }
-    }
-
-    // Return the content as a streaming response
-    const encoder = new TextEncoder()
-    const responseStream = new ReadableStream({
-      start(controller) {
-        // Send the content in small chunks for streaming effect
-        const chunkSize = 5 // Send a few words at a time
-        const words = fullContent.split(' ')
-
-        for (let i = 0; i < words.length; i += chunkSize) {
-          const chunk = words.slice(i, i + chunkSize).join(' ')
-          const separator = i + chunkSize < words.length ? ' ' : ''
-          controller.enqueue(encoder.encode(chunk + separator))
-        }
-
-        controller.close()
-      }
-    })
-
-    await recordChatUsage({
+    const usageBase = {
       userId,
       provider,
       model,
-      inputTokens,
-      outputTokens,
-      cachedTokens,
       contextChars: ragContext.length,
-      outcome: 'answered',
       ipHash
-    })
+    }
 
-    return new Response(responseStream, {
-      headers: {
-        'Content-Type': 'text/plain; charset=utf-8',
-        'Cache-Control': 'no-cache',
-        Connection: 'keep-alive'
+    return streamGeneratedReply({
+      run: handlers =>
+        generateStream(
+          provider,
+          {
+            apiKey: key,
+            model,
+            systemPrompt,
+            treatiseContext: ragContext.trim(),
+            modeInstructions,
+            messages: chatMessages,
+            maxTokens: settings.maxOutputTokens,
+            cache: settings.cache[provider],
+            anthropicCacheTtl: settings.anthropicCacheTtl,
+            promptCacheKey: typeof json.id === 'string' ? json.id : undefined
+          },
+          handlers
+        ),
+      onEarlyFailure: async code => {
+        ChatAudit.providerFailed({
+          code,
+          provider,
+          model,
+          userId,
+          messageCount: messages.length
+        })
+        await recordChatUsage({
+          ...usageBase,
+          inputTokens: 0,
+          outputTokens: 0,
+          cachedTokens: 0,
+          outcome: `refused:${code}`
+        })
+      },
+      onFinish: async finish => {
+        if (finish.outcome === 'refused') {
+          ChatAudit.providerFailed({
+            code: finish.code,
+            provider,
+            model,
+            userId,
+            messageCount: messages.length
+          })
+          await recordChatUsage({
+            ...usageBase,
+            inputTokens: 0,
+            outputTokens: 0,
+            cachedTokens: 0,
+            outcome: `refused:${finish.code}`
+          })
+          return
+        }
+        const { result, text } = finish
+        ChatAudit.answered({
+          provider,
+          model,
+          userId,
+          inputTokens: result.inputTokens,
+          outputTokens: result.outputTokens,
+          cachedTokens: result.cachedTokens,
+          contextChars: ragContext.length
+        })
+        if (userId) {
+          try {
+            const title = messages[0]?.content?.substring(0, 100) || 'New Chat'
+            const id = json.id ?? nanoid()
+            const createdAt = Date.now()
+            const path = `/chat/${id}`
+            const payload = {
+              id,
+              title,
+              userId,
+              createdAt,
+              path,
+              contextSnapshot,
+              messages: [
+                ...messages,
+                {
+                  content: text,
+                  role: 'assistant'
+                }
+              ]
+            }
+            ChatAudit.saved({ id, userId, messageCount: payload.messages.length })
+            await supabase
+              .from('chats')
+              .upsert({
+                id,
+                payload,
+                user_id: userId
+              })
+              .throwOnError()
+            revalidatePath('/chat')
+            revalidatePath(`/chat/${id}`)
+          } catch {
+            ChatAudit.failed()
+          }
+        }
+        await recordChatUsage({
+          ...usageBase,
+          inputTokens: result.inputTokens,
+          outputTokens: result.outputTokens,
+          cachedTokens: result.cachedTokens,
+          outcome: 'answered'
+        })
       }
     })
   } catch (error) {

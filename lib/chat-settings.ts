@@ -13,6 +13,8 @@ export type ChatSettings = {
   models: Record<ChatProvider, string>
   maxOutputTokens: number
   treatiseContextMaxChars: number
+  sectionContextMaxChars: number
+  retrieval: 'sections' | 'legacy'
   maxMessages: number
   maxConversationChars: number
   questionsPerUserHour: number
@@ -57,6 +59,8 @@ export function defaultChatSettings(): ChatSettings {
     },
     maxOutputTokens: 8192,
     treatiseContextMaxChars: Number(process.env.TREATISE_CONTEXT_MAX_CHARS) || 60_000,
+    sectionContextMaxChars: 16_000,
+    retrieval: 'legacy',
     maxMessages: 60,
     maxConversationChars: 400_000,
     questionsPerUserHour: 30,
@@ -119,6 +123,8 @@ export function settingsFromRow(row: Record<string, unknown> | null): ChatSettin
     models,
     maxOutputTokens: int(row.max_output_tokens, base.maxOutputTokens, 256, 32000),
     treatiseContextMaxChars: int(row.treatise_context_max_chars, base.treatiseContextMaxChars, 2000, 200000),
+    sectionContextMaxChars: int(row.section_context_max_chars, base.sectionContextMaxChars, 2000, 200000),
+    retrieval: row.retrieval === 'sections' ? 'sections' : 'legacy',
     maxMessages: int(row.max_messages, base.maxMessages, 2, 200),
     maxConversationChars: int(row.max_conversation_chars, base.maxConversationChars, 1000, 2_000_000),
     questionsPerUserHour: int(row.questions_per_user_hour, base.questionsPerUserHour, 1, 1000),

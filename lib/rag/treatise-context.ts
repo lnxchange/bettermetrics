@@ -48,7 +48,8 @@ const TITLE_STOPWORDS = new Set([
   'what', 'when', 'where', 'which', 'with', 'within', 'without', 'appendix'
 ])
 
-interface GlossaryRow {
+export interface GlossaryMatch {
+  slug: string
   term: string
   definition: string
   explanation: string
@@ -81,7 +82,7 @@ export interface TreatiseContextResult {
   sectionIds: string[]
 }
 
-let glossaryCache: { at: number; rows: GlossaryRow[] } | null = null
+let glossaryCache: { at: number; rows: GlossaryMatch[] } | null = null
 let chapterCache: { at: number; rows: ChapterSummary[] } | null = null
 
 function client() {
@@ -103,11 +104,12 @@ async function glossary() {
   if (!supabase) return []
   const { data, error } = await supabase
     .from('glossary_entries')
-    .select('term, definition, explanation, derivation, epistemic_status')
+    .select('slug, term, definition, explanation, derivation, epistemic_status')
   if (error) throw new Error(`glossary_entries: ${error.message}`)
   const rows = (data ?? [])
     .filter(row => row.term.replace(/\s*\([^)]*\)\s*$/, '').trim().length >= 3)
     .map(row => ({
+      slug: row.slug,
       term: row.term,
       definition: row.definition,
       explanation: row.explanation ?? '',
@@ -140,7 +142,7 @@ async function chapters() {
   return rows
 }
 
-function matchDefinitions(rows: GlossaryRow[], text: string) {
+function matchDefinitions(rows: GlossaryMatch[], text: string) {
   // Every named term, then up to three entries concentrated on a phrase in
   // the question. The derivation on each of those entries is what brings
   // the section in below.
@@ -167,7 +169,7 @@ function matchChapters(rows: ChapterSummary[], text: string) {
     .map(item => item.row)
 }
 
-function homeChapter(definitions: GlossaryRow[]) {
+function homeChapter(definitions: GlossaryMatch[]) {
   const counts = new Map<string, number>()
   let lead = ''
   for (const row of definitions) {
@@ -196,7 +198,7 @@ function headingSpans(markdown: string): HeadingSpan[] {
   }))
 }
 
-function formatDefinition(row: GlossaryRow) {
+function formatDefinition(row: GlossaryMatch) {
   const status = row.epistemic_status?.replace(/\s+/g, ' ').trim()
   return [
     `**${row.term}**`,
@@ -268,7 +270,7 @@ function neighbourSections(chapter: ChapterText, sections: string[], budget: num
     })
 }
 
-function chapterMaterial(definitions: GlossaryRow[], loaded: ChapterText[], maxChars: number) {
+function chapterMaterial(definitions: GlossaryMatch[], loaded: ChapterText[], maxChars: number) {
   const bySlug = new Map(loaded.map(chapter => [chapter.slug, chapter]))
   const homeSlug = homeChapter(definitions)
   const home = bySlug.get(homeSlug)
@@ -310,19 +312,28 @@ function sectionIdsOf(text: string) {
   return Array.from(text.matchAll(/Section ([^\]\n]+)/g)).map(match => match[1])
 }
 
+export async function matchGlossary(text: string): Promise<GlossaryMatch[]> {
+  const rows = await glossary()
+  return matchDefinitions(rows, text)
+}
+
+export function definitionBlock(rows: GlossaryMatch[]) {
+  if (rows.length === 0) return ''
+  return (
+    'Treatise Definitions [Treatise, Chapter 2]:\n\n' +
+    rows.map(formatDefinition).join('\n\n---\n\n')
+  )
+}
+
 export async function treatiseContext(text: string, maxChars = treatiseContextMaxChars()): Promise<TreatiseContextResult> {
   const [definitions, named] = await Promise.all([
-    glossary().then(rows => matchDefinitions(rows, text)),
+    matchGlossary(text),
     chapters().then(rows => matchChapters(rows, text))
   ])
 
   const parts: string[] = []
-  if (definitions.length > 0) {
-    parts.push(
-      'Treatise Definitions [Treatise, Chapter 2]:\n\n' +
-        definitions.map(formatDefinition).join('\n\n---\n\n')
-    )
-  }
+  const definitionsText = definitionBlock(definitions)
+  if (definitionsText) parts.push(definitionsText)
 
   let grounded = false
   if (definitions.length > 0) {

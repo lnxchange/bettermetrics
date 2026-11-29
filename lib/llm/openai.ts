@@ -1,9 +1,10 @@
 import OpenAI from 'openai'
 
-import { GenerateInput, GenerateResult, LlmError, classifyStatus } from '@/lib/llm/types'
+import { GenerateInput, GenerateResult, LlmError, StreamHandlers, classifyStatus } from '@/lib/llm/types'
 
 export async function generateOpenAI(
   input: GenerateInput,
+  handlers: StreamHandlers,
   baseURL?: string,
   extraHeaders?: Record<string, string>
 ): Promise<GenerateResult> {
@@ -32,7 +33,11 @@ export async function generateOpenAI(
     let outputTokens = 0
     let cachedTokens = 0
     for await (const chunk of stream) {
-      text += chunk.choices?.[0]?.delta?.content || ''
+      const delta = chunk.choices?.[0]?.delta?.content || ''
+      if (delta) {
+        text += delta
+        handlers.onText(delta)
+      }
       const usage = chunk.usage
       if (usage) {
         inputTokens = usage.prompt_tokens ?? inputTokens
