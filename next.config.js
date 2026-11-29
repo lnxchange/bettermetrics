@@ -1,4 +1,5 @@
 /** @type {import('next').NextConfig} */
+const path = require('path')
 const { RetiredRoutes } = require('./scripts/retired-routes')
 const treatiseRedirects = require('./lib/treatise-legacy-redirects.json')
 
@@ -85,5 +86,16 @@ module.exports = {
       { source: '/understand-yourself', destination: '/#diagnostic', permanent: true },
       { source: '/accept-terms', destination: '/', permanent: false }
     ]
+  },
+  webpack: (config, { nextRuntime }) => {
+    // The edge chat page resolves the browser build, which reads `document`
+    // while the module loads. The server build renders a plain textarea.
+    if (nextRuntime === 'edge') {
+      config.resolve.alias['react-textarea-autosize'] = path.join(
+        __dirname,
+        'node_modules/react-textarea-autosize/dist/react-textarea-autosize.esm.js'
+      )
+    }
+    return config
   }
 }
