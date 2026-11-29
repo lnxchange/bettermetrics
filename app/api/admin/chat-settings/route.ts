@@ -32,6 +32,8 @@ function rowFromSettings(settings: ChatSettings) {
     models: settings.models,
     max_output_tokens: settings.maxOutputTokens,
     treatise_context_max_chars: settings.treatiseContextMaxChars,
+    section_context_max_chars: settings.sectionContextMaxChars,
+    retrieval: settings.retrieval,
     max_messages: settings.maxMessages,
     max_conversation_chars: settings.maxConversationChars,
     questions_per_user_hour: settings.questionsPerUserHour,
@@ -129,6 +131,7 @@ function sanitize(body: unknown, previous: ChatSettings): ChatSettings | { error
   const checks: [keyof ChatSettings, number, number, string][] = [
     ['maxOutputTokens', 256, 32000, 'Answer length'],
     ['treatiseContextMaxChars', 2000, 200000, 'Treatise context cap'],
+    ['sectionContextMaxChars', 2000, 200000, 'Section context cap'],
     ['maxMessages', 2, 200, 'Maximum messages'],
     ['maxConversationChars', 1000, 2000000, 'Maximum conversation characters'],
     ['questionsPerUserHour', 1, 1000, 'Questions per reader per hour'],
@@ -147,6 +150,7 @@ function sanitize(body: unknown, previous: ChatSettings): ChatSettings | { error
       if (typeof value === 'boolean') next.cache[provider] = value
     }
   }
+  if (input.retrieval === 'sections' || input.retrieval === 'legacy') next.retrieval = input.retrieval
   if (input.anthropicCacheTtl === '5m' || input.anthropicCacheTtl === '1h') {
     next.anthropicCacheTtl = input.anthropicCacheTtl
   }

@@ -203,6 +203,122 @@ export interface Database {
         }
         Relationships: []
       }
+      treatise_sections: {
+        Row: {
+          id: string
+          doc_slug: string
+          doc_label: string
+          doc_title: string
+          kind: string
+          section: string | null
+          heading: string
+          level: number
+          path: string[]
+          anchor: string
+          position: number
+          body: string
+          content_sha: string
+          terms: string[]
+          defines: string[]
+          cites: string[]
+          edition: string
+        }
+        Insert: {
+          id: string
+          doc_slug: string
+          doc_label: string
+          doc_title: string
+          kind: string
+          section?: string | null
+          heading: string
+          level: number
+          path?: string[]
+          anchor: string
+          position: number
+          body: string
+          content_sha: string
+          terms?: string[]
+          defines?: string[]
+          cites?: string[]
+          edition: string
+        }
+        Update: {
+          id?: string
+          doc_slug?: string
+          doc_label?: string
+          doc_title?: string
+          kind?: string
+          section?: string | null
+          heading?: string
+          level?: number
+          path?: string[]
+          anchor?: string
+          position?: number
+          body?: string
+          content_sha?: string
+          terms?: string[]
+          defines?: string[]
+          cites?: string[]
+          edition?: string
+        }
+        Relationships: []
+      }
+      treatise_section_chunks: {
+        Row: {
+          section_id: string
+          chunk_index: number
+          chunk_text: string
+          content_sha: string
+          embedding: string
+        }
+        Insert: {
+          section_id: string
+          chunk_index: number
+          chunk_text: string
+          content_sha: string
+          embedding: string
+        }
+        Update: {
+          section_id?: string
+          chunk_index?: number
+          chunk_text?: string
+          content_sha?: string
+          embedding?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'treatise_section_chunks_section_id_fkey'
+            columns: ['section_id']
+            referencedRelation: 'treatise_sections'
+            referencedColumns: ['id']
+          }
+        ]
+      }
+      treatise_term_homes: {
+        Row: {
+          term_slug: string
+          section_id: string
+          rank: number
+        }
+        Insert: {
+          term_slug: string
+          section_id: string
+          rank: number
+        }
+        Update: {
+          term_slug?: string
+          section_id?: string
+          rank?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'treatise_term_homes_section_id_fkey'
+            columns: ['section_id']
+            referencedRelation: 'treatise_sections'
+            referencedColumns: ['id']
+          }
+        ]
+      }
       rag_documents: {
         Row: {
           id: string
@@ -348,6 +464,29 @@ export interface Database {
           document_id: string
           chunk_index: number
           similarity_score: number
+        }[]
+      }
+      match_treatise_sections: {
+        Args: {
+          query_embedding: number[]
+          query_text: string
+          match_count?: number
+        }
+        Returns: {
+          section_id: string
+          score: number
+        }[]
+      }
+      treatise_section_best_chunks: {
+        Args: {
+          target_section_id: string
+          query_embedding: number[]
+          match_count?: number
+        }
+        Returns: {
+          chunk_index: number
+          chunk_text: string
+          distance: number
         }[]
       }
     }

@@ -16,6 +16,8 @@ type Settings = {
   models: Record<string, string>;
   maxOutputTokens: number;
   treatiseContextMaxChars: number;
+  sectionContextMaxChars: number;
+  retrieval: "sections" | "legacy";
   maxMessages: number;
   maxConversationChars: number;
   questionsPerUserHour: number;
@@ -156,6 +158,19 @@ export function AiChatPage() {
           </label>
           <NumberField label="Answer length, maximum output tokens" value={settings.maxOutputTokens} onChange={(value) => set({ maxOutputTokens: value })} />
           <NumberField label="Treatise context cap, characters" value={settings.treatiseContextMaxChars} onChange={(value) => set({ treatiseContextMaxChars: value })} />
+          <label className="block text-sm text-slate-800">
+            Retrieval
+            <select
+              className={fieldClass}
+              value={settings.retrieval}
+              onChange={(event) => set({ retrieval: event.target.value === "sections" ? "sections" : "legacy" })}
+            >
+              <option value="legacy">Current chapter search</option>
+              <option value="sections">Section index</option>
+            </select>
+            <span className="mt-1 block text-slate-600">Leave this on the current search until a publish has stored the section index.</span>
+          </label>
+          <NumberField label="Section context cap, characters" value={settings.sectionContextMaxChars} onChange={(value) => set({ sectionContextMaxChars: value })} />
           <NumberField label="Maximum messages in a conversation" value={settings.maxMessages} onChange={(value) => set({ maxMessages: value })} />
           <NumberField label="Maximum characters in a conversation" value={settings.maxConversationChars} onChange={(value) => set({ maxConversationChars: value })} />
           <NumberField label="Questions per reader per hour" value={settings.questionsPerUserHour} onChange={(value) => set({ questionsPerUserHour: value })} />
