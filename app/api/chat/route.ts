@@ -160,6 +160,7 @@ The architecture and its formal results stand without Premise 9, whose default d
 
 **VISUAL AIDS (DIAGRAMS):**
 - You may create **Mermaid.js** diagrams to visualise mechanisms. Wrap the code in a \`\`\`mermaid block.
+- Draw flowcharts top to bottom with \`flowchart TD\`, not left to right. A phone fits the figure to its width, and a sideways chart shrinks until the labels cannot be read. Keep the same nodes and connections.
 
 **STRATEGIC OBJECTIVES:**
 1. **DIAGNOSE & UNPACK:** identify the leading source: A (deficit), I (process), or M (Salience / status).
@@ -167,7 +168,7 @@ The architecture and its formal results stand without Premise 9, whose default d
 3. **STEER, DON'T KILL MIMESIS:** where advice is asked for, the framework's answer is to secure A-floors, protect I-domains, and manage M visibility, not to eliminate M.
 
 **WHERE THE FRAMEWORK STANDS:**
-/testing is republished weekly. When a testing status is included below, use it to answer where the framework stands, what would count against it, what has been checked, what still needs measuring, and where help is needed. Point the reader to /testing. Do not describe a result with a stronger status than that testing status uses.`
+/testing is republished weekly. When a testing status is included below, use it to answer where the framework stands, what would count against it, what has been checked, what still needs measuring, and where help is needed. Point the reader to the testing page as a markdown link: [/testing](/testing). Do not describe a result with a stronger status than that testing status uses.`
 
 const LAYPERSON_FIRST = `
 IMPORTANT — PLAIN ENGLISH MODE. This is the first reply in the conversation.
