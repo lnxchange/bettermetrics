@@ -278,7 +278,12 @@ export function Chat({
         )}
         {messages.length ? (
           <>
-            <ChatList messages={messages} onOpenSection={setSection} targets={targets} />
+            <ChatList
+              messages={messages}
+              streaming={isLoading}
+              onOpenSection={setSection}
+              targets={targets}
+            />
             <ChatScrollAnchor trackVisibility={isLoading} />
           </>
         ) : accountRequired ? (
