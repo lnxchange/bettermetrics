@@ -14,6 +14,7 @@ import { IconPerplexity, IconUser } from '@/components/ui/icons'
 import { ChatMessageActions } from '@/components/chat-message-actions'
 import { useGlossaryTerms } from '@/components/glossary-lookup'
 import { rehypeGlossary } from '@/lib/glossary-rehype'
+import { linkTestingPage } from '@/lib/site-links'
 import {
   CorpusIndex,
   linkifyTreatiseMarkdown,
@@ -73,11 +74,13 @@ export function ChatMessage({
   const glossary = useMemo(() => rehypeGlossary(terms), [terms])
   const content =
     message.role === 'assistant'
-      ? linkifyTreatiseMarkdown(
-          message.content.replace(/\*\[Treatise,\s*([^\]]+)\]\*/g, '$1'),
-          targets
-            ? { index: targets.index, history: targets.redirects }
-            : { pending: true }
+      ? linkTestingPage(
+          linkifyTreatiseMarkdown(
+            message.content.replace(/\*\[Treatise,\s*([^\]]+)\]\*/g, '$1'),
+            targets
+              ? { index: targets.index, history: targets.redirects }
+              : { pending: true }
+          )
         )
       : message.content
   return (
@@ -137,6 +140,20 @@ export function ChatMessage({
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center min-w-[32px] h-7 mx-1 px-2.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-md no-underline transition-colors shadow-sm active:scale-95 transform"
                       {...props}
+                    >
+                      {children}
+                    </a>
+                  )
+                }
+
+                const sitePage = Boolean(
+                  href && href.startsWith('/') && !href.startsWith('//')
+                )
+                if (sitePage) {
+                  return (
+                    <a
+                      href={href}
+                      className="text-blue-600 hover:underline dark:text-blue-400"
                     >
                       {children}
                     </a>

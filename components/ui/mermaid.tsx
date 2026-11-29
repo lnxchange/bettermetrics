@@ -4,6 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import mermaid from 'mermaid'
 
+import { diagramFitScale, readDown } from '@/lib/mermaid-layout'
+
 interface MermaidProps {
   chart: string
   className?: string
@@ -49,7 +51,10 @@ function withUniqueIds(svg: string, suffix: string) {
   }
   if (ids.length === 0) return svg
   ids.sort((a, b) => b.length - a.length)
-  const pattern = new RegExp(ids.map(id => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g')
+  const pattern = new RegExp(
+    ids.map(id => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+    'g'
+  )
   return svg.replace(pattern, id => `${id}-${suffix}`)
 }
 
@@ -57,12 +62,21 @@ function svgSize(svg: string) {
   const width = Number(svg.match(/\bwidth="([\d.]+)/)?.[1])
   const height = Number(svg.match(/\bheight="([\d.]+)/)?.[1])
   if (width > 0 && height > 0) return { w: width, h: height }
-  const box = svg.match(/viewBox="([\d.\s-]+)"/)?.[1]?.trim().split(/\s+/).map(Number)
-  if (box && box.length === 4 && box[2] > 0 && box[3] > 0) return { w: box[2], h: box[3] }
+  const box = svg
+    .match(/viewBox="([\d.\s-]+)"/)?.[1]
+    ?.trim()
+    .split(/\s+/)
+    .map(Number)
+  if (box && box.length === 4 && box[2] > 0 && box[3] > 0)
+    return { w: box[2], h: box[3] }
   return { w: 1200, h: 600 }
 }
 
-export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps) {
+export function Mermaid({
+  chart,
+  className,
+  appearance = 'auto'
+}: MermaidProps) {
   const triggerRef = useRef<HTMLButtonElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -72,28 +86,32 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
   const [zoom, setZoom] = useState(1)
   const [fitScale, setFitScale] = useState(0)
   const size = useMemo(() => (svg ? svgSize(svg) : { w: 1, h: 1 }), [svg])
+  const source = useMemo(() => readDown(chart), [chart])
 
   useEffect(() => {
     const isDark =
       appearance === 'dark' ||
-      (appearance === 'auto' && document.documentElement.classList.contains('dark'))
+      (appearance === 'auto' &&
+        document.documentElement.classList.contains('dark'))
 
     mermaid.initialize(mermaidOptions(isDark))
 
     const renderChart = async () => {
       try {
         const id = `mermaid-${Math.random().toString(36).substr(2, 9)}`
-        const { svg: rendered } = await mermaid.render(id, chart)
+        const { svg: rendered } = await mermaid.render(id, source)
         setSvg(rendered)
         setError(null)
       } catch (err) {
         console.error('Mermaid rendering error:', err)
-        setError(err instanceof Error ? err.message : 'Failed to render diagram')
+        setError(
+          err instanceof Error ? err.message : 'Failed to render diagram'
+        )
       }
     }
 
     renderChart()
-  }, [chart, appearance])
+  }, [source, appearance])
 
   useEffect(() => {
     const observer = new MutationObserver(mutations => {
@@ -101,13 +119,14 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
         if (mutation.attributeName !== 'class') return
         const isDark =
           appearance === 'dark' ||
-          (appearance === 'auto' && document.documentElement.classList.contains('dark'))
+          (appearance === 'auto' &&
+            document.documentElement.classList.contains('dark'))
         mermaid.initialize(mermaidOptions(isDark))
 
         const renderChart = async () => {
           try {
             const id = `mermaid-${Math.random().toString(36).substr(2, 9)}`
-            const { svg: rendered } = await mermaid.render(id, chart)
+            const { svg: rendered } = await mermaid.render(id, source)
             setSvg(rendered)
             setError(null)
           } catch (err) {
@@ -120,7 +139,7 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
 
     observer.observe(document.documentElement, { attributes: true })
     return () => observer.disconnect()
-  }, [chart, appearance])
+  }, [source, appearance])
 
   useEffect(() => {
     if (!open) return
@@ -145,7 +164,7 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
       const stage = stageRef.current
       if (!stage) return
       const rect = stage.getBoundingClientRect()
-      const next = Math.min((rect.width - 32) / size.w, (rect.height - 32) / size.h)
+      const next = diagramFitScale(rect.width, size.w)
       if (next > 0) setFitScale(next)
     }
     measure()
@@ -156,13 +175,23 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
   if (error) {
     return (
       <div
-        className={`rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-800 dark:bg-red-900/20 ${className || ''}`}
+        className={`rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-800 dark:bg-red-900/20 ${
+          className || ''
+        }`}
       >
-        <p className="mb-2 text-sm font-medium text-red-600 dark:text-red-400">Diagram Error</p>
-        <pre className="whitespace-pre-wrap text-xs text-red-500 dark:text-red-300">{error}</pre>
+        <p className="mb-2 text-sm font-medium text-red-600 dark:text-red-400">
+          Diagram Error
+        </p>
+        <pre className="whitespace-pre-wrap text-xs text-red-500 dark:text-red-300">
+          {error}
+        </pre>
         <details className="mt-2">
-          <summary className="cursor-pointer text-xs text-red-400">Show raw code</summary>
-          <pre className="mt-2 overflow-x-auto rounded bg-red-100 p-2 text-xs dark:bg-red-900/40">{chart}</pre>
+          <summary className="cursor-pointer text-xs text-red-400">
+            Show raw code
+          </summary>
+          <pre className="mt-2 overflow-x-auto rounded bg-red-100 p-2 text-xs dark:bg-red-900/40">
+            {chart}
+          </pre>
         </details>
       </div>
     )
@@ -170,7 +199,11 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
 
   if (!svg) {
     return (
-      <div className={`animate-pulse rounded-lg border bg-muted p-4 ${className || ''}`}>
+      <div
+        className={`animate-pulse rounded-lg border bg-muted p-4 ${
+          className || ''
+        }`}
+      >
         <div className="flex h-32 items-center justify-center text-sm text-muted-foreground">
           Loading diagram...
         </div>
@@ -197,7 +230,9 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
         } ${className || ''}`}
       >
         <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
-        <span className="mt-3 block text-center text-xs font-medium text-gray-500">Click to enlarge</span>
+        <span className="mt-3 block text-center text-xs font-medium text-gray-500">
+          Click to enlarge
+        </span>
       </button>
       {open &&
         createPortal(
@@ -208,11 +243,17 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
             aria-label="Enlarged diagram"
           >
             <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3">
-              <p className="text-sm text-gray-600">The whole diagram is fitted to the screen.</p>
+              <p className="text-sm text-gray-600">
+                Fitted to the width of the screen. Scroll to read it.
+              </p>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setZoom(current => Math.max(0.5, Number((current - 0.25).toFixed(2))))}
+                  onClick={() =>
+                    setZoom(current =>
+                      Math.max(0.5, Number((current - 0.25).toFixed(2)))
+                    )
+                  }
                   className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
                 >
                   Smaller
@@ -226,7 +267,11 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
                 </button>
                 <button
                   type="button"
-                  onClick={() => setZoom(current => Math.min(4, Number((current + 0.25).toFixed(2))))}
+                  onClick={() =>
+                    setZoom(current =>
+                      Math.min(4, Number((current + 0.25).toFixed(2)))
+                    )
+                  }
                   className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
                 >
                   Larger
@@ -241,8 +286,14 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
                 </button>
               </div>
             </div>
-            <div ref={stageRef} className="min-h-0 flex-1 overflow-auto bg-white p-4">
-              <div className="mx-auto" style={{ width: size.w * scale, height: size.h * scale }}>
+            <div
+              ref={stageRef}
+              className="min-h-0 flex-1 overflow-auto bg-white p-4"
+            >
+              <div
+                className="mx-auto"
+                style={{ width: size.w * scale, height: size.h * scale }}
+              >
                 <div
                   style={{
                     width: size.w,
@@ -250,7 +301,9 @@ export function Mermaid({ chart, className, appearance = 'auto' }: MermaidProps)
                     transform: `scale(${scale})`,
                     transformOrigin: 'top left'
                   }}
-                  dangerouslySetInnerHTML={{ __html: withUniqueIds(svg, 'enlarged') }}
+                  dangerouslySetInnerHTML={{
+                    __html: withUniqueIds(svg, 'enlarged')
+                  }}
                 />
               </div>
             </div>
