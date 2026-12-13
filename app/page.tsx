@@ -151,8 +151,8 @@ export default function HomePage() {
               <h4 className="mb-2 font-bold text-gray-900">The AIM Framework&apos;s own claims</h4>
               <p className="text-sm text-gray-700">
                 There are exactly three sources, each with its own satiation pattern; M, as
-                Salience, never satiates. M adds value to objects that already serve A or I
-                rather than creating wants of its own.
+                Salience, never satiates. M adds value to objects that already serve A or I.
+                M can&apos;t create objects of its own.
               </p>
             </div>
           </div>
