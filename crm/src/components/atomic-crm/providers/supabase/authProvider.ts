@@ -104,7 +104,7 @@ export const getAuthProvider = (): AuthProvider => {
       }
       return baseAuthProvider.login(params);
     },
-    logout: async (params) => {
+    logout: async () => {
       clearCache();
       try {
         await fetch("/api/admin/crm-logout", {
@@ -114,9 +114,15 @@ export const getAuthProvider = (): AuthProvider => {
       } catch {
         // The site session is cleared when this request succeeds.
       }
-      const result = await baseAuthProvider.logout(params);
+      // 'local' revokes only this browser session. The default 'global'
+      // revokes every session for the user, including the Claude connector.
+      const { error } = await getSupabaseClient().auth.signOut({
+        scope: "local",
+      });
+      if (error) {
+        throw error;
+      }
       window.location.assign("/");
-      return result;
     },
     checkAuth: async () => {
       if (
