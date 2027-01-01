@@ -219,7 +219,7 @@ function GlossaryCard({
         role="dialog"
         aria-modal="true"
         aria-label={entry?.term || open.label}
-        className={`fixed z-50 flex flex-col overflow-hidden border border-gray-200 bg-background shadow-lg ${frame}`}
+        className={`fixed z-50 flex flex-col overflow-hidden border border-gray-200 bg-surface shadow-lg ${frame}`}
         style={narrow || placed ? undefined : { visibility: 'hidden' }}
       >
         <div className="flex shrink-0 items-start justify-between gap-3 px-4 pt-4">

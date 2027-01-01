@@ -157,7 +157,7 @@ export function TreatiseChapterView({
             {sourceNote}
           </p>
           {frameworkNote && (
-            <p className="mt-4 rounded-lg border border-primary-200 bg-primary-50 px-4 py-3 text-sm leading-relaxed text-gray-800">
+            <p className="mt-4 rounded-lg border border-primary-200 bg-panel px-4 py-3 text-sm leading-relaxed text-gray-800">
               {frameworkNote.text}{' '}
               <Link href={frameworkNote.href} className="font-semibold text-primary-800 hover:underline">
                 {frameworkNote.label}

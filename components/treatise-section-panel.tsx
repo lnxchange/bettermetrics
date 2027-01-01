@@ -143,7 +143,7 @@ export function TreatiseSectionPanel({
             type="button"
             disabled={cursor.index === 0}
             onClick={() => recall(index.current - 1)}
-            className="rounded-md border px-2 py-1 text-xs hover:bg-muted disabled:cursor-default disabled:opacity-40"
+            className="rounded-md border px-2 py-1 text-xs bg-control hover:bg-control-hover disabled:cursor-default disabled:opacity-40"
             aria-label="Earlier section"
           >
             Earlier
@@ -152,7 +152,7 @@ export function TreatiseSectionPanel({
             type="button"
             disabled={cursor.index >= cursor.length - 1}
             onClick={() => recall(index.current + 1)}
-            className="rounded-md border px-2 py-1 text-xs hover:bg-muted disabled:cursor-default disabled:opacity-40"
+            className="rounded-md border px-2 py-1 text-xs bg-control hover:bg-control-hover disabled:cursor-default disabled:opacity-40"
             aria-label="Later section"
           >
             Later
@@ -189,7 +189,7 @@ export function TreatiseSectionPanel({
           type="button"
           disabled={!payload?.previous}
           onClick={() => go(payload?.previous)}
-          className="truncate rounded-md border px-2 py-1.5 text-left text-xs hover:bg-muted disabled:cursor-default disabled:opacity-40"
+          className="truncate rounded-md border px-2 py-1.5 text-left text-xs bg-control hover:bg-control-hover disabled:cursor-default disabled:opacity-40"
         >
           {payload?.previous ? `← ${payload.previous.heading}` : '← Previous'}
         </button>
@@ -197,7 +197,7 @@ export function TreatiseSectionPanel({
           type="button"
           disabled={!payload?.next}
           onClick={() => go(payload?.next)}
-          className="truncate rounded-md border px-2 py-1.5 text-right text-xs hover:bg-muted disabled:cursor-default disabled:opacity-40"
+          className="truncate rounded-md border px-2 py-1.5 text-right text-xs bg-control hover:bg-control-hover disabled:cursor-default disabled:opacity-40"
         >
           {payload?.next ? `${payload.next.heading} →` : 'Next →'}
         </button>

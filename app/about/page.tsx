@@ -312,7 +312,7 @@ export default function AboutPage() {
               variant="button"
               question="I'm a researcher. Where should I start with the AIM Framework and the Treatise?"
               label="Ask where to start"
-              className="border-2 border-primary-600 bg-background text-primary-600 hover:bg-primary-50"
+              className="border-2 border-primary-600 bg-control text-primary-600 hover:bg-control-hover"
             />
           </div>
         </section>

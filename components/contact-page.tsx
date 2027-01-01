@@ -70,7 +70,7 @@ export function ContactPage() {
           </p>
           
           {/* AIM Chat Recommendation */}
-          <div className="bg-primary-50 border-2 border-primary-200 rounded-xl p-6 mb-8">
+          <div className="bg-panel border-2 border-primary-200 rounded-xl p-6 mb-8">
             <h2 className="text-2xl font-bold text-primary-900 mb-3">Have Questions About the AIM Framework?</h2>
             <p className="text-primary-800 mb-4">
               For questions about the AIM Framework, testable predictions, or research applications, 
@@ -90,7 +90,7 @@ export function ContactPage() {
 
       {/* Contact Form Section */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="bg-background p-8 rounded-xl border border-gray-200">
+        <div className="bg-surface p-8 rounded-xl border border-gray-200">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Send us a message</h2>
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
@@ -174,7 +174,7 @@ export function ContactPage() {
             {/* Conditional Research Paper Fields */}
             {formData.interest === 'research-paper' && (
               <>
-                <div className="bg-primary-50 border-l-4 border-primary-400 p-4 rounded">
+                <div className="bg-panel border-l-4 border-primary-400 p-4 rounded">
                   <p className="text-sm text-primary-800">
                     <strong>Note:</strong> As Yule is a working lawyer, papers will generally include limited references 
                     but will provide sufficient information for you to further investigate and critique the framework&apos;s 
@@ -316,7 +316,7 @@ export function ContactPage() {
           
           <div className="grid md:grid-cols-2 gap-8">
             {/* For Researchers */}
-            <div className="bg-background p-6 rounded-xl border border-gray-200">
+            <div className="bg-surface p-6 rounded-xl border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-3">For Researchers</h3>
               <ul className="space-y-2 text-gray-600">
                 <li>• Test the AIM Framework&apos;s predictions across disciplines</li>
@@ -326,7 +326,7 @@ export function ContactPage() {
             </div>
 
             {/* For Practitioners */}
-            <div className="bg-background p-6 rounded-xl border border-gray-200">
+            <div className="bg-surface p-6 rounded-xl border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-3">For Practitioners</h3>
               <ul className="space-y-2 text-gray-600">
                 <li>• Organizational design consulting</li>
@@ -336,7 +336,7 @@ export function ContactPage() {
             </div>
 
             {/* For Organizations */}
-            <div className="bg-background p-6 rounded-xl border border-gray-200">
+            <div className="bg-surface p-6 rounded-xl border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-3">For Organizations</h3>
               <ul className="space-y-2 text-gray-600">
                 <li>• Pilot interventions based on the AIM Framework</li>
@@ -346,7 +346,7 @@ export function ContactPage() {
             </div>
 
             {/* For Media */}
-            <div className="bg-background p-6 rounded-xl border border-gray-200">
+            <div className="bg-surface p-6 rounded-xl border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-3">For Media</h3>
               <ul className="space-y-2 text-gray-600">
                 <li>• Expert commentary on motivation science</li>

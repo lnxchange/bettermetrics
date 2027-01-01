@@ -277,21 +277,21 @@ export function DecisionHubDiagram() {
                 <button
                   type="button"
                   onClick={() => setZoom(current => Math.max(0.5, Number((current - 0.25).toFixed(2))))}
-                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 bg-control hover:bg-control-hover"
                 >
                   Smaller
                 </button>
                 <button
                   type="button"
                   onClick={() => setZoom(1)}
-                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 bg-control hover:bg-control-hover"
                 >
                   Fit
                 </button>
                 <button
                   type="button"
                   onClick={() => setZoom(current => Math.min(4, Number((current + 0.25).toFixed(2))))}
-                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 bg-control hover:bg-control-hover"
                 >
                   Larger
                 </button>

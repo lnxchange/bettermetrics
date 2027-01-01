@@ -161,7 +161,7 @@ export function DiagnosticPage() {
       <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {!showResults ? (
           <>
-            <div className="mb-8 rounded-xl border-2 border-primary-200 bg-primary-50 p-6">
+            <div className="mb-8 rounded-xl border-2 border-primary-200 bg-panel p-6">
               <p className="text-gray-700">
                 <strong>How this works:</strong> Each question presents three options representing the three motivational sources. 
                 Choose the option that most accurately reflects your current thinking. There are no &quot;right&quot; answers—this is about self-awareness, not judgment.
@@ -169,7 +169,7 @@ export function DiagnosticPage() {
             </div>
 
             {scenarios.map((scenario, index) => (
-              <div key={scenario.id} className="mb-8 rounded-xl border-2 border-gray-200 bg-background p-8 shadow-sm">
+              <div key={scenario.id} className="mb-8 rounded-xl border-2 border-gray-200 bg-surface p-8 shadow-sm">
                 <div className="mb-4 flex items-center">
                   <span className="mr-3 flex h-8 w-8 items-center justify-center rounded-full bg-action text-sm font-bold text-action-foreground">
                     {index + 1}
@@ -189,12 +189,12 @@ export function DiagnosticPage() {
                         className={`w-full rounded-lg border-2 p-4 text-left transition ${
                           isSelected
                             ? `${colors.border} ${colors.bg}`
-                            : 'border-gray-200 bg-background hover:border-gray-300'
+                            : 'border-gray-200 bg-control hover:border-gray-300'
                         }`}
                       >
                         <div className="flex items-start">
                           <div className={`mr-3 mt-1 flex h-6 w-6 items-center justify-center rounded-full ${
-                            isSelected ? colors.badge : 'bg-gray-300'
+                            isSelected ? colors.badge : 'bg-gray-400'
                           } text-xs font-bold text-background`}>
                             {option.source}
                           </div>
@@ -228,7 +228,7 @@ export function DiagnosticPage() {
         ) : (
           <>
             {/* Results Display */}
-            <div className="mb-8 rounded-xl border-2 border-gray-200 bg-gray-50 p-8">
+            <div className="mb-8 rounded-xl border-2 border-gray-200 bg-panel p-8">
               <h2 className="mb-4 text-3xl font-bold text-gray-900">Your Results</h2>
               <div className="mb-6 flex items-center justify-center gap-6">
                 {Object.entries(results!).map(([source, count]) => {
@@ -286,7 +286,7 @@ export function DiagnosticPage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <button
                 onClick={handleReset}
-                className="inline-flex items-center justify-center rounded-lg border-2 border-primary-600 bg-background px-8 py-4 text-lg font-semibold text-primary-600 transition hover:bg-primary-50"
+                className="inline-flex items-center justify-center rounded-lg border-2 border-primary-600 bg-control px-8 py-4 text-lg font-semibold text-primary-600 transition hover:bg-control-hover"
               >
                 <HiRefresh className="mr-2 h-5 w-5" />
                 Take Again

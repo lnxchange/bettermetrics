@@ -175,7 +175,7 @@ export function Mermaid({
   if (error) {
     return (
       <div
-        className={`rounded-lg border border-primary-200 bg-primary-50 p-4 ${
+        className={`rounded-lg border border-primary-200 bg-panel p-4 ${
           className || ''
         }`}
       >
@@ -256,14 +256,14 @@ export function Mermaid({
                       Math.max(0.5, Number((current - 0.25).toFixed(2)))
                     )
                   }
-                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 bg-control hover:bg-control-hover"
                 >
                   Smaller
                 </button>
                 <button
                   type="button"
                   onClick={() => setZoom(1)}
-                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 bg-control hover:bg-control-hover"
                 >
                   Fit
                 </button>
@@ -274,7 +274,7 @@ export function Mermaid({
                       Math.min(4, Number((current + 0.25).toFixed(2)))
                     )
                   }
-                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 bg-control hover:bg-control-hover"
                 >
                   Larger
                 </button>

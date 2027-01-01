@@ -138,7 +138,7 @@ export function PublishingEditor(props: PublishingEditorProps) {
             type="button"
             disabled={pending}
             onClick={() => void submit('unapprove')}
-            className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 disabled:opacity-60"
+            className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-800 bg-control hover:bg-control-hover disabled:opacity-60"
           >
             Return to draft
           </button>
@@ -147,7 +147,7 @@ export function PublishingEditor(props: PublishingEditorProps) {
             type="button"
             disabled={pending}
             onClick={() => void submit('approve')}
-            className="rounded-md border border-primary-600 px-4 py-2 text-sm font-medium text-primary-700 hover:bg-primary-50 disabled:opacity-60"
+            className="rounded-md border border-primary-600 px-4 py-2 text-sm font-medium text-primary-700 bg-control hover:bg-control-hover disabled:opacity-60"
           >
             Approve
           </button>

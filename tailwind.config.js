@@ -6,7 +6,8 @@ module.exports = {
   content: [
     'app/**/*.{ts,tsx}',
     'components/**/*.{ts,tsx}',
-    'lib/glossary-markup.ts'
+    'lib/glossary-markup.ts',
+    'lib/testing-chip.ts'
   ],
   theme: {
     container: {
@@ -61,6 +62,12 @@ module.exports = {
           200: 'rgb(var(--note-200) / <alpha-value>)',
           400: 'rgb(var(--note-400) / <alpha-value>)',
           800: 'rgb(var(--note-800) / <alpha-value>)',
+        },
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        panel: 'rgb(var(--panel) / <alpha-value>)',
+        control: {
+          DEFAULT: 'rgb(var(--control) / <alpha-value>)',
+          hover: 'rgb(var(--control-hover) / <alpha-value>)'
         },
         action: {
           DEFAULT: 'rgb(var(--action) / <alpha-value>)',

@@ -156,7 +156,7 @@ export function GlossaryIndex({ entries }: { entries: GlossaryIndexEntry[] }) {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               aria-label="Search glossary terms"
-              className="w-full rounded-xl border-2 border-gray-300 bg-background py-4 pl-12 pr-6 text-base text-gray-900 placeholder:text-gray-500 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200"
+              className="w-full rounded-xl border-2 border-gray-300 bg-control py-4 pl-12 pr-6 text-base text-gray-900 placeholder:text-gray-500 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200"
             />
           </div>
 
@@ -197,7 +197,7 @@ export function GlossaryIndex({ entries }: { entries: GlossaryIndexEntry[] }) {
                   {group.letter}
                 </h2>
               )}
-              <ul className="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-background">
+              <ul className="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-surface">
                 {group.entries.map(entry => (
                   <li key={entry.slug}>
                     {/* Kept deliberately lean: this list is rendered ~700 times,
@@ -248,14 +248,14 @@ export function GlossaryIndex({ entries }: { entries: GlossaryIndexEntry[] }) {
             </Link>
             <Link
               href="/architecture"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-background px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-control px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-control-hover"
             >
               The minimal architecture
               <HiArrowRight className="ml-2 h-4 w-4" />
             </Link>
             <Link
               href="/chat"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-background px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-control px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-control-hover"
             >
               Ask the AI
               <HiArrowRight className="ml-2 h-4 w-4" />

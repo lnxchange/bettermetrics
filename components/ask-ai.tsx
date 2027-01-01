@@ -27,7 +27,7 @@ export function AskAI({
       ? 'inline-flex items-center rounded-lg bg-action px-5 py-3 text-base font-semibold text-action-foreground shadow-sm transition hover:bg-action-hover'
       : variant === 'link'
       ? 'inline-flex items-center text-primary-600 hover:underline'
-      : 'inline-flex items-center rounded-full border border-gray-300 bg-background px-3.5 py-1.5 text-sm text-gray-800 transition hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700'
+      : 'inline-flex items-center rounded-full border border-gray-300 bg-control px-3.5 py-1.5 text-sm text-gray-800 transition hover:border-primary-500 hover:bg-control-hover hover:text-primary-700'
 
   return (
     <Link href={chatHref(question)} rel="nofollow" className={cn(base, className)}>

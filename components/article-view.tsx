@@ -96,7 +96,7 @@ export function ArticleView({
         {isAdmin && editHref && (
           <Link
             href={editHref}
-            className="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-background px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 no-print"
+            className="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-control px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-control-hover no-print"
           >
             Edit article
           </Link>

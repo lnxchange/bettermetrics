@@ -13,7 +13,7 @@ const exampleMessages = [
 export function EmptyScreen({ onAsk }: { onAsk: (question: string) => void }) {
   return (
     <div className="mx-auto max-w-2xl px-4">
-      <div className="rounded-lg border bg-background p-8">
+      <div className="rounded-lg border bg-surface p-8">
         <h1 className="mb-2 text-lg font-semibold">Ask the AI about the AIM Framework</h1>
         <p className="mb-6 leading-normal text-muted-foreground">
           Answers come from the AIM Treatise and research corpus, which is kept

@@ -60,7 +60,7 @@ export function AIMDefinitionsShort() {
 
 export function AIMIntegrationEquation() {
   return (
-    <div className="rounded-lg border-2 border-primary-200 bg-gray-50 p-6">
+    <div className="rounded-lg border-2 border-primary-200 bg-panel p-6">
       <h3 className="mb-4 text-xl font-bold text-gray-900">The Integration Equation</h3>
       <p className="mb-4 text-gray-700">
         All three sources combine in the brain&apos;s common-currency valuation system to create a unified motivational signal:
@@ -84,7 +84,7 @@ export function AIMIntegrationEquation() {
 
 export function NeuralCircuits() {
   return (
-    <div className="rounded-lg border-2 border-primary-200 bg-gray-50 p-6">
+    <div className="rounded-lg border-2 border-primary-200 bg-panel p-6">
       <h3 className="mb-4 text-xl font-bold text-gray-900">Neural Architecture</h3>
       <p className="mb-4 text-gray-700">
         Each motivational source has distinct neural pathways that converge in the brain&apos;s common-currency valuation system:
@@ -123,7 +123,7 @@ export function DescriptiveVsNormative() {
     <div className="space-y-6">
       <div>
         <h3 className="mb-3 text-2xl font-bold text-gray-900">What the AIM Framework Describes</h3>
-        <div className="rounded-lg border-2 border-gray-200 bg-gray-50 p-6">
+        <div className="rounded-lg border-2 border-gray-200 bg-panel p-6">
           <ul className="space-y-2 text-gray-700">
             <li className="flex items-start">
               <span className="mr-2 text-primary-600">•</span>
@@ -151,7 +151,7 @@ export function DescriptiveVsNormative() {
 
       <div>
         <h3 className="mb-3 text-2xl font-bold text-gray-900">What the AIM Framework Recommends</h3>
-        <div className="rounded-lg border-2 border-gray-200 bg-gray-50 p-6">
+        <div className="rounded-lg border-2 border-gray-200 bg-panel p-6">
           <p className="mb-4 text-gray-700">
             The normative proposals flow directly from the descriptive clarity. When we can distinguish 
             which parts of behavior are appetitive, intrinsic, or mimetic, we can articulate more precisely:

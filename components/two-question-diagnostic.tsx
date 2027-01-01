@@ -57,7 +57,7 @@ export function TwoQuestionDiagnostic() {
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-background p-6 shadow-sm">
+    <div className="rounded-xl border border-gray-200 bg-surface p-6 shadow-sm">
       {step === 'object' && (
         <form
           onSubmit={e => {
@@ -176,14 +176,14 @@ function Question({
         <button
           type="button"
           onClick={onYes}
-          className="rounded-lg border-2 border-gray-300 px-6 py-2 text-base font-semibold text-gray-800 transition hover:border-primary-500 hover:bg-primary-50"
+          className="rounded-lg border-2 border-gray-300 px-6 py-2 text-base font-semibold text-gray-800 transition hover:border-primary-500 bg-control hover:bg-control-hover"
         >
           Yes
         </button>
         <button
           type="button"
           onClick={onNo}
-          className="rounded-lg border-2 border-gray-300 px-6 py-2 text-base font-semibold text-gray-800 transition hover:border-primary-500 hover:bg-primary-50"
+          className="rounded-lg border-2 border-gray-300 px-6 py-2 text-base font-semibold text-gray-800 transition hover:border-primary-500 bg-control hover:bg-control-hover"
         >
           No
         </button>

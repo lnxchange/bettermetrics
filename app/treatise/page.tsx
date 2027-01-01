@@ -31,7 +31,7 @@ const frameworkSlugs = new Set(['4', 'appendix-a'])
 
 function ChapterList({ chapters }: { chapters: TreatiseChapterSummary[] }) {
   return (
-    <ol className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-background">
+    <ol className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-surface">
       {chapters.map(chapter => (
         <li key={chapter.slug}>
           <Link
@@ -110,7 +110,7 @@ export default async function TreatiseIndexPage() {
                   <a
                     href={markdown.url}
                     download={markdown.filename}
-                    className="inline-flex items-center rounded-md border border-primary-700 bg-background px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50"
+                    className="inline-flex items-center rounded-md border border-primary-700 bg-control px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-control-hover"
                   >
                     Download the Markdown
                   </a>

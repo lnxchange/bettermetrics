@@ -90,7 +90,7 @@ function PremiseCard({ premise }: { premise: ConstructionPremise }) {
   return (
     <article
       id={premise.slug}
-      className="scroll-mt-24 rounded-xl border border-gray-200 bg-background p-6 shadow-sm"
+      className="scroll-mt-24 rounded-xl border border-gray-200 bg-surface p-6 shadow-sm"
     >
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-action text-base font-bold text-action-foreground">
@@ -327,7 +327,7 @@ export default async function ArchitecturePage() {
               <a
                 key={premise.slug}
                 href={`#${premise.slug}`}
-                className="rounded-md bg-background px-2.5 py-1 text-gray-700 ring-1 ring-gray-200 hover:bg-primary-50 hover:text-primary-700"
+                className="rounded-md bg-control px-2.5 py-1 text-gray-700 ring-1 ring-gray-200 hover:bg-control-hover hover:text-primary-700"
               >
                 {premise.number}. {premise.title.replace(/ \(.*\)$/, '')}
               </a>
@@ -351,7 +351,7 @@ export default async function ArchitecturePage() {
             />
             <Link
               href="/theory"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-primary-600 bg-background px-5 py-3 text-base font-semibold text-primary-600 transition hover:bg-primary-50"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-primary-600 bg-control px-5 py-3 text-base font-semibold text-primary-600 transition hover:bg-control-hover"
             >
               Read the theory
               <HiArrowRight className="ml-2 h-4 w-4" />

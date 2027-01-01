@@ -255,7 +255,7 @@ export function Chat({
   if (paused) {
     return (
       <div className={cn('mx-auto mt-10 max-w-2xl px-4', className)}>
-        <div className="rounded-lg border bg-background p-6">
+        <div className="rounded-lg border bg-surface p-6">
           <p className="text-sm text-muted-foreground">{pausedMessage}</p>
         </div>
       </div>
@@ -284,7 +284,7 @@ export function Chat({
           />
         ) : accountRequired ? (
           <div className="mx-auto mt-6 max-w-2xl px-4">
-            <div className="rounded-lg border bg-background p-6">
+            <div className="rounded-lg border bg-surface p-6">
               <h2 className="mb-2 text-base font-semibold">Create an account to ask</h2>
               <p className="mb-4 text-sm text-muted-foreground">
                 The assistant is for signed-in readers. After you create an account, add your own
@@ -304,7 +304,7 @@ export function Chat({
           </div>
         ) : keyState === 'missing' ? (
           <div className="mx-auto mt-6 max-w-2xl px-4">
-            <div className="rounded-lg border bg-background p-6">
+            <div className="rounded-lg border bg-surface p-6">
               <h2 className="mb-2 text-base font-semibold">Add your API key</h2>
               <p className="mb-4 text-sm text-muted-foreground">
                 Chat uses your Anthropic, OpenAI, Google, or OpenRouter key, so this site does not
@@ -329,7 +329,7 @@ export function Chat({
         )}
         {quotaExceeded && (
           <div className="mx-auto mt-6 max-w-2xl px-4">
-            <div className="rounded-lg border bg-background p-6">
+            <div className="rounded-lg border bg-surface p-6">
               <h2 className="mb-2 text-base font-semibold">
                 You&apos;ve used your {GUEST_LIMIT} free questions
               </h2>

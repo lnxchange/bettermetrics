@@ -129,7 +129,7 @@ export function CrmOAuthConsent({
           this connection read and change CRM records as you.
         </p>
       </div>
-      <div className="rounded-lg border bg-background p-4">
+      <div className="rounded-lg border bg-surface p-4">
         <p className="font-medium">{details.client_name}</p>
         {details.redirect_uri ? (
           <p className="mt-1 break-all text-sm text-muted-foreground">

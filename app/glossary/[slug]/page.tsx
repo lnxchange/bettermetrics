@@ -116,7 +116,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">{entry.term}</h1>
         </header>
 
-        <section className="mb-8 rounded-lg border-l-4 border-primary-600 bg-primary-50 p-5">
+        <section className="mb-8 rounded-lg border-l-4 border-primary-600 bg-panel p-5">
           <h2 className="mb-2 text-xs font-semibold uppercase text-primary-700">Canonical definition</h2>
           <GlossaryProseView
             text={entry.definition}
@@ -177,7 +177,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
                       {item.name}
                     </Link>
                   ) : (
-                    <span className="inline-block rounded-full bg-gray-50 px-3 py-1 text-sm text-gray-500">{item.name}</span>
+                    <span className="inline-block rounded-full bg-panel px-3 py-1 text-sm text-gray-500">{item.name}</span>
                   )}
                 </li>
               ))}

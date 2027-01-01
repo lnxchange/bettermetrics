@@ -130,7 +130,7 @@ export default function HomePage() {
           </p>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
+            <div className="rounded-xl border border-gray-200 bg-panel p-5">
               <h4 className="mb-2 font-bold text-gray-900">Taken from established research</h4>
               <p className="text-sm text-gray-700">
                 The brain converts different kinds of value into one common currency before
@@ -139,14 +139,14 @@ export default function HomePage() {
                 from prior belief and new evidence. Causes are sought in agents first.
               </p>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
+            <div className="rounded-xl border border-gray-200 bg-panel p-5">
               <h4 className="mb-2 font-bold text-gray-900">Follows mathematically</h4>
               <p className="text-sm text-gray-700">
                 Once the signals are merged, which source produced which part cannot be
                 recovered.
               </p>
             </div>
-            <div className="rounded-xl border border-primary-200 bg-primary-50 p-5">
+            <div className="rounded-xl border border-primary-200 bg-panel p-5">
               <h4 className="mb-2 font-bold text-gray-900">The AIM Framework&apos;s own claims</h4>
               <p className="text-sm text-gray-700">
                 There are exactly three sources, each with its own satiation pattern; M, as
@@ -247,7 +247,7 @@ export default function HomePage() {
           <div className="grid gap-6 md:grid-cols-3">
             <Link
               href="/theory"
-              className="group rounded-xl border border-gray-200 bg-background p-6 transition hover:border-primary-400 hover:shadow-md"
+              className="group rounded-xl border border-gray-200 bg-surface p-6 transition hover:border-primary-400 hover:shadow-md"
             >
               <h3 className="mb-2 text-lg font-bold text-gray-900">The theory</h3>
               <p className="mb-3 text-sm text-gray-600">
@@ -260,7 +260,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/architecture"
-              className="group rounded-xl border border-gray-200 bg-background p-6 transition hover:border-primary-400 hover:shadow-md"
+              className="group rounded-xl border border-gray-200 bg-surface p-6 transition hover:border-primary-400 hover:shadow-md"
             >
               <h3 className="mb-2 text-lg font-bold text-gray-900">The minimal architecture</h3>
               <p className="mb-3 text-sm text-gray-600">
@@ -273,7 +273,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/chat"
-              className="group rounded-xl border border-primary-200 bg-primary-50 p-6 transition hover:border-primary-400 hover:shadow-md"
+              className="group rounded-xl border border-primary-200 bg-panel p-6 transition hover:border-primary-400 hover:shadow-md"
             >
               <h3 className="mb-2 text-lg font-bold text-gray-900">Ask the AI</h3>
               <p className="mb-3 text-sm text-gray-700">

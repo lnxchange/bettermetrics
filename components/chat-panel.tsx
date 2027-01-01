@@ -61,7 +61,7 @@ export function ChatPanel({
       <ButtonScrollToBottom />
       <div className="mx-auto sm:max-w-2xl sm:px-4">
         {errorMessage && (
-          <div className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-primary-50 px-4 py-2 text-sm text-primary-800">
+          <div className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-panel px-4 py-2 text-sm text-primary-800">
             <span>{errorMessage}</span>
             {lastFailedMessage && onRetry && (
               <Button variant="outline" size="sm" onClick={onRetry} className="shrink-0">
@@ -72,20 +72,20 @@ export function ChatPanel({
         )}
         <div className="flex h-10 items-center justify-center">
           {isLoading ? (
-            <Button variant="outline" onClick={() => stop()} className="bg-background">
+            <Button variant="outline" onClick={() => stop()} className="bg-control">
               <IconStop className="mr-2" />
               Stop generating
             </Button>
           ) : (
             messages?.length > 0 && (
-              <Button variant="outline" onClick={() => reload()} className="bg-background">
+              <Button variant="outline" onClick={() => reload()} className="bg-control">
                 <IconRefresh className="mr-2" />
                 Regenerate response
               </Button>
             )
           )}
         </div>
-        <div className="space-y-2 border-t bg-background px-4 py-2 shadow-lg sm:rounded-t-xl sm:border md:py-3">
+        <div className="space-y-2 border-t bg-surface px-4 py-2 shadow-lg sm:rounded-t-xl sm:border md:py-3">
           <PromptForm
             onSubmit={onSubmit}
             input={input}

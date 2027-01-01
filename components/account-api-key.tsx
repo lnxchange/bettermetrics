@@ -158,7 +158,7 @@ export function AccountApiKey() {
       <label className="block text-sm">
         Provider
         <select
-          className="mt-1 w-full rounded-md border border-gray-300 bg-background px-3 py-2"
+          className="mt-1 w-full rounded-md border border-gray-300 bg-control px-3 py-2"
           value={provider}
           onChange={event => {
             if (isChatProvider(event.target.value)) setProvider(event.target.value)

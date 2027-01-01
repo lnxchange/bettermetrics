@@ -480,7 +480,7 @@ export function TestingDocument({
           </h2>
           <LogList entries={log.latest} />
           {log.earlier.length > 0 ? (
-            <details className="rounded-lg border border-border p-4">
+            <details className="rounded-lg border border-border bg-card p-4">
               <summary className="cursor-pointer text-sm font-medium text-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700">
                 Show earlier entries
               </summary>

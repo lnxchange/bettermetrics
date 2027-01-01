@@ -44,9 +44,9 @@ export class TestingChip {
       'inline-flex max-w-full items-center rounded-full px-2.5 py-1 text-left text-xs font-medium leading-snug'
     const tone: Record<TestingChipTreatment, string> = {
       strong: 'bg-foreground font-semibold text-background',
-      neutral: 'bg-muted text-foreground',
+      neutral: 'bg-gray-100 text-foreground',
       outlined: 'border border-foreground/40 bg-transparent text-foreground',
-      muted: 'bg-muted text-muted-foreground',
+      muted: 'bg-gray-100 text-gray-600',
       positive:
         'bg-primary-100 text-primary-800',
       caution:

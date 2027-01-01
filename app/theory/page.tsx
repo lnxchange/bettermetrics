@@ -99,7 +99,7 @@ export default function TheoryPage() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="rounded-md bg-background px-2.5 py-1 text-gray-700 ring-1 ring-gray-200 hover:bg-primary-50 hover:text-primary-700"
+                className="rounded-md bg-control px-2.5 py-1 text-gray-700 ring-1 ring-gray-200 hover:bg-control-hover hover:text-primary-700"
               >
                 {s.label}
               </a>
@@ -267,7 +267,7 @@ export default function TheoryPage() {
             />
             <Link
               href="/#diagnostic"
-              className="inline-flex items-center rounded-lg border-2 border-primary-600 bg-background px-5 py-3 text-base font-semibold text-primary-600 transition hover:bg-primary-50"
+              className="inline-flex items-center rounded-lg border-2 border-primary-600 bg-control px-5 py-3 text-base font-semibold text-primary-600 transition hover:bg-control-hover"
             >
               Try the diagnostic
               <HiArrowRight className="ml-2 h-4 w-4" />
@@ -286,7 +286,7 @@ export default function TheoryPage() {
               <AskAI
                 key={a.domain}
                 question={a.question}
-                className="h-auto justify-start rounded-lg border border-gray-200 bg-background px-4 py-3 text-left text-sm hover:border-primary-400"
+                className="h-auto justify-start rounded-lg border border-gray-200 bg-control px-4 py-3 text-left text-sm hover:border-primary-400"
                 label={`${a.domain}: ${a.question}`}
               />
             ))}
@@ -304,7 +304,7 @@ export default function TheoryPage() {
             </Link>
             <Link
               href="/glossary"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-primary-600 bg-background px-5 py-3 text-base font-semibold text-primary-600 transition hover:bg-primary-50"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-primary-600 bg-control px-5 py-3 text-base font-semibold text-primary-600 transition hover:bg-control-hover"
             >
               Glossary
               <HiArrowRight className="ml-2 h-4 w-4" />

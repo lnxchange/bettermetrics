@@ -12,7 +12,7 @@ interface SearchResultsProps {
 export function SearchResults({ results, selectedIndex, onSelect, query }: SearchResultsProps) {
   if (results.length === 0) {
     return (
-      <div className="absolute left-0 right-0 top-full z-50 mt-2 rounded-lg border border-gray-200 bg-background shadow-lg">
+      <div className="absolute left-0 right-0 top-full z-50 mt-2 rounded-lg border border-gray-200 bg-surface shadow-lg">
         <div className="p-4 text-center text-sm text-gray-500">
           No results found for &quot;{query}&quot;
         </div>
@@ -36,7 +36,7 @@ export function SearchResults({ results, selectedIndex, onSelect, query }: Searc
   }
 
   return (
-    <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-lg border border-gray-200 bg-background shadow-lg">
+    <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-lg border border-gray-200 bg-surface shadow-lg">
       <div className="py-2">
         {results.map((result, index) => (
           <button
@@ -72,9 +72,9 @@ export function SearchResults({ results, selectedIndex, onSelect, query }: Searc
         ))}
       </div>
       <div className="border-t border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-500">
-        <kbd className="rounded bg-background px-1.5 py-0.5 font-mono shadow">↑↓</kbd> Navigate{' '}
-        <kbd className="rounded bg-background px-1.5 py-0.5 font-mono shadow">Enter</kbd> Select{' '}
-        <kbd className="rounded bg-background px-1.5 py-0.5 font-mono shadow">Esc</kbd> Close
+        <kbd className="rounded bg-control px-1.5 py-0.5 font-mono shadow">↑↓</kbd> Navigate{' '}
+        <kbd className="rounded bg-control px-1.5 py-0.5 font-mono shadow">Enter</kbd> Select{' '}
+        <kbd className="rounded bg-control px-1.5 py-0.5 font-mono shadow">Esc</kbd> Close
       </div>
     </div>
   )

@@ -57,7 +57,7 @@ export function FrameworkCore({
           <Link
             key={item.slug}
             href={item.href}
-            className="group rounded-xl border-2 border-primary-200 bg-background p-5 transition hover:border-primary-400 hover:shadow-md"
+            className="group rounded-xl border-2 border-primary-200 bg-surface p-5 transition hover:border-primary-400 hover:shadow-md"
           >
             <p className="text-sm font-semibold text-primary-700">{item.label}</p>
             <p className="mt-1 font-bold text-gray-900">{item.title}</p>
