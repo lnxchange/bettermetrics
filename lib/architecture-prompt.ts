@@ -1,5 +1,5 @@
 /**
- * The chat prompt's Belief Register line.
+ * The chat prompt's Belief Space line.
  *
  * The line is the function-only specification of Chapter 4, Section 4.3.6,
  * read by ArchitectureSpecifications from the same chapter markdown the
@@ -18,7 +18,7 @@ export class ArchitecturePrompt {
 
   static apply(template: string, specification: string): string {
     if (!template.includes(ArchitecturePrompt.slot)) {
-      throw new Error('The chat prompt has no Belief Register slot.')
+      throw new Error('The chat prompt has no Belief Space slot.')
     }
     if (!specification.startsWith('**Function-only specification.** ')) {
       throw new Error(
@@ -27,7 +27,7 @@ export class ArchitecturePrompt {
     }
     const prompt = template.split(ArchitecturePrompt.slot).join(specification)
     if (prompt.includes(ArchitecturePrompt.slot)) {
-      throw new Error('The Belief Register slot was not filled.')
+      throw new Error('The Belief Space slot was not filled.')
     }
     return prompt
   }

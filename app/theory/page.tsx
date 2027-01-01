@@ -141,7 +141,7 @@ export default function TheoryPage() {
           <AskAIGroup
             questions={[
               'What are the four primary components of the AIM Framework architecture and what does each do?',
-              'What is the Belief Register and how does it condition the Observer?'
+              'What is the Belief Space and how does it condition the Observer?'
             ]}
           />
         </Section>

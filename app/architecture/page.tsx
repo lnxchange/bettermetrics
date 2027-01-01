@@ -53,7 +53,7 @@ function ArchitectureJsonLd({
       {
         '@type': 'ItemList',
         '@id': 'https://aimtheory.org/architecture#components',
-        name: 'The four primary components and the Belief Register',
+        name: 'The four primary components and the Belief Space',
         numberOfItems: components.length,
         itemListElement: components.map((component, index) => ({
           '@type': 'ListItem',
@@ -185,7 +185,7 @@ export default async function ArchitecturePage() {
       <section className="py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-6 text-2xl font-bold text-gray-900">
-            The four primary components and the Belief Register
+            The four primary components and the Belief Space
           </h2>
           <div className="space-y-6">
             {components.map(component => (
@@ -217,7 +217,7 @@ export default async function ArchitecturePage() {
           </div>
 
           <p className="mb-4 mt-10 text-base leading-relaxed text-gray-800">
-            The four primary components and the Belief Register are summarised
+            The four primary components and the Belief Space are summarised
             below.
           </p>
           <table className="w-full table-fixed border-collapse text-left text-sm text-gray-800">
@@ -346,7 +346,7 @@ export default async function ArchitecturePage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <AskAI
               variant="button"
-              question="Walk me through how the four primary components, the Belief Register and the operational loop fit together."
+              question="Walk me through how the four primary components, the Belief Space and the operational loop fit together."
               label="Ask how the architecture fits together"
             />
             <Link

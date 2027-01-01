@@ -6,7 +6,7 @@
  * published Chapter 4, read by ArchitectureSpecifications. Do not paste those
  * specifications here. Section numbers are the current chapter: Body Manager
  * 4.3.1, Thinker 4.3.2, Observer 4.3.3, Decision Hub 4.3.4, Signed Valuation
- * Principle 4.3.5, Belief Register 4.3.6, Default Priors 4.3.7. The carried-by
+ * Principle 4.3.5, Belief Space 4.3.6, Default Priors 4.3.7. The carried-by
  * column is Section 4.4.2. Do not add a sentence the treatise does not supply.
  */
 
@@ -52,7 +52,7 @@ export class MinimalArchitecture {
     'The framework rests on a minimal architecture of four primary components and the loop that couples them, worked out mathematically. Its central results follow from that architecture, and the framework is falsifiable.'
 
   static readonly lead = [
-    'The AIM Framework describes the system that produces wanting as four working parts and one store of beliefs. The Body Manager reports what the body lacks. The Observer reads what stands out around you. The Thinker holds your beliefs and works out what a want is about. The Decision Hub combines all three into one value and picks an action. The Belief Register holds what the Thinker has concluded, so the Observer can use it instantly.'
+    'The AIM Framework describes the system that produces wanting as four working parts and one store of beliefs. The Body Manager reports what the body lacks. The Observer reads what stands out around you. The Thinker holds your beliefs and works out what a want is about. The Decision Hub combines all three into one value and picks an action. The Belief Space holds what the Thinker has concluded, so the Observer can use it instantly.'
   ]
 
   static readonly components: ArchitectureComponent[] = [
@@ -85,7 +85,7 @@ export class MinimalArchitecture {
         'Continuously reads which things around you stand out as worth pursuing or avoiding, shaped by what you already believe.'
     },
     {
-      name: 'Belief Register',
+      name: 'Belief Space',
       slug: 'belief-register',
       section: '4.3.6',
       plain:
@@ -94,8 +94,8 @@ export class MinimalArchitecture {
   ]
 
   static readonly loop = [
-    'Together the components form one loop: the Body Manager reports a deficit, the Observer marks Objects in the field, the Thinker contributes its last resolution, the Decision Hub adds the three signals into one signed value and selects an action, and where that value poses an open question the Thinker works out an explanation of it and writes the result to the Belief Register, which shapes what the Observer marks next.',
-    'Remove any component and the system cannot produce the observed outputs. Remove the Observer and nothing in the surroundings, other people included, can enter valuation. Remove the Thinker and priors collapse, leaving the Observer with nothing to condition its assessment on and leaving integrated valuations with no resolver. Remove the Body Manager and deficit-repair termination is unavailable. Remove the Decision Hub and the signals cannot be integrated for action-selection. Remove the Belief Register and the Thinker\u2019s posteriors cannot condition the Observer\u2019s live computation, severing the slow path from the fast path.'
+    'Together the components form one loop: the Body Manager reports a deficit, the Observer marks Objects in the field, the Thinker contributes its last resolution, the Decision Hub adds the three signals into one signed value and selects an action, and where that value poses an open question the Thinker works out an explanation of it and writes the result to the Belief Space, which shapes what the Observer marks next.',
+    'Remove any component and the system cannot produce the observed outputs. Remove the Observer and nothing in the surroundings, other people included, can enter valuation. Remove the Thinker and priors collapse, leaving the Observer with nothing to condition its assessment on and leaving integrated valuations with no resolver. Remove the Body Manager and deficit-repair termination is unavailable. Remove the Decision Hub and the signals cannot be integrated for action-selection. Remove the Belief Space and the Thinker\u2019s posteriors cannot condition the Observer\u2019s live computation, severing the slow path from the fast path.'
   ]
 
   static readonly appendix =
@@ -268,7 +268,7 @@ export class MinimalArchitecture {
         'Friston, K. (2010). The free-energy principle: A unified brain theory? Nature Reviews Neuroscience, 11(2), 127\u2013138.'
       ],
       carriedBy:
-        'the Thinker\u2019s updating rule, Bayesian updating (4.3.2), and the Belief Register (4.3.6); Bayesian Belief Dynamics, the course Beliefs take under that rule on an evidence base the architecture itself partly produces, follow from it as a consequence.',
+        'the Thinker\u2019s updating rule, Bayesian updating (4.3.2), and the Belief Space (4.3.6); Bayesian Belief Dynamics, the course Beliefs take under that rule on an evidence base the architecture itself partly produces, follow from it as a consequence.',
       ask: [
         'What is Content-Agnosticism in Bayesian Belief Dynamics?',
         'What is a Confabulation Cascade and when does it become self-sustaining?'
@@ -321,11 +321,11 @@ export class MinimalArchitecture {
     },
     {
       component: 'Observer',
-      does: 'Reads what stands out in the surroundings, shaped by the Belief Register (emits M, the Mimetic input)',
+      does: 'Reads what stands out in the surroundings, shaped by the Belief Space (emits M, the Mimetic input)',
       stops: 'It does not, while perception continues'
     },
     {
-      component: 'Belief Register',
+      component: 'Belief Space',
       does: 'Stores the Thinker\u2019s conclusions for the Observer\u2019s use',
       stops: 'It holds state and computes nothing'
     }
