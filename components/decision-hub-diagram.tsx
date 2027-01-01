@@ -113,7 +113,7 @@ function DecisionHubFigure({ markerId }: { markerId: string }) {
       height={HEIGHT}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
-      aria-label="Decision Hub diagram. Body Manager, Thinker, and Observer are aligned across the top and feed one Decision Hub. Every other part connects to those same nodes."
+      aria-label="Decision Hub diagram. Body Manager, Thinker, and Observer are aligned across the top and feed one Decision Hub. The Thinker writes one store, the Belief Space, which conditions the Observer and holds what Hypotheses are formed from. Every other part connects to those same nodes."
       xmlns="http://www.w3.org/2000/svg"
       style={{ fontFamily: 'var(--font-sans), ui-sans-serif, system-ui, sans-serif' }}
     >
@@ -130,7 +130,7 @@ function DecisionHubFigure({ markerId }: { markerId: string }) {
 
       <Box x={56} y={148} w={220} h={58} lines={['Sensory input']} tone={PLAIN} />
       <Box x={360} y={148} w={220} h={58} lines={['Hypothesis Space']} tone={PLAIN} />
-      <Box x={664} y={148} w={220} h={58} lines={['Belief Register']} tone={PLAIN} />
+      <Box x={664} y={148} w={220} h={58} lines={['Belief Space']} tone={PLAIN} />
 
       <Box
         x={56}
@@ -140,7 +140,6 @@ function DecisionHubFigure({ markerId }: { markerId: string }) {
         lines={['Fast protective reflexes', 'spinal / brainstem / collicular', 'presupposed, not modelled']}
         tone={PLAIN}
       />
-      <Box x={360} y={286} w={220} h={56} lines={['Memory Store']} tone={PLAIN} />
 
       <Box
         x={80}
@@ -173,7 +172,7 @@ function DecisionHubFigure({ markerId }: { markerId: string }) {
       <Wire marker={markerId} dashed points={[[470, 408], [352, 408], [352, 50], [360, 50]]} />
       <Wire marker={markerId} points={[[166, 148], [166, 84]]} />
       <Wire marker={markerId} points={[[470, 148], [470, 84]]} />
-      <Wire marker={markerId} points={[[470, 286], [470, 206]]} />
+      <Wire marker={markerId} points={[[836, 206], [836, 256], [470, 256], [470, 206]]} />
       <Wire marker={markerId} points={[[774, 148], [774, 84]]} />
       <Wire marker={markerId} points={[[580, 72], [596, 72], [596, 186], [664, 186]]} />
       <Wire marker={markerId} points={[[276, 178], [332, 178], [332, 100], [430, 100], [430, 84]]} />
@@ -195,7 +194,7 @@ function DecisionHubFigure({ markerId }: { markerId: string }) {
 
       <ArrowLabel x={166} y={118} lines={['interoceptive']} />
       <ArrowLabel x={530} y={118} lines={['resolved over']} />
-      <ArrowLabel x={560} y={252} lines={['constitutes']} />
+      <ArrowLabel x={716} y={250} lines={['holds what Hypotheses', 'are formed from']} />
       <ArrowLabel x={774} y={108} lines={['conditions Salience', '(top-down, not from', 'the Decision Hub)']} />
       <ArrowLabel x={248} y={230} lines={['deliberative', 'timescale only']} />
       <ArrowLabel x={480} y={688} lines={['perceptual + social (preconscious)']} />
