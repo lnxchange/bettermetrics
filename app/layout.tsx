@@ -8,7 +8,7 @@ import { ToasterWrapper } from '@/components/toaster-wrapper'
 
 import 'katex/dist/katex.min.css'
 import '@/app/globals.css'
-import { fontMono, fontSans } from '@/lib/fonts'
+import { fontHeading, fontSans } from '@/lib/fonts'
 import { cn } from '@/lib/utils'
 import { TailwindIndicator } from '@/components/tailwind-indicator'
 import { Providers } from '@/components/providers'
@@ -109,14 +109,14 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(fontSans.variable, fontHeading.variable)}
+    >
       <head />
       <body
-        className={cn(
-          'font-sans antialiased',
-          fontSans.variable,
-          fontMono.variable
-        )}
+        className="font-sans antialiased"
       >
         <AIMJsonLd />
         {gaId ? (

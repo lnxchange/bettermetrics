@@ -92,52 +92,52 @@ export default function AccountPage() {
     router.refresh()
   }
 
-  if (loading) return <p className="mx-auto max-w-md px-4 py-16 text-sm text-slate-600">Loading your profile…</p>
+  if (loading) return <p className="mx-auto max-w-md px-4 py-16 text-sm text-gray-600">Loading your profile…</p>
 
   return (
     <div className="mx-auto max-w-md space-y-12 px-4 py-16">
     <form className="space-y-4" onSubmit={save}>
-      <h1 className="text-2xl font-semibold text-slate-900">Your profile</h1>
-      <p className="text-sm text-slate-600">Your email is how we reach you. A new email needs a confirmation from your inbox before it replaces the current one.</p>
+      <h1 className="text-2xl font-semibold text-gray-900">Your profile</h1>
+      <p className="text-sm text-gray-600">Your email is how we reach you. A new email needs a confirmation from your inbox before it replaces the current one.</p>
       <label className="block text-sm">
         Display name
-        <input className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2" value={displayName} onChange={event => setDisplayName(event.target.value)} required />
-        <span className="mt-1 block text-xs text-slate-500">Doesn&apos;t need to be your real name.</span>
+        <input className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2" value={displayName} onChange={event => setDisplayName(event.target.value)} required />
+        <span className="mt-1 block text-xs text-gray-500">Doesn&apos;t need to be your real name.</span>
       </label>
       <label className="block text-sm">
         Email
-        <input className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2" type="email" value={email} onChange={event => setEmail(event.target.value)} required />
+        <input className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2" type="email" value={email} onChange={event => setEmail(event.target.value)} required />
       </label>
       <label className="block text-sm">
         New password
-        <input className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2" type="password" value={password} onChange={event => setPassword(event.target.value)} autoComplete="new-password" />
+        <input className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2" type="password" value={password} onChange={event => setPassword(event.target.value)} autoComplete="new-password" />
       </label>
       <label className="block text-sm">
         Confirm new password
-        <input className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2" type="password" value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} autoComplete="new-password" />
+        <input className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2" type="password" value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} autoComplete="new-password" />
       </label>
-      <button className="rounded-md bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-white disabled:opacity-50" type="submit" disabled={saving}>
+      <button className="rounded-md bg-action px-4 py-2 text-sm font-medium text-action-foreground disabled:opacity-50" type="submit" disabled={saving}>
         Save profile
       </button>
     </form>
-    {error && <p className="text-sm text-red-700">{error}</p>}
-    {saved && <p className="text-sm text-emerald-700">{saved}</p>}
-    <div className="flex items-center justify-between gap-4 rounded-md border border-slate-200 p-3">
+    {error && <p className="text-sm text-primary-700">{error}</p>}
+    {saved && <p className="text-sm text-gray-900">{saved}</p>}
+    <div className="flex items-center justify-between gap-4 rounded-md border border-gray-200 p-3">
       <div>
-        <p className="font-medium text-slate-900">AIM Framework updates</p>
-        <p className="text-xs text-slate-500">Email me about new chapters, papers and events.</p>
+        <p className="font-medium text-gray-900">AIM Framework updates</p>
+        <p className="text-xs text-gray-500">Email me about new chapters, papers and events.</p>
       </div>
       <Switch checked={updates} onCheckedChange={setUpdatesChoice} aria-label="AIM Framework updates" />
     </div>
     <AccountApiKey />
-    <section className="space-y-3 border-t border-slate-200 pt-8">
-      <h2 className="text-lg font-semibold text-slate-900">Delete my account</h2>
-      <p className="text-sm text-slate-600">
+    <section className="space-y-3 border-t border-gray-200 pt-8">
+      <h2 className="text-lg font-semibold text-gray-900">Delete my account</h2>
+      <p className="text-sm text-gray-600">
         This deletes your account, your saved key and your conversations. Your email address is kept only so you are not emailed again.
       </p>
       {confirmDelete ? (
         <div className="flex gap-3">
-          <button className="rounded-md bg-red-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50" type="button" onClick={deleteAccount} disabled={deleting}>
+          <button className="rounded-md bg-action px-4 py-2 text-sm font-medium text-action-foreground disabled:opacity-50" type="button" onClick={deleteAccount} disabled={deleting}>
             Delete my account
           </button>
           <button className="text-sm underline" type="button" onClick={() => setConfirmDelete(false)}>
@@ -145,7 +145,7 @@ export default function AccountPage() {
           </button>
         </div>
       ) : (
-        <button className="text-sm font-medium text-red-700 underline" type="button" onClick={() => setConfirmDelete(true)}>
+        <button className="text-sm font-medium text-primary-700 underline" type="button" onClick={() => setConfirmDelete(true)}>
           Delete my account
         </button>
       )}

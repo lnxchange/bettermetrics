@@ -34,7 +34,7 @@ function HighlightedText({ text, query }: { text: string; query: string }) {
     <>
       {parts.map((part, index) =>
         needleSet.has(part.toLowerCase()) ? (
-          <mark key={index} className="bg-yellow-200 text-gray-900">
+          <mark key={index} className="bg-note-200 text-gray-900">
             {part}
           </mark>
         ) : (
@@ -133,8 +133,8 @@ export function GlossaryIndex({ entries }: { entries: GlossaryIndexEntry[] }) {
   }, [visible, query])
 
   return (
-    <div className="bg-white">
-      <section className="bg-gradient-to-br from-blue-50 via-white to-gray-50 py-12">
+    <div className="bg-background">
+      <section className="bg-gray-50 py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">Glossary</h1>
@@ -146,7 +146,7 @@ export function GlossaryIndex({ entries }: { entries: GlossaryIndexEntry[] }) {
         </div>
       </section>
 
-      <section className="sticky top-16 z-30 border-b bg-white py-6">
+      <section className="sticky top-16 z-30 border-b bg-background py-6">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="relative mb-4 w-full">
             <HiSearch className="absolute left-4 top-1/2 h-6 w-6 -translate-y-1/2 text-gray-400" />
@@ -156,7 +156,7 @@ export function GlossaryIndex({ entries }: { entries: GlossaryIndexEntry[] }) {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               aria-label="Search glossary terms"
-              className="w-full rounded-xl border-2 border-gray-300 bg-white py-4 pl-12 pr-6 text-base text-gray-900 placeholder:text-gray-500 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-xl border-2 border-gray-300 bg-background py-4 pl-12 pr-6 text-base text-gray-900 placeholder:text-gray-500 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200"
             />
           </div>
 
@@ -168,7 +168,7 @@ export function GlossaryIndex({ entries }: { entries: GlossaryIndexEntry[] }) {
                   type="button"
                   onClick={() => setSelectedLetter(current => (current === letter ? null : letter))}
                   className={`rounded-md px-2.5 py-1 text-sm font-medium transition ${
-                    selectedLetter === letter ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    selectedLetter === letter ? 'bg-action text-action-foreground' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
                   {letter}
@@ -197,7 +197,7 @@ export function GlossaryIndex({ entries }: { entries: GlossaryIndexEntry[] }) {
                   {group.letter}
                 </h2>
               )}
-              <ul className="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white">
+              <ul className="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-background">
                 {group.entries.map(entry => (
                   <li key={entry.slug}>
                     {/* Kept deliberately lean: this list is rendered ~700 times,
@@ -206,7 +206,7 @@ export function GlossaryIndex({ entries }: { entries: GlossaryIndexEntry[] }) {
                       href={`/glossary/${entry.slug}`}
                       className="group block px-5 py-4 transition hover:bg-gray-50"
                     >
-                      <h3 className="text-base font-semibold text-gray-900 group-hover:text-blue-700">
+                      <h3 className="text-base font-semibold text-gray-900 group-hover:text-primary-700">
                         <HighlightedText text={entry.term} query={searchQuery} />
                       </h3>
                       <p className="mt-1 text-sm text-gray-600">
@@ -241,21 +241,21 @@ export function GlossaryIndex({ entries }: { entries: GlossaryIndexEntry[] }) {
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
             <Link
               href="/treatise"
-              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              className="inline-flex items-center justify-center rounded-lg bg-action px-6 py-3 text-sm font-semibold text-action-foreground shadow-sm transition hover:bg-action-hover"
             >
               The treatise
               <HiArrowRight className="ml-2 h-4 w-4" />
             </Link>
             <Link
               href="/architecture"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-background px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
             >
               The minimal architecture
               <HiArrowRight className="ml-2 h-4 w-4" />
             </Link>
             <Link
               href="/chat"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-background px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
             >
               Ask the AI
               <HiArrowRight className="ml-2 h-4 w-4" />

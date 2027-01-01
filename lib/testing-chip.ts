@@ -48,10 +48,10 @@ export class TestingChip {
       outlined: 'border border-foreground/40 bg-transparent text-foreground',
       muted: 'bg-muted text-muted-foreground',
       positive:
-        'bg-green-50 text-green-950 dark:bg-green-950/50 dark:text-green-100',
+        'bg-primary-100 text-primary-800',
       caution:
-        'bg-amber-50 text-amber-950 dark:bg-amber-950/50 dark:text-amber-100',
-      negative: 'bg-red-50 text-red-950 dark:bg-red-950/40 dark:text-red-100'
+        'bg-note-50 text-note-800',
+      negative: 'border border-primary-700 bg-transparent text-primary-800'
     }
     return `${base} ${tone[TestingChip.treatment(word)]}`
   }

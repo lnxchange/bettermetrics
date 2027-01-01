@@ -40,9 +40,9 @@ export default async function ArticlesPage() {
   const articles = await getPublishedArticles()
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-primary-50 to-white py-16">
+      <section className="bg-gray-50 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-5xl font-bold text-gray-900 mb-4">Articles</h1>
           <p className="text-xl text-gray-600">

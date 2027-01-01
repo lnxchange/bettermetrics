@@ -13,7 +13,7 @@ const letter = AimIcon.letterBounds()
 const word = AimIcon.wordmarkBounds()
 
 assert.ok(
-  Math.abs(letter.width / letter.height - 698 / 714) < 0.001,
+  Math.abs(letter.width / letter.height - 1357 / 1465) < 0.001,
   'A bounds follow the header path'
 )
 assert.ok(

@@ -60,10 +60,10 @@ export function ArticleView({
   const papers = (sourcePapers ?? []).filter(Boolean)
 
   return (
-    <article className="article-container min-h-screen bg-white print:px-4">
+    <article className="article-container min-h-screen bg-background print:px-4">
       {mode === 'preview' && previewNote && (
-        <div className="border-b border-amber-200 bg-amber-50">
-          <p className="mx-auto max-w-4xl px-4 py-3 text-sm text-amber-950 sm:px-6 lg:px-8">{previewNote}</p>
+        <div className="border-b border-note-200 bg-note-50">
+          <p className="mx-auto max-w-4xl px-4 py-3 text-sm text-note-800 sm:px-6 lg:px-8">{previewNote}</p>
         </div>
       )}
 
@@ -96,7 +96,7 @@ export function ArticleView({
         {isAdmin && editHref && (
           <Link
             href={editHref}
-            className="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 no-print"
+            className="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-background px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 no-print"
           >
             Edit article
           </Link>

@@ -61,7 +61,7 @@ export function ChatPanel({
       <ButtonScrollToBottom />
       <div className="mx-auto sm:max-w-2xl sm:px-4">
         {errorMessage && (
-          <div className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-800 dark:bg-red-900/20 dark:text-red-200">
+          <div className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-primary-50 px-4 py-2 text-sm text-primary-800">
             <span>{errorMessage}</span>
             {lastFailedMessage && onRetry && (
               <Button variant="outline" size="sm" onClick={onRetry} className="shrink-0">

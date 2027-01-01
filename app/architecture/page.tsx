@@ -18,8 +18,8 @@ import { SITE_OG_IMAGE } from '@/lib/site'
 import { loadCorpusIndex, loadTreatiseChapter } from '@/lib/treatise'
 
 const standingStyles: Record<PremiseStanding, string> = {
-  'specified by the architecture': 'bg-blue-50 text-blue-900 border-blue-200',
-  'derived from the architecture': 'bg-amber-50 text-amber-950 border-amber-200'
+  'specified by the architecture': 'bg-primary-50 text-primary-900 border-primary-200',
+  'derived from the architecture': 'bg-note-50 text-note-800 border-note-200'
 }
 
 export const dynamic = 'force-dynamic'
@@ -90,10 +90,10 @@ function PremiseCard({ premise }: { premise: ConstructionPremise }) {
   return (
     <article
       id={premise.slug}
-      className="scroll-mt-24 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+      className="scroll-mt-24 rounded-xl border border-gray-200 bg-background p-6 shadow-sm"
     >
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-base font-bold text-white">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-action text-base font-bold text-action-foreground">
           {premise.number}
         </span>
         <h3 className="text-xl font-bold text-gray-900">{premise.title}</h3>
@@ -121,7 +121,7 @@ function PremiseCard({ premise }: { premise: ConstructionPremise }) {
         {premise.carriedBy}
       </p>
       <details className="group mt-4">
-        <summary className="cursor-pointer select-none text-sm font-medium text-blue-700 hover:underline">
+        <summary className="cursor-pointer select-none text-sm font-medium text-primary-700 hover:underline">
           Foundational citations
         </summary>
         <p className="mt-3 text-xs text-gray-500">
@@ -159,11 +159,11 @@ export default async function ArchitecturePage() {
   }))
 
   return (
-    <div className="bg-white">
+    <div className="bg-background">
       <ArchitectureJsonLd components={components} />
       <ArchitectureHash />
 
-      <section className="border-b border-gray-100 bg-gradient-to-br from-blue-50 via-white to-gray-50 py-14">
+      <section className="border-b border-gray-100 bg-gray-50 py-14">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             The Minimal Architecture
@@ -204,7 +204,7 @@ export default async function ArchitecturePage() {
                   {component.plain}
                 </p>
                 <details className="group mt-3">
-                  <summary className="cursor-pointer select-none text-sm font-medium text-blue-700 hover:underline">
+                  <summary className="cursor-pointer select-none text-sm font-medium text-primary-700 hover:underline">
                     Formal definition
                   </summary>
                   <GlossaryProseView
@@ -248,7 +248,7 @@ export default async function ArchitecturePage() {
             </tbody>
           </table>
           <details className="group mt-3">
-            <summary className="cursor-pointer select-none text-sm font-medium text-blue-700 hover:underline">
+            <summary className="cursor-pointer select-none text-sm font-medium text-primary-700 hover:underline">
               Formal note
             </summary>
             <p className="mt-3 text-sm leading-relaxed text-gray-600">
@@ -291,7 +291,7 @@ export default async function ArchitecturePage() {
             {MinimalArchitecture.appendix.split('Appendix A')[0]}
             <Link
               href="/treatise/appendix-a"
-              className="font-semibold text-blue-700 underline hover:text-blue-800"
+              className="font-semibold text-primary-700 underline hover:text-primary-800"
             >
               Appendix A
             </Link>
@@ -327,7 +327,7 @@ export default async function ArchitecturePage() {
               <a
                 key={premise.slug}
                 href={`#${premise.slug}`}
-                className="rounded-md bg-white px-2.5 py-1 text-gray-700 ring-1 ring-gray-200 hover:bg-blue-50 hover:text-blue-700"
+                className="rounded-md bg-background px-2.5 py-1 text-gray-700 ring-1 ring-gray-200 hover:bg-primary-50 hover:text-primary-700"
               >
                 {premise.number}. {premise.title.replace(/ \(.*\)$/, '')}
               </a>
@@ -351,7 +351,7 @@ export default async function ArchitecturePage() {
             />
             <Link
               href="/theory"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-blue-600 bg-white px-5 py-3 text-base font-semibold text-blue-600 transition hover:bg-blue-50"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-primary-600 bg-background px-5 py-3 text-base font-semibold text-primary-600 transition hover:bg-primary-50"
             >
               Read the theory
               <HiArrowRight className="ml-2 h-4 w-4" />

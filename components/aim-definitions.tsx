@@ -16,7 +16,7 @@ export function AIMDefinitionsShort() {
   return (
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-lg border-2 border-appetites/30 bg-gradient-to-br from-appetites-soft to-white p-6">
+        <div className="rounded-lg border-2 border-appetites/30 bg-appetites-soft p-6">
           <h3 className="mb-2 text-xl font-bold text-gray-900">
             Appetites <span className="text-appetites">(A)</span>
           </h3>
@@ -28,7 +28,7 @@ export function AIMDefinitionsShort() {
           <p className="mt-2 text-xs italic text-gray-600">Signature: satiates, then recurs.</p>
         </div>
 
-        <div className="rounded-lg border-2 border-intrinsic/30 bg-gradient-to-br from-intrinsic-soft to-white p-6">
+        <div className="rounded-lg border-2 border-intrinsic/30 bg-intrinsic-soft p-6">
           <h3 className="mb-2 text-xl font-bold text-gray-900">
             Intrinsic Motivation <span className="text-intrinsic">(I)</span>
           </h3>
@@ -40,7 +40,7 @@ export function AIMDefinitionsShort() {
           <p className="mt-2 text-xs italic text-gray-600">Signature: persists in private.</p>
         </div>
 
-        <div className="rounded-lg border-2 border-mimetic/30 bg-gradient-to-br from-mimetic-soft to-white p-6">
+        <div className="rounded-lg border-2 border-mimetic/30 bg-mimetic-soft p-6">
           <h3 className="mb-2 text-xl font-bold text-gray-900">
             Mimetic Desire <span className="text-mimetic">(M)</span>
           </h3>
@@ -60,12 +60,12 @@ export function AIMDefinitionsShort() {
 
 export function AIMIntegrationEquation() {
   return (
-    <div className="rounded-lg border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-white p-6">
+    <div className="rounded-lg border-2 border-primary-200 bg-gray-50 p-6">
       <h3 className="mb-4 text-xl font-bold text-gray-900">The Integration Equation</h3>
       <p className="mb-4 text-gray-700">
         All three sources combine in the brain&apos;s common-currency valuation system to create a unified motivational signal:
       </p>
-      <div className="my-6 overflow-x-auto rounded bg-white p-4 text-center text-lg text-gray-900">
+      <div className="my-6 overflow-x-auto rounded bg-background p-4 text-center text-lg text-gray-900">
         <MathText text="$U(x) = w_A \cdot U_A(x) + w_I \cdot U_I(x) + w_M \cdot U_M(x)$" />
       </div>
       <div className="space-y-2 text-sm text-gray-700">
@@ -84,7 +84,7 @@ export function AIMIntegrationEquation() {
 
 export function NeuralCircuits() {
   return (
-    <div className="rounded-lg border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 to-white p-6">
+    <div className="rounded-lg border-2 border-primary-200 bg-gray-50 p-6">
       <h3 className="mb-4 text-xl font-bold text-gray-900">Neural Architecture</h3>
       <p className="mb-4 text-gray-700">
         Each motivational source has distinct neural pathways that converge in the brain&apos;s common-currency valuation system:
@@ -102,9 +102,9 @@ export function NeuralCircuits() {
           <p className="font-semibold text-mimetic">Mimetic Desire (M):</p>
           <p className="text-sm text-mimetic/90">Mirror Neurons (Parietal/Premotor) → Ventral Striatum</p>
         </div>
-        <div className="rounded-lg border-2 border-indigo-300 bg-indigo-100 p-4">
-          <p className="font-semibold text-indigo-900">Integration Hub:</p>
-          <p className="text-sm text-indigo-800">
+        <div className="rounded-lg border-2 border-primary-300 bg-primary-100 p-4">
+          <p className="font-semibold text-primary-900">Integration Hub:</p>
+          <p className="text-sm text-primary-800">
             All sources converge in the ventromedial Prefrontal Cortex (vmPFC) and Ventral Striatum (VS)
             for unified priority signaling and action selection.
           </p>
@@ -126,23 +126,23 @@ export function DescriptiveVsNormative() {
         <div className="rounded-lg border-2 border-gray-200 bg-gray-50 p-6">
           <ul className="space-y-2 text-gray-700">
             <li className="flex items-start">
-              <span className="mr-2 text-blue-600">•</span>
+              <span className="mr-2 text-primary-600">•</span>
               <span>Three neurologically distinct sources of motivation</span>
             </li>
             <li className="flex items-start">
-              <span className="mr-2 text-blue-600">•</span>
+              <span className="mr-2 text-primary-600">•</span>
               <span>Common-currency integration through weighting in vmPFC/VS</span>
             </li>
             <li className="flex items-start">
-              <span className="mr-2 text-blue-600">•</span>
+              <span className="mr-2 text-primary-600">•</span>
               <span>Threshold-and-switch mechanisms (buffer, completion triggers, boredom, frustration)</span>
             </li>
             <li className="flex items-start">
-              <span className="mr-2 text-blue-600">•</span>
+              <span className="mr-2 text-primary-600">•</span>
               <span>Structural explanation of restlessness and motivational conflict</span>
             </li>
             <li className="flex items-start">
-              <span className="mr-2 text-blue-600">•</span>
+              <span className="mr-2 text-primary-600">•</span>
               <span>How different contexts shift motivational weights (w<sub>A</sub>, w<sub>I</sub>, w<sub>M</sub>)</span>
             </li>
           </ul>
@@ -151,22 +151,22 @@ export function DescriptiveVsNormative() {
 
       <div>
         <h3 className="mb-3 text-2xl font-bold text-gray-900">What the AIM Framework Recommends</h3>
-        <div className="rounded-lg border-2 border-green-200 bg-green-50 p-6">
+        <div className="rounded-lg border-2 border-gray-200 bg-gray-50 p-6">
           <p className="mb-4 text-gray-700">
             The normative proposals flow directly from the descriptive clarity. When we can distinguish 
             which parts of behavior are appetitive, intrinsic, or mimetic, we can articulate more precisely:
           </p>
           <ul className="space-y-3 text-gray-700">
             <li className="flex items-start">
-              <span className="mr-2 font-bold text-green-700">Freedom:</span>
+              <span className="mr-2 font-bold text-primary-700">Freedom:</span>
               <span>Intrinsic motivation leads while appetites are reliably regulated and mimetic pressures are deliberately managed</span>
             </li>
             <li className="flex items-start">
-              <span className="mr-2 font-bold text-green-700">Fairness:</span>
+              <span className="mr-2 font-bold text-primary-700">Fairness:</span>
               <span>Prioritizing appetitive sufficiency and intrinsic autonomy while neutralizing undue mimetic advantages</span>
             </li>
             <li className="flex items-start">
-              <span className="mr-2 font-bold text-green-700">Respect:</span>
+              <span className="mr-2 font-bold text-primary-700">Respect:</span>
               <span>Protecting appetites and intrinsic projects while avoiding coercive mimetic manipulation</span>
             </li>
           </ul>
@@ -182,14 +182,14 @@ export function DescriptiveVsNormative() {
 
 export function MimeticPremium() {
   return (
-    <div className="rounded-lg border-2 border-mimetic/30 bg-gradient-to-br from-mimetic-soft to-white p-6">
+    <div className="rounded-lg border-2 border-mimetic/30 bg-mimetic-soft p-6">
       <h3 className="mb-3 text-xl font-bold text-gray-900">Price Decomposition and the Mimetic Premium (P<sub>M</sub>)</h3>
       <p className="mb-4 text-gray-700">
         Any price separates into three parts: what the object would cost bought purely to
         correct a deficit, the extra for quality sufficient to support genuine engagement, and
         the residual paid for what owning it signals.
       </p>
-      <div className="rounded-lg border border-mimetic/20 bg-white p-4">
+      <div className="rounded-lg border border-mimetic/20 bg-background p-4">
         <p className="mb-2 text-sm font-semibold text-gray-900">Example: a $5 bottle of water</p>
         <ul className="space-y-2 text-sm text-gray-700">
           <li className="ml-4"><span className="font-medium text-appetites">A-Functional Price:</span> about $0.50 for hydration</li>

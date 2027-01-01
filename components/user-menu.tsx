@@ -43,7 +43,7 @@ export function UserMenu({ user }: UserMenuProps) {
               <Image
                 height={60}
                 width={60}
-                className="h-6 w-6 select-none rounded-full ring-1 ring-zinc-100/10 transition-opacity duration-300 hover:opacity-80"
+                className="h-6 w-6 select-none rounded-full ring-1 ring-gray-100/10 transition-opacity duration-300 hover:opacity-80"
                 src={
                   user?.user_metadata.avatar_url
                     ? `${user.user_metadata.avatar_url}&s=60`
@@ -64,7 +64,7 @@ export function UserMenu({ user }: UserMenuProps) {
             <div className="text-xs font-medium">
               {user?.user_metadata.name}
             </div>
-            <div className="text-xs text-zinc-500">{user?.email}</div>
+            <div className="text-xs text-gray-500">{user?.email}</div>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem className="text-xs" onClick={() => { window.location.href = '/account' }}>

@@ -61,7 +61,7 @@ export function ArticleContent({
           <div key={index} dangerouslySetInnerHTML={{ __html: part.html }} />
         ) : (
           <div key={index} className="my-6">
-            <Mermaid chart={part.chart} />
+            <Mermaid chart={part.chart} appearance="light" />
           </div>
         )
       )}

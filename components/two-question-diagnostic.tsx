@@ -57,7 +57,7 @@ export function TwoQuestionDiagnostic() {
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div className="rounded-xl border border-gray-200 bg-background p-6 shadow-sm">
       {step === 'object' && (
         <form
           onSubmit={e => {
@@ -74,11 +74,11 @@ export function TwoQuestionDiagnostic() {
               value={obj}
               onChange={e => setObj(e.target.value)}
               placeholder="a promotion, a bigger house, to learn the cello"
-              className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200"
             />
             <button
               type="submit"
-              className="rounded-lg bg-blue-600 px-5 py-2 text-base font-semibold text-white transition hover:bg-blue-700"
+              className="rounded-lg bg-action px-5 py-2 text-base font-semibold text-action-foreground transition hover:bg-action-hover"
             >
               Start
             </button>
@@ -176,14 +176,14 @@ function Question({
         <button
           type="button"
           onClick={onYes}
-          className="rounded-lg border-2 border-gray-300 px-6 py-2 text-base font-semibold text-gray-800 transition hover:border-blue-500 hover:bg-blue-50"
+          className="rounded-lg border-2 border-gray-300 px-6 py-2 text-base font-semibold text-gray-800 transition hover:border-primary-500 hover:bg-primary-50"
         >
           Yes
         </button>
         <button
           type="button"
           onClick={onNo}
-          className="rounded-lg border-2 border-gray-300 px-6 py-2 text-base font-semibold text-gray-800 transition hover:border-blue-500 hover:bg-blue-50"
+          className="rounded-lg border-2 border-gray-300 px-6 py-2 text-base font-semibold text-gray-800 transition hover:border-primary-500 hover:bg-primary-50"
         >
           No
         </button>

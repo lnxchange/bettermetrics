@@ -46,10 +46,10 @@ export function Header({ session }: HeaderProps) {
   const isAdmin = session?.user?.user_metadata?.is_admin
 
   return (
-    <header className="min-h-16 sticky top-0 z-50 flex w-full shrink-0 flex-wrap items-center justify-between gap-y-2 border-b bg-white/95 px-4 py-2 backdrop-blur-xl md:px-6 lg:px-8">
+    <header className="min-h-16 sticky top-0 z-50 flex w-full shrink-0 flex-wrap items-center justify-between gap-y-2 border-b bg-background/95 px-4 py-2 backdrop-blur-xl md:px-6 lg:px-8">
       <div className="flex items-center">
         <Link href="/" className="flex items-center" aria-label="The AIM Framework home">
-          <AimMark className="h-6 w-auto sm:h-7" />
+          <AimMark className="h-5 w-auto sm:h-6" />
         </Link>
         <div className="ml-2 flex items-center">
           <IconSeparator className="h-6 w-6 text-muted-foreground/50" />
@@ -87,7 +87,7 @@ export function Header({ session }: HeaderProps) {
         </div>
         <Link
           href="/chat"
-          className="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-primary-700"
+          className="inline-flex items-center rounded-md bg-action px-4 py-2 text-sm font-medium text-action-foreground shadow-sm transition hover:bg-action-hover"
         >
           <ChatIcon className="mr-1.5 h-4 w-4" />
           Ask AI
@@ -115,7 +115,7 @@ export function Header({ session }: HeaderProps) {
       <div className="flex items-center gap-2 md:hidden">
         <Link
           href="/chat"
-          className="inline-flex items-center rounded-md bg-primary-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm"
+          className="inline-flex items-center rounded-md bg-action px-3 py-1.5 text-xs font-medium text-action-foreground shadow-sm"
         >
           <ChatIcon className="mr-1 h-3 w-3" />
           Ask AI
@@ -138,7 +138,7 @@ export function Header({ session }: HeaderProps) {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="fixed left-0 right-0 top-16 z-40 max-h-[calc(100svh-4rem)] overflow-y-auto border-b border-gray-200 bg-white shadow-lg md:hidden">
+        <div className="fixed left-0 right-0 top-16 z-40 max-h-[calc(100svh-4rem)] overflow-y-auto border-b border-gray-200 bg-background shadow-lg md:hidden">
           <div className="space-y-1 px-4 py-4">
             <div className="mb-3">
               <SearchBar onClose={() => setIsMobileMenuOpen(false)} />

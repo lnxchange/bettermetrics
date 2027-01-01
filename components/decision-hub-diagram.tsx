@@ -10,9 +10,9 @@ const HEIGHT = 800
 const A = { fill: AIM_SOURCE_COLORS.appetitesSoft, stroke: AIM_SOURCE_COLORS.appetites }
 const I = { fill: AIM_SOURCE_COLORS.intrinsicSoft, stroke: AIM_SOURCE_COLORS.intrinsic }
 const M = { fill: AIM_SOURCE_COLORS.mimeticSoft, stroke: AIM_SOURCE_COLORS.mimetic }
-const PLAIN = { fill: '#ffffff', stroke: '#6b6660' }
-const INK = '#201c19'
-const LINE = '#3a3733'
+const PLAIN = { fill: '#ffffff', stroke: '#6A5563' }
+const INK = '#1F1420'
+const LINE = '#33172D'
 
 type Tone = { fill: string; stroke: string }
 
@@ -73,7 +73,7 @@ function ArrowLabel({ x, y, lines }: { x: number; y: number; lines: string[] }) 
     <g>
       <rect x={x - width / 2} y={y - 12} width={width} height={height} rx={4} fill="#ffffff" />
       {lines.map((line, index) => (
-        <text key={line} x={x} y={y + index * 15} textAnchor="middle" fill="#3a3733" fontSize={12} fontWeight={550}>
+        <text key={line} x={x} y={y + index * 15} textAnchor="middle" fill="#33172D" fontSize={12} fontWeight={550}>
           {line}
         </text>
       ))}
@@ -263,14 +263,14 @@ export function DecisionHubDiagram() {
         aria-label="Enlarge diagram"
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="aim-mermaid aim-mermaid-inline my-4 w-full cursor-zoom-in rounded-lg border bg-white p-4 text-left"
+        className="aim-mermaid aim-mermaid-inline my-4 w-full cursor-zoom-in rounded-lg border on-white bg-white p-4 text-left"
       >
         <DecisionHubFigure markerId={markerId} />
         <span className="mt-3 block text-center text-xs font-medium text-gray-500">Click to enlarge</span>
       </button>
       {open &&
         createPortal(
-          <div className="fixed inset-0 z-[100] flex flex-col bg-white" role="dialog" aria-modal="true" aria-label="Enlarged diagram">
+          <div className="fixed inset-0 z-[100] flex flex-col on-white bg-white" role="dialog" aria-modal="true" aria-label="Enlarged diagram">
             <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3">
               <p className="text-sm text-gray-600">The whole diagram is fitted to the screen.</p>
               <div className="flex items-center gap-2">
@@ -299,7 +299,7 @@ export function DecisionHubDiagram() {
                   ref={closeRef}
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-700"
+                  className="rounded-md bg-action px-3 py-1.5 text-sm font-medium text-action-foreground hover:bg-action-hover"
                 >
                   Close
                 </button>

@@ -1,9 +1,11 @@
-import { AIM_SOURCE_COLORS } from '@/lib/aim-colors'
 import { AimWordmark } from '@/lib/aim-wordmark'
 
-/** Wordmark: A appetites, I intrinsic motivation, M mimetic desire. */
+/**
+ * Wordmark: A appetites, I intrinsic motivation, M mimetic desire.
+ * The lamp variables are the inks on light pages and the brighter lamp
+ * colours in dark mode (app/globals.css).
+ */
 export function AimMark({ className }: { className?: string }) {
-  const { frame } = AimWordmark
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -12,22 +14,9 @@ export function AimMark({ className }: { className?: string }) {
       role="img"
       aria-label="AIM"
     >
-      <rect
-        x={frame.x}
-        y={frame.y}
-        width={frame.width}
-        height={frame.height}
-        fill="#ffffff"
-      />
-      <path
-        fill={AIM_SOURCE_COLORS.appetites}
-        d={AimWordmark.letters.appetites}
-      />
-      <path
-        fill={AIM_SOURCE_COLORS.intrinsic}
-        d={AimWordmark.letters.intrinsic}
-      />
-      <path fill={AIM_SOURCE_COLORS.mimetic} d={AimWordmark.letters.mimetic} />
+      <path className="fill-appetites-lamp" d={AimWordmark.letters.appetites} />
+      <path className="fill-intrinsic-lamp" d={AimWordmark.letters.intrinsic} />
+      <path className="fill-mimetic-lamp" d={AimWordmark.letters.mimetic} />
     </svg>
   )
 }

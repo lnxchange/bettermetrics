@@ -40,7 +40,7 @@ assert.equal(FeatureImage.list().length, 3)
 assert.equal(FeatureImage.ink.red, '#C62828')
 assert.equal(FeatureImage.ink.green, '#2E7D32')
 assert.equal(FeatureImage.ink.blue, '#1565C0')
-assert.equal(FeatureImage.ink.navy, '#1E3A8A')
+assert.equal(FeatureImage.ink.plum, '#33172D')
 
 const card = FeatureImage.size('card')
 const hero = FeatureImage.size('hero')
@@ -92,8 +92,8 @@ for (const id of ids) {
 
 const black = fill(4, 4, () => [0, 0, 0, 255])
 FeatureImage.treat(black, 4, 4, FeatureImage.preset('duotone'), 1)
-const navy = FeatureImage.rgb(FeatureImage.ink.navy)
-assert.deepEqual(at(black, 4, 0, 0), [navy.r, navy.g, navy.b, 255])
+const plum = FeatureImage.rgb(FeatureImage.ink.plum)
+assert.deepEqual(at(black, 4, 0, 0), [plum.r, plum.g, plum.b, 255])
 
 const white = fill(4, 4, () => [255, 255, 255, 255])
 FeatureImage.treat(white, 4, 4, FeatureImage.preset('duotone'), 1)

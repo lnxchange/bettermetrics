@@ -57,12 +57,12 @@ export function FrameworkCore({
           <Link
             key={item.slug}
             href={item.href}
-            className="group rounded-xl border-2 border-blue-200 bg-white p-5 transition hover:border-blue-400 hover:shadow-md"
+            className="group rounded-xl border-2 border-primary-200 bg-background p-5 transition hover:border-primary-400 hover:shadow-md"
           >
-            <p className="text-sm font-semibold text-blue-700">{item.label}</p>
+            <p className="text-sm font-semibold text-primary-700">{item.label}</p>
             <p className="mt-1 font-bold text-gray-900">{item.title}</p>
             <p className="mt-2 text-sm text-gray-600">{item.role}</p>
-            <span className="mt-3 inline-flex items-center text-sm font-semibold text-blue-700 group-hover:underline">
+            <span className="mt-3 inline-flex items-center text-sm font-semibold text-primary-700 group-hover:underline">
               Read <HiArrowRight className="ml-1 h-4 w-4" />
             </span>
           </Link>

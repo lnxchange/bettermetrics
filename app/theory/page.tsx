@@ -63,7 +63,7 @@ function Section({
 }) {
   return (
     <section id={id} className="scroll-mt-24 border-t border-gray-100 py-12 first:border-t-0">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-blue-600">Part {number}</p>
+      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-primary-600">Part {number}</p>
       <h2 className="mb-5 text-3xl font-bold text-gray-900">{title}</h2>
       {children}
     </section>
@@ -76,8 +76,8 @@ const P = ({ children }: { children: React.ReactNode }) => (
 
 export default function TheoryPage() {
   return (
-    <div className="bg-white">
-      <section className="border-b border-gray-100 bg-gradient-to-br from-blue-50 via-white to-gray-50 py-14">
+    <div className="bg-background">
+      <section className="border-b border-gray-100 bg-gray-50 py-14">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             The AIM theory of motivation
@@ -99,7 +99,7 @@ export default function TheoryPage() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="rounded-md bg-white px-2.5 py-1 text-gray-700 ring-1 ring-gray-200 hover:bg-blue-50 hover:text-blue-700"
+                className="rounded-md bg-background px-2.5 py-1 text-gray-700 ring-1 ring-gray-200 hover:bg-primary-50 hover:text-primary-700"
               >
                 {s.label}
               </a>
@@ -267,7 +267,7 @@ export default function TheoryPage() {
             />
             <Link
               href="/#diagnostic"
-              className="inline-flex items-center rounded-lg border-2 border-blue-600 bg-white px-5 py-3 text-base font-semibold text-blue-600 transition hover:bg-blue-50"
+              className="inline-flex items-center rounded-lg border-2 border-primary-600 bg-background px-5 py-3 text-base font-semibold text-primary-600 transition hover:bg-primary-50"
             >
               Try the diagnostic
               <HiArrowRight className="ml-2 h-4 w-4" />
@@ -286,7 +286,7 @@ export default function TheoryPage() {
               <AskAI
                 key={a.domain}
                 question={a.question}
-                className="h-auto justify-start rounded-lg border border-gray-200 bg-white px-4 py-3 text-left text-sm hover:border-blue-400"
+                className="h-auto justify-start rounded-lg border border-gray-200 bg-background px-4 py-3 text-left text-sm hover:border-primary-400"
                 label={`${a.domain}: ${a.question}`}
               />
             ))}
@@ -297,14 +297,14 @@ export default function TheoryPage() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/architecture"
-              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-base font-semibold text-white transition hover:bg-blue-700"
+              className="inline-flex items-center justify-center rounded-lg bg-action px-5 py-3 text-base font-semibold text-action-foreground transition hover:bg-action-hover"
             >
               The minimal architecture
               <HiArrowRight className="ml-2 h-4 w-4" />
             </Link>
             <Link
               href="/glossary"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-blue-600 bg-white px-5 py-3 text-base font-semibold text-blue-600 transition hover:bg-blue-50"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-primary-600 bg-background px-5 py-3 text-base font-semibold text-primary-600 transition hover:bg-primary-50"
             >
               Glossary
               <HiArrowRight className="ml-2 h-4 w-4" />

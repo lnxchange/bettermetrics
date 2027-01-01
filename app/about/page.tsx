@@ -69,8 +69,8 @@ function OrcidIcon() {
 
 export default function AboutPage() {
   return (
-    <div className="bg-white">
-      <section className="border-b border-gray-100 bg-gradient-to-br from-blue-50 via-white to-gray-50 py-14">
+    <div className="bg-background">
+      <section className="border-b border-gray-100 bg-gray-50 py-14">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">About</h1>
           <p className="text-lg text-gray-700">
@@ -96,7 +96,7 @@ export default function AboutPage() {
                 href={SITE_AUTHOR_ORCID_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mb-3 mt-2 inline-flex max-w-full items-center gap-2 text-sm text-gray-800 hover:text-blue-800"
+                className="mb-3 mt-2 inline-flex max-w-full items-center gap-2 text-sm text-gray-800 hover:text-primary-800"
               >
                 <OrcidIcon />
                 <span className="underline underline-offset-2 break-all">{SITE_AUTHOR_ORCID_URL}</span>
@@ -127,7 +127,7 @@ export default function AboutPage() {
                 href="https://libris.au/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+                className="text-primary-700 underline underline-offset-2 hover:text-primary-900"
               >
                 software developer
               </a>
@@ -136,7 +136,7 @@ export default function AboutPage() {
                 href="https://smbtech.au/news/attune-legals-yule-guttenbeil-awarded-ai-consultant-of-the-year-for-responsible-ai-advocacy/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+                className="text-primary-700 underline underline-offset-2 hover:text-primary-900"
               >
                 award winning AI ethicist and consultant
               </a>
@@ -145,7 +145,7 @@ export default function AboutPage() {
                 href="https://themusic.com.au/features/ulysses-wulf-brynn-davies/4ZHy9fT39vk/15-04-16"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+                className="text-primary-700 underline underline-offset-2 hover:text-primary-900"
               >
                 musician
               </a>
@@ -192,7 +192,7 @@ export default function AboutPage() {
               structure and information on this site will be updated as the theory, hypothesis
               and findings develop over time.
             </p>
-            <div className="border-l-4 border-amber-400 bg-amber-50 p-6">
+            <div className="border-l-4 border-note-400 bg-note-50 p-6">
               <p>
                 The AIM Framework is a synthetic theory. It provides a basis for
                 hypothesising predictions and tightly bounded tests in order to validate its
@@ -303,7 +303,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-base font-semibold text-white transition hover:bg-blue-700"
+              className="inline-flex items-center justify-center rounded-lg bg-action px-5 py-3 text-base font-semibold text-action-foreground transition hover:bg-action-hover"
             >
               Contact
               <HiArrowRight className="ml-2 h-4 w-4" />
@@ -312,7 +312,7 @@ export default function AboutPage() {
               variant="button"
               question="I'm a researcher. Where should I start with the AIM Framework and the Treatise?"
               label="Ask where to start"
-              className="border-2 border-blue-600 bg-white text-blue-600 hover:bg-blue-50"
+              className="border-2 border-primary-600 bg-background text-primary-600 hover:bg-primary-50"
             />
           </div>
         </section>

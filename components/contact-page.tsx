@@ -60,9 +60,9 @@ export function ContactPage() {
     })
   }
   return (
-    <div className="bg-white">
+    <div className="bg-background">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-primary-50 to-white py-16">
+      <section className="bg-gray-50 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-5xl font-bold text-gray-900 mb-6">Get in Touch</h1>
           <p className="text-xl text-gray-600 mb-8">
@@ -70,9 +70,9 @@ export function ContactPage() {
           </p>
           
           {/* AIM Chat Recommendation */}
-          <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-6 mb-8">
-            <h2 className="text-2xl font-bold text-blue-900 mb-3">Have Questions About the AIM Framework?</h2>
-            <p className="text-blue-800 mb-4">
+          <div className="bg-primary-50 border-2 border-primary-200 rounded-xl p-6 mb-8">
+            <h2 className="text-2xl font-bold text-primary-900 mb-3">Have Questions About the AIM Framework?</h2>
+            <p className="text-primary-800 mb-4">
               For questions about the AIM Framework, testable predictions, or research applications, 
               we encourage you to try the <strong>AIM Framework</strong> AI assistant first. It has access 
               to the latest versions of our research documentation and can provide detailed answers 
@@ -80,7 +80,7 @@ export function ContactPage() {
             </p>
             <Link 
               href="/chat"
-              className="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition"
+              className="inline-flex items-center px-6 py-3 bg-action text-action-foreground rounded-lg font-semibold hover:bg-action-hover transition"
             >
               Ask the AI →
             </Link>
@@ -90,7 +90,7 @@ export function ContactPage() {
 
       {/* Contact Form Section */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="bg-white p-8 rounded-xl border border-gray-200">
+        <div className="bg-background p-8 rounded-xl border border-gray-200">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Send us a message</h2>
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
@@ -174,8 +174,8 @@ export function ContactPage() {
             {/* Conditional Research Paper Fields */}
             {formData.interest === 'research-paper' && (
               <>
-                <div className="bg-blue-50 border-l-4 border-blue-400 p-4 rounded">
-                  <p className="text-sm text-blue-800">
+                <div className="bg-primary-50 border-l-4 border-primary-400 p-4 rounded">
+                  <p className="text-sm text-primary-800">
                     <strong>Note:</strong> As Yule is a working lawyer, papers will generally include limited references 
                     but will provide sufficient information for you to further investigate and critique the framework&apos;s 
                     application to your specific domain.
@@ -234,7 +234,7 @@ export function ContactPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full px-8 py-3 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full px-8 py-3 bg-action text-action-foreground rounded-lg font-semibold hover:bg-action-hover transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? 'Sending...' : 'Send Message'}
             </button>
@@ -243,7 +243,7 @@ export function ContactPage() {
       </section>
 
       {/* Why Collaborate on the AIM Framework */}
-      <section className="bg-primary-600 text-white py-16">
+      <section className="bg-band text-white py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold mb-6">Why Collaborate on the AIM Framework?</h2>
@@ -265,7 +265,7 @@ export function ContactPage() {
           <div className="grid lg:grid-cols-3 gap-8 mb-12">
             <div className="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
               <h3 className="text-xl font-bold mb-4">Potentially Groundbreaking</h3>
-              <p className="text-gray-100">
+              <p className="text-band-soft">
                 Most theories propose a new mechanism within existing categories. The AIM Framework proposes
                 new categories: Appetites, Intrinsic Motivation and Mimetic Desire. It grounds them in the
                 neuroscience of how motivation is produced, and it organises existing evidence from across
@@ -276,7 +276,7 @@ export function ContactPage() {
             
             <div className="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
               <h3 className="text-xl font-bold mb-4">Shared Definitions Across Disciplines</h3>
-              <p className="text-gray-100">
+              <p className="text-band-soft">
                 The framework derives working definitions of concepts such as freedom, fairness, consent and
                 harm from the architecture itself, without importing moral premises. Because they come from
                 one model of motivation, the definitions can be applied the same way in economics, law,
@@ -286,7 +286,7 @@ export function ContactPage() {
             
             <div className="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
               <h3 className="text-xl font-bold mb-4">Testable Predictions</h3>
-              <p className="text-gray-100">
+              <p className="text-band-soft">
                 The three-source model makes specific predictions about market failures, why some
                 interventions backfire, and how social conflict escalates. They are stated so they can be
                 tested, and so they can fail. Some will agree with what existing theories predict. Where they
@@ -297,7 +297,7 @@ export function ContactPage() {
           
           <div className="bg-white/10 p-8 rounded-xl backdrop-blur-sm text-center">
             <h3 className="text-2xl font-bold mb-4">The Opportunity</h3>
-            <p className="text-lg text-gray-100 max-w-3xl mx-auto">
+            <p className="text-lg text-band-soft max-w-3xl mx-auto">
               If the framework is right, concepts that have long been argued philosophically can also be
               studied empirically, with testable predictions about when they are violated and how to restore
               them. If it is wrong, testing it will show where. Either way, the work needs people from each
@@ -316,7 +316,7 @@ export function ContactPage() {
           
           <div className="grid md:grid-cols-2 gap-8">
             {/* For Researchers */}
-            <div className="bg-white p-6 rounded-xl border border-gray-200">
+            <div className="bg-background p-6 rounded-xl border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-3">For Researchers</h3>
               <ul className="space-y-2 text-gray-600">
                 <li>• Test the AIM Framework&apos;s predictions across disciplines</li>
@@ -326,7 +326,7 @@ export function ContactPage() {
             </div>
 
             {/* For Practitioners */}
-            <div className="bg-white p-6 rounded-xl border border-gray-200">
+            <div className="bg-background p-6 rounded-xl border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-3">For Practitioners</h3>
               <ul className="space-y-2 text-gray-600">
                 <li>• Organizational design consulting</li>
@@ -336,7 +336,7 @@ export function ContactPage() {
             </div>
 
             {/* For Organizations */}
-            <div className="bg-white p-6 rounded-xl border border-gray-200">
+            <div className="bg-background p-6 rounded-xl border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-3">For Organizations</h3>
               <ul className="space-y-2 text-gray-600">
                 <li>• Pilot interventions based on the AIM Framework</li>
@@ -346,7 +346,7 @@ export function ContactPage() {
             </div>
 
             {/* For Media */}
-            <div className="bg-white p-6 rounded-xl border border-gray-200">
+            <div className="bg-background p-6 rounded-xl border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-3">For Media</h3>
               <ul className="space-y-2 text-gray-600">
                 <li>• Expert commentary on motivation science</li>

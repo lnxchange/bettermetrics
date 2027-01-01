@@ -8,7 +8,7 @@ export function ConsentFields({
   onUpdates: (value: boolean) => void
 }) {
   return (
-    <div className="space-y-3 text-sm text-slate-700">
+    <div className="space-y-3 text-sm text-gray-700">
       <p>
         By creating an account you agree to the <Link href="/terms" className="underline">Terms of Use</Link> and{' '}
         <Link href="/privacy" className="underline">Privacy Policy</Link>.

@@ -12,7 +12,7 @@ import { AimWordmark } from '@/lib/aim-wordmark'
  * float precision would make two machines disagree.
  *
  * Colours come from the wordmark and the red A ({@link AIM_SOURCE_COLORS})
- * and from Tailwind `primary.600` (`#1E3A8A` in tailwind.config.js).
+ * and from Plum Night (`band` in tailwind.config.js).
  */
 
 export type Rgb = { r: number; g: number; b: number }
@@ -43,7 +43,7 @@ export type DuotonePreset = PresetBase & {
   kind: 'duotone'
   contrast: number
   pivot: number
-  /** How quickly shadows take the navy ink. Higher stays grey for longer. */
+  /** How quickly shadows take the plum ink. Higher stays grey for longer. */
   shadowPower: number
   shadowAmount: number
   highlightPower: number
@@ -130,7 +130,7 @@ export class FeatureImage {
     platePad: 0.34,
     titleSize: 0.052,
     titleLines: 3,
-    scrim: 'rgba(14, 27, 66, 0.78)'
+    scrim: 'rgba(31, 20, 32, 0.78)'
   } as const
 
   static readonly ink = {
@@ -138,7 +138,7 @@ export class FeatureImage {
     green: AIM_SOURCE_COLORS.intrinsic,
     blue: AIM_SOURCE_COLORS.mimetic,
     redSoft: AIM_SOURCE_COLORS.appetitesSoft,
-    navy: '#1E3A8A',
+    plum: '#33172D',
     ink: '#141418',
     paper: '#F4F4F1',
     white: '#FFFFFF'
@@ -149,7 +149,7 @@ export class FeatureImage {
       id: 'duotone',
       kind: 'duotone',
       name: 'Duotone',
-      summary: 'Navy shadows and a red highlight. The middle stays grey.',
+      summary: 'Plum shadows and a red highlight. The middle stays grey.',
       strength: 1,
       contrast: 1.14,
       pivot: 0.5,
@@ -403,7 +403,7 @@ export class FeatureImage {
       Math.pow(tone, preset.highlightPower) * preset.highlightAmount
     out = FeatureImage.mixRgb(
       out,
-      FeatureImage.rgb(FeatureImage.ink.navy),
+      FeatureImage.rgb(FeatureImage.ink.plum),
       shadow
     )
     out = FeatureImage.mixRgb(
@@ -511,9 +511,9 @@ export class FeatureImage {
     const ruleY = textY - gap - ruleH
     const scrimTop = Math.max(0, ruleY - size)
     const gradient = ctx.createLinearGradient(0, scrimTop, 0, height)
-    gradient.addColorStop(0, 'rgba(14, 27, 66, 0)')
+    gradient.addColorStop(0, 'rgba(31, 20, 32, 0)')
     gradient.addColorStop(0.42, FeatureImage.overlay.scrim)
-    gradient.addColorStop(1, 'rgba(14, 27, 66, 0.9)')
+    gradient.addColorStop(1, 'rgba(31, 20, 32, 0.9)')
     ctx.fillStyle = gradient
     ctx.fillRect(0, scrimTop, width, height - scrimTop)
     ctx.fillStyle = FeatureImage.ink.red
@@ -540,7 +540,7 @@ export class FeatureImage {
     ctx.fillStyle = FeatureImage.ink.white
     ctx.fill()
     ctx.lineWidth = Math.max(2, Math.round(box.plateHeight * 0.035))
-    ctx.strokeStyle = FeatureImage.ink.navy
+    ctx.strokeStyle = FeatureImage.ink.plum
     ctx.stroke()
     const scale = box.markWidth / AimWordmark.frame.width
     ctx.translate(box.plateX + box.pad, box.plateY + box.pad)

@@ -13,7 +13,7 @@ export function TreatiseCitation({ text }: { text: string }) {
           <Link
             key={index}
             href={part.href}
-            className="font-medium text-blue-700 underline decoration-blue-300 underline-offset-2 hover:text-blue-900"
+            className="font-medium text-primary-700 underline decoration-primary-300 underline-offset-2 hover:text-primary-900"
           >
             {part.text}
           </Link>

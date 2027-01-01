@@ -118,25 +118,25 @@ export function AccountApiKey() {
     <form id="api-key" className="space-y-4" onSubmit={save}>
       <ByokNotice markdown={notice} />
       {usesSiteKey && (
-        <p className="text-sm text-slate-700">
+        <p className="text-sm text-gray-700">
           You&apos;re an admin. Chat uses the site key, so you can ask without saving one here. A key you save replaces the site key for your questions.
         </p>
       )}
-      {loading ? <p className="text-sm text-slate-600">Loading keys…</p> : null}
+      {loading ? <p className="text-sm text-gray-600">Loading keys…</p> : null}
       <ul className="space-y-2 text-sm">
         {CHAT_PROVIDERS.map(id => {
           const savedKey = keys.find(item => item.provider === id)
           return (
-            <li key={id} className="rounded-md border border-slate-200 p-3">
+            <li key={id} className="rounded-md border border-gray-200 p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-medium">{PROVIDER_INFO[id].label}</span>
                 {savedKey ? (
                   <span>{savedKey.active ? 'Active' : 'Saved'} · ending in {savedKey.hint}</span>
                 ) : (
-                  <span className="text-slate-500">No key</span>
+                  <span className="text-gray-500">No key</span>
                 )}
               </div>
-              <a className="text-[#1E3A8A] underline" href={CREATE_LINKS[id].href} target="_blank" rel="noreferrer">
+              <a className="text-primary-600 underline" href={CREATE_LINKS[id].href} target="_blank" rel="noreferrer">
                 {CREATE_LINKS[id].label}
               </a>
               {savedKey && (
@@ -158,7 +158,7 @@ export function AccountApiKey() {
       <label className="block text-sm">
         Provider
         <select
-          className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2"
+          className="mt-1 w-full rounded-md border border-gray-300 bg-background px-3 py-2"
           value={provider}
           onChange={event => {
             if (isChatProvider(event.target.value)) setProvider(event.target.value)
@@ -174,7 +174,7 @@ export function AccountApiKey() {
       <label className="block text-sm">
         API key
         <input
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 font-mono"
+          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 font-mono"
           type="password"
           name="apiKey"
           autoComplete="off"
@@ -187,20 +187,20 @@ export function AccountApiKey() {
           }}
           placeholder={PROVIDER_INFO[provider].placeholder}
         />
-        <span className="mt-2 block text-xs leading-relaxed text-slate-600">
+        <span className="mt-2 block text-xs leading-relaxed text-gray-600">
           Your key is sent to your provider with each question, and your provider bills you directly. Set a spending limit with your provider and use a key created only for this site. On Google&apos;s free Gemini tier, Google may use your questions to improve its products; use a paid-tier key if that matters to you.{' '}
           <Link href="/privacy#6-your-api-key" className="underline">How your key is handled</Link>.
         </span>
       </label>
-      {error && <p className="text-sm text-red-700">{error}</p>}
-      {saved && <p className="text-sm text-emerald-700">{saved}</p>}
-      <p className="text-xs leading-relaxed text-slate-600">
+      {error && <p className="text-sm text-primary-700">{error}</p>}
+      {saved && <p className="text-sm text-gray-900">{saved}</p>}
+      <p className="text-xs leading-relaxed text-gray-600">
         By saving a key, you confirm your use complies with your provider&apos;s terms (
         <Link href="/terms#4-your-api-key" className="underline">Terms of Use, clause 4</Link>
         ).
       </p>
       <button
-        className="rounded-md bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+        className="rounded-md bg-action px-4 py-2 text-sm font-medium text-action-foreground disabled:opacity-50"
         type="submit"
         disabled={saving || apiKey.trim().length === 0}
       >

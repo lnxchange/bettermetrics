@@ -132,15 +132,15 @@ export function TreatiseChapterView({
   const absent = hashMissing
 
   return (
-    <div className="bg-white">
+    <div className="bg-background">
       {returnTo && (
-        <div className="sticky top-16 z-30 border-b border-gray-200 bg-white px-4 py-2">
+        <div className="sticky top-16 z-30 border-b border-gray-200 bg-background px-4 py-2">
           <Link href={returnTo} className="text-sm font-medium text-primary-700 hover:underline">
             ← Back to conversation
           </Link>
         </div>
       )}
-      <section className="border-b border-gray-100 bg-gradient-to-br from-blue-50 via-white to-gray-50 py-12">
+      <section className="border-b border-gray-100 bg-gray-50 py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <p className="mb-3 text-sm text-gray-500">
             <Link href="/treatise" className="hover:text-primary-600">
@@ -157,15 +157,15 @@ export function TreatiseChapterView({
             {sourceNote}
           </p>
           {frameworkNote && (
-            <p className="mt-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm leading-relaxed text-gray-800">
+            <p className="mt-4 rounded-lg border border-primary-200 bg-primary-50 px-4 py-3 text-sm leading-relaxed text-gray-800">
               {frameworkNote.text}{' '}
-              <Link href={frameworkNote.href} className="font-semibold text-blue-800 hover:underline">
+              <Link href={frameworkNote.href} className="font-semibold text-primary-800 hover:underline">
                 {frameworkNote.label}
               </Link>
             </p>
           )}
           {absent && (
-            <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+            <p className="mt-4 rounded-lg border border-note-200 bg-note-50 px-4 py-3 text-sm text-note-800">
               Section {absent} is not in the current text. The rest of this {label.toLowerCase()}{' '}
               is below.
             </p>

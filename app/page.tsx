@@ -26,31 +26,30 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="bg-white">
+    <div className="bg-background">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
-        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-10"></div>
+      <section className="relative overflow-hidden bg-band">
         <div className="relative mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <h1 className="mb-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
             A Unifying General Theory of Human Motivation
           </h1>
-          <p className="max-w-3xl text-xl text-blue-100">
+          <p className="max-w-3xl text-xl text-band-soft">
             The AIM Framework is a model of the system that produces wanting. Three systems in
             the brain each produce a signal. One tracks what the body needs (<Link
               href="/glossary/appetites-a"
-              className="font-semibold text-white underline hover:text-blue-100"
+              className="font-semibold text-white underline hover:text-band-soft"
             >Appetites</Link>). One
             runs thinking and problem-solving, and rewards what is worth doing for its own
             sake (<Link
               href="/glossary/intrinsic-motivation-i"
-              className="font-semibold text-white underline hover:text-blue-100"
+              className="font-semibold text-white underline hover:text-band-soft"
             >Intrinsic Motivation</Link>). One
             tracks what stands out as salient around you (<Link
               href="/glossary/mimetic-desire-m"
-              className="font-semibold text-white underline hover:text-blue-100"
+              className="font-semibold text-white underline hover:text-band-soft"
             >Mimetic Desire</Link>). A <Link
               href="/glossary/decision-hub"
-              className="font-semibold text-white underline hover:text-blue-100"
+              className="font-semibold text-white underline hover:text-band-soft"
             >Decision Hub</Link> merges
             them into a single sense of how much you want something, and acts on it.
           </p>
@@ -59,7 +58,7 @@ export default function HomePage() {
               variant="button"
               question="Explain the AIM Framework to me in plain terms, as if I have never heard of it."
               label="Ask the AI to explain it"
-              className="bg-white text-slate-900 hover:bg-blue-50"
+              className="bg-band-highlight text-band-ink hover:bg-band-highlight-hover"
             />
             <Link
               href="/theory"
@@ -147,7 +146,7 @@ export default function HomePage() {
                 recovered.
               </p>
             </div>
-            <div className="rounded-xl border border-blue-200 bg-blue-50 p-5">
+            <div className="rounded-xl border border-primary-200 bg-primary-50 p-5">
               <h4 className="mb-2 font-bold text-gray-900">The AIM Framework&apos;s own claims</h4>
               <p className="text-sm text-gray-700">
                 There are exactly three sources, each with its own satiation pattern; M, as
@@ -160,7 +159,7 @@ export default function HomePage() {
             The AIM Framework is a theory of motivation, not of all cognition, and it builds on
             Self-Determination Theory, behavioural economics and mimetic theory rather than
             replacing them.{' '}
-            <Link href="/about#claims" className="text-blue-600 hover:underline">
+            <Link href="/about#claims" className="text-primary-600 hover:underline">
               What it claims and does not claim
             </Link>
           </p>
@@ -248,40 +247,40 @@ export default function HomePage() {
           <div className="grid gap-6 md:grid-cols-3">
             <Link
               href="/theory"
-              className="group rounded-xl border border-gray-200 bg-white p-6 transition hover:border-blue-400 hover:shadow-md"
+              className="group rounded-xl border border-gray-200 bg-background p-6 transition hover:border-primary-400 hover:shadow-md"
             >
               <h3 className="mb-2 text-lg font-bold text-gray-900">The theory</h3>
               <p className="mb-3 text-sm text-gray-600">
                 The architecture in seven short sections: sources, integration, opacity,
                 confabulation, parasitism, satiation, and the patch.
               </p>
-              <span className="inline-flex items-center text-sm text-blue-600 group-hover:underline">
+              <span className="inline-flex items-center text-sm text-primary-600 group-hover:underline">
                 Read <HiArrowRight className="ml-1 h-4 w-4" />
               </span>
             </Link>
             <Link
               href="/architecture"
-              className="group rounded-xl border border-gray-200 bg-white p-6 transition hover:border-blue-400 hover:shadow-md"
+              className="group rounded-xl border border-gray-200 bg-background p-6 transition hover:border-primary-400 hover:shadow-md"
             >
               <h3 className="mb-2 text-lg font-bold text-gray-900">The minimal architecture</h3>
               <p className="mb-3 text-sm text-gray-600">
                 The Framework rests on the architecture (4.3 to 4.4.2), and every claim in the
                 chapters that follow is derived from it.
               </p>
-              <span className="inline-flex items-center text-sm text-blue-600 group-hover:underline">
+              <span className="inline-flex items-center text-sm text-primary-600 group-hover:underline">
                 Read <HiArrowRight className="ml-1 h-4 w-4" />
               </span>
             </Link>
             <Link
               href="/chat"
-              className="group rounded-xl border border-blue-200 bg-blue-50 p-6 transition hover:border-blue-400 hover:shadow-md"
+              className="group rounded-xl border border-primary-200 bg-primary-50 p-6 transition hover:border-primary-400 hover:shadow-md"
             >
               <h3 className="mb-2 text-lg font-bold text-gray-900">Ask the AI</h3>
               <p className="mb-3 text-sm text-gray-700">
                 The corpus behind the chat is the full Treatise and research archive, kept
                 current. Specific questions get specific answers.
               </p>
-              <span className="inline-flex items-center text-sm text-blue-700 group-hover:underline">
+              <span className="inline-flex items-center text-sm text-primary-700 group-hover:underline">
                 Open the chat <HiArrowRight className="ml-1 h-4 w-4" />
               </span>
             </Link>
@@ -310,7 +309,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/about"
-              className="mt-2 inline-flex items-center text-blue-600 hover:underline"
+              className="mt-2 inline-flex items-center text-primary-600 hover:underline"
             >
               About the author and the book <HiArrowRight className="ml-1 h-4 w-4" />
             </Link>

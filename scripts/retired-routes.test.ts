@@ -162,7 +162,7 @@ async function main() {
     homepage.indexOf('How the system works')
   )
   const heroParagraph = heroSection.match(
-    /<p className="max-w-3xl text-xl text-blue-100">([\s\S]*?)<\/p>/
+    /<p className="max-w-3xl text-xl text-band-soft">([\s\S]*?)<\/p>/
   )
   if (!heroParagraph) throw new Error('the homepage hero paragraph is present')
   const heroBody = heroParagraph[1]

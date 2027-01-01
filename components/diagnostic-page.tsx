@@ -144,9 +144,9 @@ export function DiagnosticPage() {
   }
 
   return (
-    <div className="bg-white">
+    <div className="bg-background">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-blue-50 to-white py-16">
+      <section className="bg-gray-50 py-16">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="mb-6 text-5xl font-bold text-gray-900">
             Motivational Self-Diagnosis
@@ -161,7 +161,7 @@ export function DiagnosticPage() {
       <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {!showResults ? (
           <>
-            <div className="mb-8 rounded-xl border-2 border-blue-200 bg-blue-50 p-6">
+            <div className="mb-8 rounded-xl border-2 border-primary-200 bg-primary-50 p-6">
               <p className="text-gray-700">
                 <strong>How this works:</strong> Each question presents three options representing the three motivational sources. 
                 Choose the option that most accurately reflects your current thinking. There are no &quot;right&quot; answers—this is about self-awareness, not judgment.
@@ -169,9 +169,9 @@ export function DiagnosticPage() {
             </div>
 
             {scenarios.map((scenario, index) => (
-              <div key={scenario.id} className="mb-8 rounded-xl border-2 border-gray-200 bg-white p-8 shadow-sm">
+              <div key={scenario.id} className="mb-8 rounded-xl border-2 border-gray-200 bg-background p-8 shadow-sm">
                 <div className="mb-4 flex items-center">
-                  <span className="mr-3 flex h-8 w-8 items-center justify-center rounded-full bg-primary-600 text-sm font-bold text-white">
+                  <span className="mr-3 flex h-8 w-8 items-center justify-center rounded-full bg-action text-sm font-bold text-action-foreground">
                     {index + 1}
                   </span>
                   <h3 className="text-xl font-bold text-gray-900">{scenario.question}</h3>
@@ -189,13 +189,13 @@ export function DiagnosticPage() {
                         className={`w-full rounded-lg border-2 p-4 text-left transition ${
                           isSelected
                             ? `${colors.border} ${colors.bg}`
-                            : 'border-gray-200 bg-white hover:border-gray-300'
+                            : 'border-gray-200 bg-background hover:border-gray-300'
                         }`}
                       >
                         <div className="flex items-start">
                           <div className={`mr-3 mt-1 flex h-6 w-6 items-center justify-center rounded-full ${
                             isSelected ? colors.badge : 'bg-gray-300'
-                          } text-xs font-bold text-white`}>
+                          } text-xs font-bold text-background`}>
                             {option.source}
                           </div>
                           <p className={`flex-1 ${isSelected ? colors.text : 'text-gray-700'}`}>
@@ -213,7 +213,7 @@ export function DiagnosticPage() {
               <button
                 onClick={handleSubmit}
                 disabled={Object.keys(answers).length < scenarios.length}
-                className="inline-flex items-center rounded-lg bg-primary-600 px-8 py-4 text-lg font-semibold text-white shadow-lg transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center rounded-lg bg-action px-8 py-4 text-lg font-semibold text-action-foreground shadow-lg transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 See Your Results
                 <HiArrowRight className="ml-2 h-5 w-5" />
@@ -235,7 +235,7 @@ export function DiagnosticPage() {
                   const colors = sourceColors[source as 'A' | 'I' | 'M']
                   return (
                     <div key={source} className="text-center">
-                      <div className={`mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-full ${colors.badge} text-2xl font-bold text-white`}>
+                      <div className={`mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-full ${colors.badge} text-2xl font-bold text-background`}>
                         {count}
                       </div>
                       <p className="text-sm font-semibold text-gray-700">{source}</p>
@@ -256,7 +256,7 @@ export function DiagnosticPage() {
                 <p className="mb-4 text-gray-700">
                   {sourceDescriptions[dominant].insight}
                 </p>
-                <div className="rounded-lg bg-white p-4">
+                <div className="rounded-lg bg-background p-4">
                   <p className="font-semibold text-gray-900 mb-2">What to do:</p>
                   <p className="text-gray-700">{sourceDescriptions[dominant].recommendation}</p>
                 </div>
@@ -286,14 +286,14 @@ export function DiagnosticPage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <button
                 onClick={handleReset}
-                className="inline-flex items-center justify-center rounded-lg border-2 border-primary-600 bg-white px-8 py-4 text-lg font-semibold text-primary-600 transition hover:bg-primary-50"
+                className="inline-flex items-center justify-center rounded-lg border-2 border-primary-600 bg-background px-8 py-4 text-lg font-semibold text-primary-600 transition hover:bg-primary-50"
               >
                 <HiRefresh className="mr-2 h-5 w-5" />
                 Take Again
               </button>
               <Link
                 href="/theory"
-                className="inline-flex items-center justify-center rounded-lg bg-primary-600 px-8 py-4 text-lg font-semibold text-white shadow-lg transition hover:bg-primary-700"
+                className="inline-flex items-center justify-center rounded-lg bg-action px-8 py-4 text-lg font-semibold text-action-foreground shadow-lg transition hover:bg-action-hover"
               >
                 Learn More About the AIM Framework
                 <HiArrowRight className="ml-2 h-5 w-5" />

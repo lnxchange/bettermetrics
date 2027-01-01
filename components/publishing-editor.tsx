@@ -98,7 +98,7 @@ export function PublishingEditor(props: PublishingEditorProps) {
         <span className="mt-1 block text-xs text-gray-500">{summary.length}/160 characters. This is the meta description.</span>
       </label>
       {props.previewOnly ? (
-        <p className="text-sm text-amber-800">Not reserved. This test does not take a Monday, Wednesday or Friday slot.</p>
+        <p className="text-sm text-note-800">Not reserved. This test does not take a Monday, Wednesday or Friday slot.</p>
       ) : (
         <label className="block text-sm font-medium text-gray-700">
           Tentative date
@@ -129,7 +129,7 @@ export function PublishingEditor(props: PublishingEditorProps) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-60"
+          className="rounded-md bg-action px-4 py-2 text-sm font-medium text-action-foreground hover:bg-action-hover disabled:opacity-60"
         >
           {editorialStatus === 'approved' ? 'Save' : 'Save draft'}
         </button>
@@ -147,7 +147,7 @@ export function PublishingEditor(props: PublishingEditorProps) {
             type="button"
             disabled={pending}
             onClick={() => void submit('approve')}
-            className="rounded-md border border-primary-600 px-4 py-2 text-sm font-medium text-primary-700 hover:bg-blue-50 disabled:opacity-60"
+            className="rounded-md border border-primary-600 px-4 py-2 text-sm font-medium text-primary-700 hover:bg-primary-50 disabled:opacity-60"
           >
             Approve
           </button>

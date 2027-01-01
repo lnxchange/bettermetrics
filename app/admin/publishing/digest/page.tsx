@@ -36,7 +36,7 @@ export default async function DigestPage({ searchParams }: DigestPageProps) {
   )
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <p className="text-sm text-gray-500">
           <Link href="/admin/publishing" className="hover:underline">

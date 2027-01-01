@@ -30,7 +30,7 @@ export default async function SignInPage({
           </p>
           <a
             href="/"
-            className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            className="inline-flex items-center rounded-lg bg-action px-4 py-2 text-action-foreground hover:bg-action-hover"
           >
             Return to Home
           </a>
@@ -50,8 +50,8 @@ export default async function SignInPage({
     <div className="flex h-[calc(100vh-theme(spacing.16))] flex-col items-center justify-center py-10">
       <div className="w-full max-w-sm">
         {searchParams.reason === 'download-requires-auth' && (
-          <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-4">
-            <p className="text-sm text-blue-800">
+          <div className="mb-4 rounded-lg border border-primary-200 bg-primary-50 p-4">
+            <p className="text-sm text-primary-800">
               Please sign in to download research documents. This helps us
               maintain our researcher mailing list.
             </p>

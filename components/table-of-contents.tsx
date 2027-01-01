@@ -62,7 +62,7 @@ export function TableOfContentsMobile({
       {/* Mobile TOC Toggle Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-primary-600 text-white shadow-lg transition hover:bg-primary-700 lg:hidden"
+        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-action text-action-foreground shadow-lg transition hover:bg-action-hover lg:hidden"
         aria-label="Table of contents"
       >
         <HiMenu className="h-6 w-6" />
@@ -78,7 +78,7 @@ export function TableOfContentsMobile({
           />
 
           {/* Panel */}
-          <div className="absolute bottom-0 left-0 right-0 max-h-[80vh] overflow-y-auto rounded-t-2xl bg-white p-6 shadow-xl">
+          <div className="absolute bottom-0 left-0 right-0 max-h-[80vh] overflow-y-auto rounded-t-2xl bg-background p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-semibold text-gray-900">
                 Table of Contents

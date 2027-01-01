@@ -31,16 +31,16 @@ const frameworkSlugs = new Set(['4', 'appendix-a'])
 
 function ChapterList({ chapters }: { chapters: TreatiseChapterSummary[] }) {
   return (
-    <ol className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
+    <ol className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-background">
       {chapters.map(chapter => (
         <li key={chapter.slug}>
           <Link
             href={chapter.href}
             className={`flex items-baseline gap-4 px-5 py-4 hover:bg-gray-50 ${
-              frameworkSlugs.has(chapter.slug) ? 'bg-blue-50/70' : ''
+              frameworkSlugs.has(chapter.slug) ? 'bg-primary-50/70' : ''
             }`}
           >
-            <span className="w-28 shrink-0 text-sm font-semibold text-blue-700">{chapter.label}</span>
+            <span className="w-28 shrink-0 text-sm font-semibold text-primary-700">{chapter.label}</span>
             <span className="min-w-0 flex-1 text-gray-900">{chapter.title}</span>
             {chapter.source_date && (
               <span className="shrink-0 text-sm text-gray-500">
@@ -68,8 +68,8 @@ export default async function TreatiseIndexPage() {
   }, null)
 
   return (
-    <div className="bg-white">
-      <section className="border-b border-gray-100 bg-gradient-to-br from-blue-50 via-white to-gray-50 py-14">
+    <div className="bg-background">
+      <section className="border-b border-gray-100 bg-gray-50 py-14">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500">
             The treatise
@@ -96,7 +96,7 @@ export default async function TreatiseIndexPage() {
                   <a
                     href={draft.url}
                     download={draft.filename}
-                    className="inline-flex items-center rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
+                    className="inline-flex items-center rounded-md bg-action px-4 py-2 text-sm font-semibold text-action-foreground hover:bg-action-hover"
                   >
                     Download the draft ebook
                   </a>
@@ -110,7 +110,7 @@ export default async function TreatiseIndexPage() {
                   <a
                     href={markdown.url}
                     download={markdown.filename}
-                    className="inline-flex items-center rounded-md border border-blue-700 bg-white px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50"
+                    className="inline-flex items-center rounded-md border border-primary-700 bg-background px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50"
                   >
                     Download the Markdown
                   </a>

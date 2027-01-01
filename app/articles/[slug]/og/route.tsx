@@ -63,7 +63,7 @@ export async function GET(_req: NextRequest, { params }: { params: { slug: strin
             height: '630px',
             display: 'flex',
             position: 'relative',
-            background: '#1E3A8A'
+            background: '#33172D'
           }}
         >
           <img src={src} width={1200} height={630} style={{ objectFit: 'cover' }} />
@@ -75,7 +75,7 @@ export async function GET(_req: NextRequest, { params }: { params: { slug: strin
               bottom: 0,
               height: '280px',
               display: 'flex',
-              background: 'linear-gradient(to top, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0))'
+              background: 'linear-gradient(to top, rgba(31, 20, 32, 0.88), rgba(31, 20, 32, 0))'
             }}
           />
           <div
@@ -88,7 +88,7 @@ export async function GET(_req: NextRequest, { params }: { params: { slug: strin
               flexDirection: 'column'
             }}
           >
-            <div style={{ color: '#dbeafe', fontSize: '28px', marginBottom: '12px' }}>The AIM Framework</div>
+            <div style={{ color: '#F3E3E4', fontSize: '28px', marginBottom: '12px' }}>The AIM Framework</div>
             <div style={{ color: 'white', fontSize: '54px', lineHeight: 1.15, fontWeight: 700 }}>{title}</div>
           </div>
         </div>

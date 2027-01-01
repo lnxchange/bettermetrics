@@ -63,7 +63,7 @@ export default async function PreviewArticlePage({ params }: PreviewProps) {
 
   return (
     <div>
-      <p className="border-b border-gray-100 bg-white">
+      <p className="border-b border-gray-100 bg-background">
         <Link href="/admin/publishing" className="mx-auto block max-w-4xl px-4 py-3 text-sm text-primary-700 hover:underline sm:px-6 lg:px-8">
           Back to the queue
         </Link>

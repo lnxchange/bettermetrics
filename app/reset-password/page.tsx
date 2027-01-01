@@ -39,7 +39,7 @@ export default function ResetPasswordPage() {
           <p className="text-gray-600 mb-6">
             We&apos;ve sent a password reset link to {email}
           </p>
-          <Link href="/sign-in" className="text-blue-600 hover:underline">
+          <Link href="/sign-in" className="text-primary-600 hover:underline">
             Return to Sign In
           </Link>
         </div>
@@ -70,7 +70,7 @@ export default function ResetPasswordPage() {
           </Button>
         </form>
         <div className="mt-4 text-center">
-          <Link href="/sign-in" className="text-sm text-blue-600 hover:underline">
+          <Link href="/sign-in" className="text-sm text-primary-600 hover:underline">
             Back to Sign In
           </Link>
         </div>

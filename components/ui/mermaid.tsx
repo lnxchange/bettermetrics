@@ -25,11 +25,11 @@ function mermaidOptions(isDark: boolean) {
           fontSize: '16px',
           darkMode: false,
           background: '#ffffff',
-          primaryTextColor: '#201c19',
-          secondaryTextColor: '#201c19',
-          tertiaryTextColor: '#201c19',
-          textColor: '#201c19',
-          lineColor: '#3a3733',
+          primaryTextColor: '#1F1420',
+          secondaryTextColor: '#1F1420',
+          tertiaryTextColor: '#1F1420',
+          textColor: '#1F1420',
+          lineColor: '#33172D',
           mainBkg: '#ffffff'
         },
     flowchart: {
@@ -175,21 +175,21 @@ export function Mermaid({
   if (error) {
     return (
       <div
-        className={`rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-800 dark:bg-red-900/20 ${
+        className={`rounded-lg border border-primary-200 bg-primary-50 p-4 ${
           className || ''
         }`}
       >
-        <p className="mb-2 text-sm font-medium text-red-600 dark:text-red-400">
+        <p className="mb-2 text-sm font-medium text-primary-700">
           Diagram Error
         </p>
-        <pre className="whitespace-pre-wrap text-xs text-red-500 dark:text-red-300">
+        <pre className="whitespace-pre-wrap text-xs text-primary-700">
           {error}
         </pre>
         <details className="mt-2">
-          <summary className="cursor-pointer text-xs text-red-400">
+          <summary className="cursor-pointer text-xs text-primary-600">
             Show raw code
           </summary>
-          <pre className="mt-2 overflow-x-auto rounded bg-red-100 p-2 text-xs dark:bg-red-900/40">
+          <pre className="mt-2 overflow-x-auto rounded bg-primary-100 p-2 text-xs">
             {chart}
           </pre>
         </details>
@@ -226,7 +226,7 @@ export function Mermaid({
         aria-haspopup="dialog"
         aria-expanded={open}
         className={`aim-mermaid aim-mermaid-inline my-4 w-full cursor-zoom-in rounded-lg border p-4 text-left ${
-          appearance === 'light' ? 'bg-white' : 'bg-card'
+          appearance === 'light' ? 'on-white bg-white' : 'bg-card'
         } ${className || ''}`}
       >
         <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
@@ -237,7 +237,9 @@ export function Mermaid({
       {open &&
         createPortal(
           <div
-            className="fixed inset-0 z-[100] flex flex-col bg-white"
+            className={`fixed inset-0 z-[100] flex flex-col bg-background ${
+              appearance === 'light' ? 'on-white' : ''
+            }`}
             role="dialog"
             aria-modal="true"
             aria-label="Enlarged diagram"
@@ -280,7 +282,7 @@ export function Mermaid({
                   ref={closeRef}
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-700"
+                  className="rounded-md bg-action px-3 py-1.5 text-sm font-medium text-action-foreground hover:bg-action-hover"
                 >
                   Close
                 </button>
@@ -288,7 +290,7 @@ export function Mermaid({
             </div>
             <div
               ref={stageRef}
-              className="min-h-0 flex-1 overflow-auto bg-white p-4"
+              className="min-h-0 flex-1 overflow-auto bg-background p-4"
             >
               <div
                 className="mx-auto"

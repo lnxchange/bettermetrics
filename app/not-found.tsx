@@ -29,7 +29,7 @@ export default function NotFound() {
           <li key={item.href}>
             <Link
               href={item.href}
-              className="block rounded-lg border border-gray-200 bg-white p-5 transition hover:border-primary-300 hover:shadow-sm"
+              className="block rounded-lg border border-gray-200 bg-background p-5 transition hover:border-primary-300 hover:shadow-sm"
             >
               <span className="block text-base font-semibold text-gray-900">{item.label}</span>
               <span className="mt-1 block text-sm text-gray-600">{item.note}</span>

@@ -171,7 +171,7 @@ export function TreatiseSectionPanel({
         {error && <p className="text-sm text-muted-foreground">{error}</p>}
         {!error && !payload && <p className="text-sm text-muted-foreground">Loading the section…</p>}
         {payload?.missing && (
-          <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          <p className="rounded-lg border border-note-200 bg-note-50 px-4 py-3 text-sm text-note-800">
             Section {payload.missing} is not in the current text. The rest of this{' '}
             {payload.label.toLowerCase()} is below.
           </p>

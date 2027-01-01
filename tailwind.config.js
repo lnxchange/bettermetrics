@@ -19,6 +19,7 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['var(--font-sans)', ...fontFamily.sans],
+        heading: ['var(--font-heading)', ...fontFamily.sans],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace']
       },
       colors: {
@@ -27,27 +28,67 @@ module.exports = {
         ring: 'hsl(var(--ring))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
+        // AIM Visual Style Guide 01. Each ramp is set in app/globals.css, for
+        // light and dark. Red, green and blue belong to A, I and M alone.
+        gray: {
+          50: 'rgb(var(--gray-50) / <alpha-value>)',
+          100: 'rgb(var(--gray-100) / <alpha-value>)',
+          200: 'rgb(var(--gray-200) / <alpha-value>)',
+          300: 'rgb(var(--gray-300) / <alpha-value>)',
+          400: 'rgb(var(--gray-400) / <alpha-value>)',
+          500: 'rgb(var(--gray-500) / <alpha-value>)',
+          600: 'rgb(var(--gray-600) / <alpha-value>)',
+          700: 'rgb(var(--gray-700) / <alpha-value>)',
+          800: 'rgb(var(--gray-800) / <alpha-value>)',
+          900: 'rgb(var(--gray-900) / <alpha-value>)',
+        },
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
-          50: '#eff6ff',
-          100: '#dbeafe',
-          500: '#0D9488', // Teal accent
-          600: '#1E3A8A', // Deep blue
-          700: '#1e40af',
-          900: '#1e3a8a',
+          50: 'rgb(var(--primary-50) / <alpha-value>)',
+          100: 'rgb(var(--primary-100) / <alpha-value>)',
+          200: 'rgb(var(--primary-200) / <alpha-value>)',
+          300: 'rgb(var(--primary-300) / <alpha-value>)',
+          400: 'rgb(var(--primary-400) / <alpha-value>)',
+          500: 'rgb(var(--primary-500) / <alpha-value>)',
+          600: 'rgb(var(--primary-600) / <alpha-value>)',
+          700: 'rgb(var(--primary-700) / <alpha-value>)',
+          800: 'rgb(var(--primary-800) / <alpha-value>)',
+          900: 'rgb(var(--primary-900) / <alpha-value>)',
+        },
+        note: {
+          50: 'rgb(var(--note-50) / <alpha-value>)',
+          200: 'rgb(var(--note-200) / <alpha-value>)',
+          400: 'rgb(var(--note-400) / <alpha-value>)',
+          800: 'rgb(var(--note-800) / <alpha-value>)',
+        },
+        action: {
+          DEFAULT: 'rgb(var(--action) / <alpha-value>)',
+          hover: 'rgb(var(--action-hover) / <alpha-value>)',
+          foreground: 'rgb(var(--action-foreground) / <alpha-value>)'
+        },
+        // The same in light and dark: the hero band and its one orange button.
+        band: {
+          DEFAULT: '#33172D',
+          soft: '#F3E3E4',
+          ink: '#1F1420',
+          highlight: '#F39A4A',
+          'highlight-hover': '#F7B25A'
         },
         appetites: {
-          DEFAULT: '#C62828',
-          soft: '#FCECEC'
+          DEFAULT: 'rgb(var(--appetites) / <alpha-value>)',
+          soft: 'rgb(var(--appetites-soft) / <alpha-value>)',
+          lamp: 'rgb(var(--appetites-lamp) / <alpha-value>)'
         },
         intrinsic: {
-          DEFAULT: '#2E7D32',
-          soft: '#EAF3EA'
+          DEFAULT: 'rgb(var(--intrinsic) / <alpha-value>)',
+          soft: 'rgb(var(--intrinsic-soft) / <alpha-value>)',
+          lamp: 'rgb(var(--intrinsic-lamp) / <alpha-value>)'
         },
         mimetic: {
-          DEFAULT: '#1565C0',
-          soft: '#E9F0FA'
+          DEFAULT: 'rgb(var(--mimetic) / <alpha-value>)',
+          soft: 'rgb(var(--mimetic-soft) / <alpha-value>)',
+          lamp: 'rgb(var(--mimetic-lamp) / <alpha-value>)'
         },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
@@ -72,6 +113,44 @@ module.exports = {
         card: {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))'
+        }
+      },
+      // Proza Libre is drawn with its own spacing and needs no tightening.
+      letterSpacing: {
+        tight: '0'
+      },
+      typography: {
+        DEFAULT: {
+          css: {
+            '--tw-prose-body': 'rgb(var(--gray-700))',
+            '--tw-prose-invert-body': 'rgb(var(--gray-700))',
+            '--tw-prose-headings': 'rgb(var(--gray-900))',
+            '--tw-prose-invert-headings': 'rgb(var(--gray-900))',
+            '--tw-prose-lead': 'rgb(var(--gray-600))',
+            '--tw-prose-invert-lead': 'rgb(var(--gray-600))',
+            '--tw-prose-links': 'rgb(var(--gray-900))',
+            '--tw-prose-invert-links': 'rgb(var(--gray-900))',
+            '--tw-prose-bold': 'rgb(var(--gray-900))',
+            '--tw-prose-invert-bold': 'rgb(var(--gray-900))',
+            '--tw-prose-counters': 'rgb(var(--gray-500))',
+            '--tw-prose-invert-counters': 'rgb(var(--gray-500))',
+            '--tw-prose-bullets': 'rgb(var(--gray-400))',
+            '--tw-prose-invert-bullets': 'rgb(var(--gray-400))',
+            '--tw-prose-hr': 'rgb(var(--gray-200))',
+            '--tw-prose-invert-hr': 'rgb(var(--gray-200))',
+            '--tw-prose-quotes': 'rgb(var(--gray-900))',
+            '--tw-prose-invert-quotes': 'rgb(var(--gray-900))',
+            '--tw-prose-captions': 'rgb(var(--gray-500))',
+            '--tw-prose-invert-captions': 'rgb(var(--gray-500))',
+            '--tw-prose-code': 'rgb(var(--gray-900))',
+            '--tw-prose-invert-code': 'rgb(var(--gray-900))',
+            '--tw-prose-quote-borders': 'rgb(var(--gray-200))',
+            '--tw-prose-invert-quote-borders': 'rgb(var(--gray-200))',
+            '--tw-prose-th-borders': 'rgb(var(--gray-300))',
+            '--tw-prose-invert-th-borders': 'rgb(var(--gray-300))',
+            '--tw-prose-td-borders': 'rgb(var(--gray-200))',
+            '--tw-prose-invert-td-borders': 'rgb(var(--gray-200))',
+          }
         }
       },
       borderRadius: {

@@ -27,13 +27,13 @@ export default function Error({
         <button
           type="button"
           onClick={() => reset()}
-          className="rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700"
+          className="rounded-md bg-action px-4 py-2 text-sm font-medium text-action-foreground hover:bg-action-hover"
         >
           Try again
         </button>
         <Link
           href="/"
-          className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          className="rounded-md border border-gray-300 bg-background px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
         >
           Return home
         </Link>

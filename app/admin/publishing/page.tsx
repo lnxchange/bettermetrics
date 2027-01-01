@@ -54,8 +54,8 @@ export default async function PublishingSchedulePage() {
   const open = ArticleSchedule.openSlots(taken, openFrom, 6)
 
   return (
-    <div className="min-h-screen bg-white">
-      <section className="border-b border-gray-100 bg-gradient-to-br from-blue-50 via-white to-gray-50 py-12">
+    <div className="min-h-screen bg-background">
+      <section className="border-b border-gray-100 bg-gray-50 py-12">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm text-gray-500">Admin</p>
           <h1 className="mt-2 text-4xl font-bold text-gray-900">Publishing schedule</h1>

@@ -87,7 +87,7 @@ export function LoginForm({
             onChange={e => setFormState(prev => ({ ...prev, displayName: e.target.value }))}
             required
           />
-          <p className="mb-3 text-xs text-slate-500">Doesn&apos;t need to be your real name.</p>
+          <p className="mb-3 text-xs text-gray-500">Doesn&apos;t need to be your real name.</p>
         </>
       )}
       <Label>Email</Label>
@@ -117,7 +117,7 @@ export function LoginForm({
       />
       {action === 'sign-in' && (
         <div className="text-right mb-2">
-          <Link href="/reset-password" className="text-sm text-blue-600 hover:underline">
+          <Link href="/reset-password" className="text-sm text-primary-600 hover:underline">
             Forgot password?
           </Link>
         </div>

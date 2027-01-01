@@ -83,7 +83,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
   }
 
   return (
-    <div className="bg-white">
+    <div className="bg-background">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -92,19 +92,19 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
         <nav className="mb-6 text-sm text-gray-600" aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
-              <Link href="/" className="hover:text-blue-700">
+              <Link href="/" className="hover:text-primary-700">
                 Home
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link href="/glossary" className="hover:text-blue-700">
+              <Link href="/glossary" className="hover:text-primary-700">
                 Glossary
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link href={`/glossary#letter-${entry.letter}`} className="hover:text-blue-700">
+              <Link href={`/glossary#letter-${entry.letter}`} className="hover:text-primary-700">
                 {entry.letter}
               </Link>
             </li>
@@ -112,12 +112,12 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
         </nav>
 
         <header className="mb-8">
-          <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">AIM Framework glossary</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary-700">AIM Framework glossary</p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">{entry.term}</h1>
         </header>
 
-        <section className="mb-8 rounded-lg border-l-4 border-blue-600 bg-blue-50 p-5">
-          <h2 className="mb-2 text-xs font-semibold uppercase text-blue-700">Canonical definition</h2>
+        <section className="mb-8 rounded-lg border-l-4 border-primary-600 bg-primary-50 p-5">
+          <h2 className="mb-2 text-xs font-semibold uppercase text-primary-700">Canonical definition</h2>
           <GlossaryProseView
             text={entry.definition}
             className="text-base font-medium leading-relaxed text-gray-900"
@@ -172,7 +172,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
                   {item.target ? (
                     <Link
                       href={`/glossary/${item.target.slug}`}
-                      className="inline-block rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700 hover:bg-blue-100 hover:text-blue-800"
+                      className="inline-block rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700 hover:bg-primary-100 hover:text-primary-800"
                     >
                       {item.name}
                     </Link>
@@ -196,7 +196,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
 
         <nav className="flex flex-col gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:justify-between" aria-label="Adjacent terms">
           {context.previous ? (
-            <Link href={`/glossary/${context.previous.slug}`} className="group inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-700">
+            <Link href={`/glossary/${context.previous.slug}`} className="group inline-flex items-center text-sm font-medium text-gray-700 hover:text-primary-700">
               <HiArrowLeft className="mr-2 h-4 w-4" />
               {context.previous.term}
             </Link>
@@ -204,7 +204,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
             <span />
           )}
           {context.next ? (
-            <Link href={`/glossary/${context.next.slug}`} className="group inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-700 sm:text-right">
+            <Link href={`/glossary/${context.next.slug}`} className="group inline-flex items-center text-sm font-medium text-gray-700 hover:text-primary-700 sm:text-right">
               {context.next.term}
               <HiArrowRight className="ml-2 h-4 w-4" />
             </Link>

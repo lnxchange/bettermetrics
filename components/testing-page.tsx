@@ -6,7 +6,7 @@ import { TestingDownload } from '@/lib/testing-download'
 import { TestingStatus, TestingStatusFile } from '@/lib/testing-status'
 
 const linkClass =
-  'font-medium text-primary-700 underline decoration-primary-700/30 underline-offset-2 hover:decoration-primary-700 dark:text-blue-300 dark:decoration-blue-300/40 dark:hover:decoration-blue-300'
+  'font-medium text-primary-700 underline decoration-primary-700/30 underline-offset-2 hover:decoration-primary-700'
 
 function BasisText({ basis, index }: { basis: string; index: CorpusIndex }) {
   const resolved = TestingBasis.resolve(basis, index)
@@ -37,7 +37,7 @@ function StatusChip({
   const label = prefix ? `${prefix}: ${word}` : word
   const className = `${TestingChip.className(
     word
-  )} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-300`
+  )} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700`
   if (!definition) {
     return (
       <span className={className} data-treatment={TestingChip.treatment(word)}>
@@ -276,7 +276,7 @@ export function TestingDocument({
   const log = TestingStatus.splitLog(status.log)
   return (
     <div className="flex-1 bg-background text-foreground">
-      <header className="border-b border-border bg-gradient-to-br from-blue-50 via-white to-gray-50 dark:from-slate-950 dark:via-background dark:to-slate-900">
+      <header className="border-b border-border bg-gray-50">
         <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:max-w-4xl lg:px-8">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             {status.page.title}
@@ -481,7 +481,7 @@ export function TestingDocument({
           <LogList entries={log.latest} />
           {log.earlier.length > 0 ? (
             <details className="rounded-lg border border-border p-4">
-              <summary className="cursor-pointer text-sm font-medium text-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:text-blue-300">
+              <summary className="cursor-pointer text-sm font-medium text-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700">
                 Show earlier entries
               </summary>
               <div className="mt-6">
