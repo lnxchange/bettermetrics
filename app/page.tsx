@@ -273,14 +273,14 @@ export default function HomePage() {
             </Link>
             <Link
               href="/chat"
-              className="group rounded-xl border border-primary-200 bg-panel p-6 transition hover:border-primary-400 hover:shadow-md"
+              className="group rounded-xl border border-gray-200 bg-surface p-6 transition hover:border-primary-400 hover:shadow-md"
             >
               <h3 className="mb-2 text-lg font-bold text-gray-900">Ask the AI</h3>
-              <p className="mb-3 text-sm text-gray-700">
+              <p className="mb-3 text-sm text-gray-600">
                 The corpus behind the chat is the full Treatise and research archive, kept
                 current. Specific questions get specific answers.
               </p>
-              <span className="inline-flex items-center text-sm text-primary-700 group-hover:underline">
+              <span className="inline-flex items-center text-sm text-primary-600 group-hover:underline">
                 Open the chat <HiArrowRight className="ml-1 h-4 w-4" />
               </span>
             </Link>

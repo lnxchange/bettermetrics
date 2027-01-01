@@ -70,7 +70,7 @@ export function ContactPage() {
           </p>
           
           {/* AIM Chat Recommendation */}
-          <div className="bg-panel border-2 border-primary-200 rounded-xl p-6 mb-8">
+          <div className="bg-surface border-2 border-primary-200 rounded-xl p-6 mb-8">
             <h2 className="text-2xl font-bold text-primary-900 mb-3">Have Questions About the AIM Framework?</h2>
             <p className="text-primary-800 mb-4">
               For questions about the AIM Framework, testable predictions, or research applications, 
