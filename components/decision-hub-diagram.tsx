@@ -113,7 +113,7 @@ function DecisionHubFigure({ markerId }: { markerId: string }) {
       height={HEIGHT}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
-      aria-label="Decision Hub diagram. Body Manager, Thinker, and Observer are aligned across the top and feed one Decision Hub. The Thinker writes one store, the Belief Space, which conditions the Observer and holds what Hypotheses are formed from. Every other part connects to those same nodes."
+      aria-label="Decision Hub diagram. Body Manager, Thinker, and Observer are aligned across the top and feed one Decision Hub. The Thinker writes one store, the Belief Space, which sits below it. The Belief Space conditions the Observer and holds what Hypotheses are formed from, and the Hypothesis Space sits below the Belief Space. Every other part connects to those same nodes."
       xmlns="http://www.w3.org/2000/svg"
       style={{ fontFamily: 'var(--font-sans), ui-sans-serif, system-ui, sans-serif' }}
     >
@@ -129,8 +129,8 @@ function DecisionHubFigure({ markerId }: { markerId: string }) {
       <Box x={664} y={16} w={220} h={68} lines={['Observer (M)']} tone={M} strokeWidth={2} />
 
       <Box x={56} y={148} w={220} h={58} lines={['Sensory input']} tone={PLAIN} />
-      <Box x={360} y={148} w={220} h={58} lines={['Hypothesis Space']} tone={PLAIN} />
-      <Box x={664} y={148} w={220} h={58} lines={['Belief Space']} tone={PLAIN} />
+      <Box x={360} y={148} w={220} h={58} lines={['Belief Space']} tone={PLAIN} />
+      <Box x={360} y={300} w={220} h={56} lines={['Hypothesis Space']} tone={PLAIN} />
 
       <Box
         x={56}
@@ -167,14 +167,14 @@ function DecisionHubFigure({ markerId }: { markerId: string }) {
       />
 
       <Wire marker={markerId} points={[[276, 50], [308, 50], [308, 392], [220, 392], [220, 408]]} />
-      <Wire marker={markerId} points={[[580, 50], [624, 50], [624, 392], [700, 392], [700, 408]]} />
+      <Wire marker={markerId} points={[[580, 50], [640, 50], [640, 392], [700, 392], [700, 408]]} />
       <Wire marker={markerId} points={[[884, 38], [930, 38], [930, 390], [800, 390], [800, 408]]} />
       <Wire marker={markerId} dashed points={[[470, 408], [352, 408], [352, 50], [360, 50]]} />
       <Wire marker={markerId} points={[[166, 148], [166, 84]]} />
-      <Wire marker={markerId} points={[[470, 148], [470, 84]]} />
-      <Wire marker={markerId} points={[[836, 206], [836, 256], [470, 256], [470, 206]]} />
-      <Wire marker={markerId} points={[[774, 148], [774, 84]]} />
-      <Wire marker={markerId} points={[[580, 72], [596, 72], [596, 186], [664, 186]]} />
+      <Wire marker={markerId} points={[[470, 84], [470, 148]]} />
+      <Wire marker={markerId} points={[[470, 206], [470, 300]]} />
+      <Wire marker={markerId} points={[[580, 177], [774, 177], [774, 84]]} />
+      <Wire marker={markerId} points={[[580, 328], [598, 328], [598, 72], [580, 72]]} />
       <Wire marker={markerId} points={[[276, 178], [332, 178], [332, 100], [430, 100], [430, 84]]} />
       <Wire marker={markerId} points={[[56, 178], [22, 178], [22, 708], [968, 708], [968, 62], [884, 62]]} />
       <Wire marker={markerId} points={[[200, 520], [200, 572]]} />
@@ -193,16 +193,16 @@ function DecisionHubFigure({ markerId }: { markerId: string }) {
       <Wire marker={markerId} dashed head={false} points={[[770, 644], [770, 748]]} />
 
       <ArrowLabel x={166} y={118} lines={['interoceptive']} />
-      <ArrowLabel x={530} y={118} lines={['resolved over']} />
-      <ArrowLabel x={716} y={250} lines={['holds what Hypotheses', 'are formed from']} />
+      <ArrowLabel x={598} y={243} lines={['resolved', 'over']} />
+      <ArrowLabel x={470} y={246} lines={['holds what Hypotheses', 'are formed from']} />
       <ArrowLabel x={774} y={108} lines={['conditions Salience', '(top-down, not from', 'the Decision Hub)']} />
       <ArrowLabel x={248} y={230} lines={['deliberative', 'timescale only']} />
       <ArrowLabel x={480} y={688} lines={['perceptual + social (preconscious)']} />
       <ArrowLabel x={520} y={732} lines={['reafference']} />
       <ArrowLabel x={308} y={100} lines={['A: deficit']} />
-      <ArrowLabel x={352} y={250} lines={['V (tag-stripped)']} />
-      <ArrowLabel x={624} y={128} lines={['I: evaluative']} />
-      <ArrowLabel x={622} y={186} lines={['writes']} />
+      <ArrowLabel x={406} y={382} lines={['V (tag-stripped)']} />
+      <ArrowLabel x={640} y={374} lines={['I: evaluative']} />
+      <ArrowLabel x={508} y={120} lines={['writes']} />
       <ArrowLabel x={960} y={150} lines={['M: Salience', '(preconscious)']} />
       <ArrowLabel x={310} y={548} lines={['selected action']} />
       <ArrowLabel x={880} y={548} lines={['disengagement', 'or interception']} />
