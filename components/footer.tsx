@@ -53,8 +53,15 @@ export function Footer() {
         </div>
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-gray-200 pt-6 text-xs text-gray-500 md:flex-row">
           <span>
-            © {new Date().getFullYear()} Yule Guttenbeil. Material on this site may be used for
-            validation research and personal use.
+            © 2026–{new Date().getFullYear()} Yule Guttenbeil. All rights reserved except as licensed
+            under{' '}
+            <Link
+              href="/terms#7-licence-for-the-aim-framework-materials"
+              className="underline transition hover:text-primary-600"
+            >
+              CC BY-NC 4.0
+            </Link>
+            .
           </span>
         </div>
       </div>
